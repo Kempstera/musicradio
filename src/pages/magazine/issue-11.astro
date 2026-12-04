@@ -1,0 +1,90 @@
+---
+// 文案页：版式全部由 layouts/Magazine.astro 承担。期号清单在 src/lib/issues.ts，加一期只改那一处。
+// 页脚（往期列表、落款）由版式自动生成，这里不要写 .mag__endmatter。
+import Magazine from '../../layouts/Magazine.astro';
+
+const hero = '/magazine/japan-tsugaru.jpg';
+const inline = '/magazine/japan-shamisen-1914.jpg';
+const ogImage = '/magazine/og-issue-11.jpg';
+const countryHref = '/countries/japan/';
+const extUrl = 'https://aomori-tourism.com/';
+---
+
+<Magazine
+  title="津轻三味线：从乞丐的乐器到竞技场"
+  description="一件被贱视的乐器，一种把旋律当鼓点打的演奏法，一群在雪国里沿门卖艺的盲人乐师。津轻三味线用一百年，从门口走到了赛场。大洲巡礼 · 每月之声 Vol. 11。"
+  lang="zh"
+  altHref="/magazine/issue-11-en/"
+  altLabel="Read in English"
+  kicker="大洲巡礼 · 每月之声"
+  issue="Vol. 11 | 日本"
+  headline="津轻三味线：从乞丐的乐器到竞技场"
+  readTime="阅读约 3 分钟"
+  issueNav={{ href: '/magazine/issue-10/', label: '上一期 · Vol. 10' }}
+  ogImage={ogImage}
+>
+  <figure class="mag__hero" style="--hero-pos: 50% 50%">
+    <img src={hero} alt="一名女子坐在木地板上弹奏津轻三味线，右手高举粗大的拨子" fetchpriority="high" decoding="async" />
+    <figcaption>
+      津轻三味线的打法是「打」，不是「弹」 · 摄影 <a href="https://commons.wikimedia.org/wiki/File:Tsugaru-jamisen_Kaisenkaku_Asamushi_Onsen_Aomori_Japan06s5.jpg" target="_blank" rel="noopener noreferrer">663highland</a> / <a href="https://creativecommons.org/licenses/by/2.5/" target="_blank" rel="noopener noreferrer">CC BY 2.5</a>
+    </figcaption>
+  </figure>
+
+  <div class="mag__body">
+    <p class="mag__lead">三味线本来是伴奏乐器：给民谣伴奏，给歌舞伎伴奏，声音不大，节奏规整。津轻三味线不是。它把弦打得响到能盖住风雪，把旋律当鼓点来用。</p>
+    <p>这种演奏法有个说法：不是「弹」，是「打」。右手那块拨子比普通三味线的大得多，也重得多，一下去是打击乐。</p>
+    <h2>声音：一件被改过的乐器</h2>
+    <p>津轻三味线的琴颈比普通三味线粗，琴身也大，弦更紧。拨子用木或象牙，重得像一块小木板；打在皮面上，出来的声音是「咚」，不是「叮」。</p>
+    <p>所以它能做出别的三味线做不出的东西：突强、骤停、连续的重击。同一段旋律，打十遍可以十遍不一样——即兴是这套演奏法的核心，谱子只记骨架。</p>
+    <p>最有名的曲目是《津轻 Jongara 节》。它的结构很松，给演奏者留了大段空间，比谁打得快、打得狠、打得花，最后成了这门艺术的竞技场。</p>
+    <h2>场合：雪国的门口</h2>
+    <p>津轻在青森县西部，冬天雪深过人。江户到明治年间，那里的盲人乐师靠沿门卖艺活着：站在人家门口弹一段，等一碗饭。</p>
+    <p>这不是浪漫的事。它意味着这件乐器长期和贫穷绑在一起，弹它的人社会地位很低，很多家庭不愿意孩子学。</p>
+    <p>也正因为它在门外，它才不受雅乐的规矩约束：可以大声，可以快，可以粗糙。</p>
+    <h2>人物：仁太坊与高桥竹山</h2>
+    <p>这门艺术把源头追到一个盲人乐师身上：仁太坊（1857–1928）。传说他把当地的民谣、门付艺的节奏和自己的技巧混在一起，形成了后来被叫作「津轻」的那种打法。</p>
+    <p>真正把它变成独奏艺术的是高桥竹山（1910–1998）。他也是盲人，少年时背着三味线走遍东北，战后被请进东京的剧场。他坚持一个人、一把琴、不加伴奏地演完全场。</p>
+    <p>他留下了一批录音和一部自述，把「怎么打」变成可以被听、被学、被讨论的东西。</p>
+  </div>
+
+  <figure class="mag__figure" style="--fig-pos: 50% 50%">
+    <img src={inline} alt="1914 年的黑白照片：两个人在松树下弹三味线，一人站着，一人坐着" loading="lazy" decoding="async" />
+    <figcaption>
+      1914 年，露天弹三味线的人：那时候它还是街上的声音 · 摄影 <a href="https://commons.wikimedia.org/wiki/File:Shamisen_Player_outdoors_(1914_by_Elstner_Hilton).jpg" target="_blank" rel="noopener noreferrer">Elstner Hilton（A.Davey 上传）</a> / <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>
+    </figcaption>
+  </figure>
+
+  <div class="mag__body">
+    <h2>今天：比赛、段位与动漫</h2>
+    <p>战后的津轻三味线成了竞技项目：青森有全国大赛，选手按曲目分组，评委打点。同时出现了「段位」制度，像武术一样考级。</p>
+    <p>1990 年代以后，它又被流行文化带出去一轮——动画、游戏、海外巡演，让很多从没去过青森的人第一次听到这种声音。</p>
+    <p>老派的人对此有意见：比赛让所有人打得像同一个人。但没有比赛和考级，这门艺术大概撑不过战后那几十年。</p>
+    <h2>直达电台</h2>
+  </div>
+
+  <p class="mag__cta">
+    <a class="mag__more" href={countryHref}>
+      去日本页听全部电台
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h13M12 5l7 7-7 7" />
+      </svg>
+    </a>
+  </p>
+
+  <div class="mag__body">
+    <h2>延伸：去听完整的现场</h2>
+  </div>
+
+  <p class="mag__cta">
+    <a class="mag__more" href={extUrl} target="_blank" rel="noopener noreferrer">
+      青森县观光 · 津轻三味线的故乡
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h13M12 5l7 7-7 7" />
+      </svg>
+    </a>
+  </p>
+
+  <p class="mag__outro">
+    现在去日本页挑一个台。日本的电台极细分，你会先撞上 J-Pop 和谈话节目。想找三味线，得往地方台或者深夜的民谣节目里翻——但翻到了，通常就是一段干干净净的独奏，没有伴奏，只有一个拨子砸在皮面上的声音。
+  </p>
+</Magazine>

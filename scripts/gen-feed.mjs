@@ -25,34 +25,95 @@ const DIST = process.env.MR_OUTDIR
 // 上新一期时两处都要加 —— 漏了这里，页面能看，但 RSS 会少一条。
 const ISSUES = [
   {
-    zh: { title: '冬夜的独唱：sean-nós 与那些不伴奏的歌', path: '/magazine/issue-04/' },
-    en: { title: 'A Solo on a Winter Night: sean-nós and the Songs With No Accompaniment', path: '/magazine/issue-04-en/' },
+    zh: { title: '卡勒瓦拉与 joik：两种「没有和声」的北方声音', path: '/magazine/issue-13/' },
+    en: { title: 'The Kalevala and the Joik: Two Northern Sounds Without Harmony', path: '/magazine/issue-13-en/' },
+    vol: 'Vol. 13',
+    source: 'src/pages/magazine/issue-13.astro',
+    date: '2026-12-04',
+  },
+  {
+    zh: { title: 'son 之前：甘蔗田里的鼓与吉他', path: '/magazine/issue-12/' },
+    en: { title: 'Before Buena Vista: Drums and Guitars in the Cane Fields', path: '/magazine/issue-12-en/' },
+    vol: 'Vol. 12',
+    source: 'src/pages/magazine/issue-12.astro',
+    date: '2026-11-20',
+  },
+  {
+    zh: { title: '津轻三味线：从乞丐的乐器到竞技场', path: '/magazine/issue-11/' },
+    en: { title: 'Tsugaru Shamisen: From Beggars’ Instrument to Tournament Stage', path: '/magazine/issue-11-en/' },
+    vol: 'Vol. 11',
+    source: 'src/pages/magazine/issue-11.astro',
+    date: '2026-11-06',
+  },
+  {
+    zh: { title: '呼麦与长调：一个人的嗓子里有两个声部', path: '/magazine/issue-10/' },
+    en: { title: 'Khoomei and the Long Song: Two Voices Inside One Throat', path: '/magazine/issue-10-en/' },
+    vol: 'Vol. 10',
+    source: 'src/pages/magazine/issue-10.astro',
+    date: '2026-10-23',
+  },
+  {
+    zh: { title: '加麦兰：一整个乐团就是一件乐器', path: '/magazine/issue-09/' },
+    en: { title: 'Gamelan: An Entire Orchestra That Behaves Like One Instrument', path: '/magazine/issue-09-en/' },
+    vol: 'Vol. 09',
+    source: 'src/pages/magazine/issue-09.astro',
+    date: '2026-10-09',
+  },
+  {
+    zh: { title: '坎东贝：狂欢节上那三只鼓的暗号', path: '/magazine/issue-08/' },
+    en: { title: 'Candombe: The Code Hidden in Three Drums', path: '/magazine/issue-08-en/' },
+    vol: 'Vol. 08',
+    source: 'src/pages/magazine/issue-08.astro',
+    date: '2026-09-25',
+  },
+  {
+    zh: { title: '不协和的国宝：保加利亚女声与「怪异的和声」', path: '/magazine/issue-07/' },
+    en: { title: 'The Dissonant National Treasure: Bulgarian Voices and the Harmony That Should Not Work', path: '/magazine/issue-07-en/' },
+    vol: 'Vol. 07',
+    source: 'src/pages/magazine/issue-07.astro',
+    date: '2026-09-11',
+  },
+  {
+    zh: { title: '法多：一个词说不出口，就唱出来', path: '/magazine/issue-06/' },
+    en: { title: 'Fado: When a Word Will Not Come Out, You Sing It', path: '/magazine/issue-06-en/' },
+    vol: 'Vol. 06',
+    source: 'src/pages/magazine/issue-06.astro',
+    date: '2026-08-28',
+  },
+  {
+    zh: { title: '科拉琴的 21 根弦：一个家族守着八百年的曲库', path: '/magazine/issue-05/' },
+    en: { title: 'Twenty-One Strings: A Family That Has Kept the Same Songbook for 800 Years', path: '/magazine/issue-05-en/' },
+    vol: 'Vol. 05',
+    source: 'src/pages/magazine/issue-05.astro',
+    date: '2026-08-14',
+  },
+  {
+    zh: { title: '冬夜的独唱：sean-nós 与「不伴奏的歌」', path: '/magazine/issue-04/' },
+    en: { title: 'A Winter Night, One Voice: sean-nós and the Song Without Accompaniment', path: '/magazine/issue-04-en/' },
     vol: 'Vol. 04',
     source: 'src/pages/magazine/issue-04.astro',
-    fallbackDate: '2026-12-18',
+    date: '2026-07-31',
   },
   {
     zh: { title: '三个声音：格鲁吉亚复调与那首上了太空的饮酒歌', path: '/magazine/issue-03/' },
     en: { title: 'Three Voices: Georgian Polyphony and the Drinking Song That Went to Space', path: '/magazine/issue-03-en/' },
     vol: 'Vol. 03',
     source: 'src/pages/magazine/issue-03.astro',
-    fallbackDate: '2026-12-04',
+    date: '2026-07-17',
   },
   {
     zh: { title: '亚的斯亚贝巴的五声音阶：Mulatu Astatke 与被中断的爵士年代', path: '/magazine/issue-02/' },
     en: { title: 'The Pentatonic Nights of Addis Ababa: Mulatu Astatke and an Interrupted Jazz Age', path: '/magazine/issue-02-en/' },
     vol: 'Vol. 02',
     source: 'src/pages/magazine/issue-02.astro',
-    // 这一期还没提交进 git，取不到首次提交日期，就用上线当天兜底。
-    // 提交之后 git 里有了记录，会自动改用真实日期。
-    fallbackDate: '2026-11-22',
+    date: '2026-07-03',
   },
   {
     zh: { title: '秘鲁的隐秘回响：Susana Baca 与木箱里的黑非洲', path: '/magazine/issue-01/' },
-    en: { title: 'A Hidden Echo of Peru: Susana Baca and the Black Africa in a Wooden Box', path: '/magazine/issue-01-en/' },
+    en: { title: "Peru's Hidden Echoes: Susana Baca and the Black Africa Inside a Wooden Box", path: '/magazine/issue-01-en/' },
     vol: 'Vol. 01',
     source: 'src/pages/magazine/issue-01.astro',
-    fallbackDate: '2026-11-10',
+    date: '2026-06-19',
   },
 ];
 
@@ -66,7 +127,10 @@ function rfc822(iso) {
   return `${DAY[dt.getUTCDay()]}, ${String(d).padStart(2, '0')} ${MON[m - 1]} ${y} 00:00:00 +0800`;
 }
 
-/** 该文件在 git 里首次出现的日期；取不到就退回一个明确的常量，不静默出错 */
+/**
+ * 该文件在 git 里首次出现的日期 —— 只在条目没写 date 时才用。
+ * 取不到就退回一个明确的常量，不静默出错。
+ */
 function firstCommit(file, fallback = '2026-11-10') {
   try {
     const out = execFileSync('git',
@@ -85,7 +149,10 @@ function esc(s) {
 
 const items = [];
 for (const it of ISSUES) {
-  const date = firstCommit(it.source, it.fallbackDate);
+  // 一次排定多期时，git 首次提交日期全部相同（都是同一天发完），
+  // 那就不再是「这一期的日期」。所以以 issues.ts 里声明的 date 为准，
+  // git 只在条目没写 date 时兜底。
+  const date = it.date ?? firstCommit(it.source, it.fallbackDate);
   for (const lang of ['zh', 'en']) {
     const v = it[lang];
     const url = SITE + v.path;

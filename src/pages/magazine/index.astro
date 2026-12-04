@@ -270,7 +270,10 @@ const description =
     display: block;
     overflow: hidden;
     border-radius: var(--radius-xs);
-    background: linear-gradient(150deg, #4a3c2c, #1b1712 70%);
+    /* 图还没解码完时这块会露出来。首页焦点卡用深褐渐变是对的（卡本身是深色），
+       目录页是纸白版面，深块会像一块「破图」，所以用次级纸色。 */
+    background: var(--paper-2);
+    box-shadow: inset 0 0 0 1px var(--rule-2);
     aspect-ratio: 16 / 10;
   }
   .arch__thumb img {

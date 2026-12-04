@@ -1,0 +1,95 @@
+---
+// 文案页：版式全部由 layouts/Magazine.astro 承担。期号清单在 src/lib/issues.ts，加一期只改那一处。
+// 页脚（往期列表、落款）由版式自动生成，这里不要写 .mag__endmatter。
+import Magazine from '../../layouts/Magazine.astro';
+
+const hero = '/magazine/uruguay-llamadas.jpg';
+const inline = '/magazine/uruguay-drums.jpg';
+const ogImage = '/magazine/og-issue-08.jpg';
+const countryHref = '/countries/uruguay/';
+const extUrl = 'https://www.unesco.org/en/node/285745';
+---
+
+<Magazine
+  title="坎东贝：狂欢节上那三只鼓的暗号"
+  description="蒙得维的亚的三个街区，用三只鼓说话。最大的那只叫 piano，它的鼓点每个街区都不一样——所以鼓声既把人聚起来，也告诉别人「你是谁」。大洲巡礼 · 每月之声 Vol. 08。"
+  lang="zh"
+  altHref="/magazine/issue-08-en/"
+  altLabel="Read in English"
+  kicker="大洲巡礼 · 每月之声"
+  issue="Vol. 08 | 乌拉圭 / 阿根廷"
+  headline="坎东贝：狂欢节上那三只鼓的暗号"
+  readTime="阅读约 3 分钟"
+  issueNav={{ href: '/magazine/issue-07/', label: '上一期 · Vol. 07' }}
+  ogImage={ogImage}
+>
+  <figure class="mag__hero" style="--hero-pos: 50% 50%">
+    <img src={hero} alt="狂欢节游行中的两名舞者，脸上画着彩绘，穿蓝白荷叶边礼服" fetchpriority="high" decoding="async" />
+    <figcaption>
+      蒙得维的亚的 llamadas：鼓队前面跳舞的人 · 摄影 <a href="https://commons.wikimedia.org/wiki/File:Primera_Jornada_Desfile_de_Llamadas_Sala_de_Medios_IM_19.jpg" target="_blank" rel="noopener noreferrer">Sala de Medios, Intendencia de Montevideo</a> / <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+    </figcaption>
+  </figure>
+
+  <blockquote>
+    <p>最大、最低沉的鼓，节拍在三个相邻街区各不相同；这套呼应与回答的结构既团结这些街区，也标出各自的认同。</p>
+    <cite>联合国教科文组织 2009 年申报文本</cite>
+  </blockquote>
+
+  <div class="mag__body">
+    <p class="mag__lead">在蒙得维的亚，星期天下午的鼓声不是从舞台上传来的，是从街角传过来的。一群人抱着鼓走出来，先在路边点一堆火，把鼓皮烤松、调准，然后才开始走。</p>
+    <p>这套东西叫坎东贝（candombe）。它的核心不是旋律，是三只鼓之间的分工。</p>
+    <h2>声音：三只鼓，三种活</h2>
+    <p>最大的那只叫 piano，声音最低，负责走路——它给出整个队伍的地基。中间那只叫 repique，负责即兴，是唯一可以"说话"的一只。最小的叫 chico，声音最高，负责切分，把节奏拧出那种往前一顿的劲。</p>
+    <p>一只鼓一个人。一个"鼓队"（cuerda）可以有三四十个人，排成几列，前面是资历最深的家族长者，后面跟着年轻人和临时加入的人。</p>
+    <p>关键在于：piano 的鼓点，三个街区各不相同。你只听那只最大的鼓，就能知道这支队伍是从 Sur、Palermo 还是 Cordón 来的。</p>
+    <h2>场合：星期天的巡游与二月的狂欢节</h2>
+    <p>这种沿街的鼓队叫 llamadas——「呼唤」。它原本是奴隶社区在特定日子里互相召集的方式，后来变成每周日的固定节目，再后来成了狂欢节的开场。</p>
+    <p>二月的狂欢节上，几十支 comparsas（表演团体）排队走过主街；平时，则是几个街区各自走各自的路线，走回自己的老地方。</p>
+    <p>观众在阳台上，鼓手在街上。没有人指挥，队伍靠听。</p>
+    <h2>人物：从公寓天井里长出来的</h2>
+    <p>坎东贝成形在 19 世纪末的 conventillo——那种一圈房间围着一个天井的贫民公寓。非洲裔乌拉圭人聚在 Sur、Palermo、Cordón 三个街区，鼓在天井里练，也在天井里传。</p>
+    <p>所以它是家族的东西：父亲打 piano，儿子先学 chico，学会了再往上换。谁家有这套鼓，谁家在街区里就有位置。</p>
+    <p>2009 年，联合国教科文组织把它列入人类非物质文化遗产名录。申报文本里那句"既团结这些街区，也标出各自的认同"，说的正是那只大鼓。</p>
+  </div>
+
+  <figure class="mag__figure" style="--fig-pos: 50% 50%">
+    <img src={inline} alt="三只蒙着牛皮的坎东贝鼓排放在街道边，鼓身绘有彩色几何图案" loading="lazy" decoding="async" />
+    <figcaption>
+      piano、repique、chico：一套三只，各管一件事 · 摄影 <a href="https://commons.wikimedia.org/wiki/File:Tambores_de_Candombe_de_la_comparsa_Lonjas_de_Varona,_Durazno_2026_01.png" target="_blank" rel="noopener noreferrer">AnaclaraPuig</a> / <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+    </figcaption>
+  </figure>
+
+  <div class="mag__body">
+    <h2>今天：谁有资格打</h2>
+    <p>今天的坎东贝面对一个老问题：游客想看，街区想守。狂欢节上的表演越来越整齐，平时的巡游还保持着那种松。</p>
+    <p>年轻鼓手不少，但规矩还在：你得先跟着某一家的某个人学，才算是"这里的"。技术可以速成，来路不能。</p>
+    <p>这也是它和"世界音乐"最不一样的地方：它的观众首先是街区的邻居，其次才是外面的人。</p>
+    <h2>直达电台</h2>
+  </div>
+
+  <p class="mag__cta">
+    <a class="mag__more" href={countryHref}>
+      去乌拉圭页听全部电台
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h13M12 5l7 7-7 7" />
+      </svg>
+    </a>
+  </p>
+
+  <div class="mag__body">
+    <h2>延伸：去听完整的现场</h2>
+  </div>
+
+  <p class="mag__cta">
+    <a class="mag__more" href={extUrl} target="_blank" rel="noopener noreferrer">
+      UNESCO · 坎东贝及其社会文化空间
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h13M12 5l7 7-7 7" />
+      </svg>
+    </a>
+  </p>
+
+  <p class="mag__outro">
+    现在去乌拉圭页挑一个台。这个国家的电台密度高得惊人，多数时候你在听的是 cumbia 和流行歌——离坎东贝很远。但到了狂欢节前后，你会突然在广告间隙听到一段鼓。那不是配乐，那是有人在街上走。
+  </p>
+</Magazine>

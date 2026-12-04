@@ -1,0 +1,94 @@
+---
+// 文案页：版式全部由 layouts/Magazine.astro 承担。期号清单在 src/lib/issues.ts，加一期只改那一处。
+// 页脚（往期列表、落款）由版式自动生成，这里不要写 .mag__endmatter。
+import Magazine from '../../layouts/Magazine.astro';
+
+const hero = '/magazine/portugal-mariza.jpg';
+const inline = '/magazine/portugal-alfama.jpg';
+const ogImage = '/magazine/og-issue-06.jpg';
+const countryHref = '/countries/portugal/';
+const extUrl = 'https://www.museudofado.pt/';
+---
+
+<Magazine
+  title="法多：一个词说不出口，就唱出来"
+  description="葡萄牙语里有一个词，任何语言都翻不出来：saudade。它说的不是想念，是「缺席本身」。法多把这件说不清的事，变成了一种可以听的形状。大洲巡礼 · 每月之声 Vol. 06。"
+  lang="zh"
+  altHref="/magazine/issue-06-en/"
+  altLabel="Read in English"
+  kicker="大洲巡礼 · 每月之声"
+  issue="Vol. 06 | 葡萄牙"
+  headline="法多：一个词说不出口，就唱出来"
+  readTime="阅读约 3 分钟"
+  issueNav={{ href: '/magazine/issue-05/', label: '上一期 · Vol. 05' }}
+  ogImage={ogImage}
+>
+  <figure class="mag__hero" style="--hero-pos: 50% 50%">
+    <img src={hero} alt="法多歌手 Mariza 在暗色舞台上握麦演唱" fetchpriority="high" decoding="async" />
+    <figcaption>
+      Mariza，在 Mouraria 长大的法多歌手 · 摄影 <a href="https://commons.wikimedia.org/wiki/File:Mariza,_Fado_singer_(November_2022).jpg" target="_blank" rel="noopener noreferrer">Secretaría de Cultura de la Ciudad de México</a> / <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>
+    </figcaption>
+  </figure>
+
+  <blockquote>
+    <p>我的祖国是葡萄牙语。</p>
+    <cite>费尔南多·佩索阿《不安之书》</cite>
+  </blockquote>
+
+  <div class="mag__body">
+    <p class="mag__lead">在里斯本，法多不是从音乐厅开始的，是从酒馆开始的。一个人站在桌子之间唱，另外两个人坐着弹；屋里的人继续喝酒，但没人说话。</p>
+    <p>唱的内容很少是高兴的事。失恋、离开、等人、等不到——但它不只是伤心，它有一种奇怪的骄傲：我过得不好，可我知道为什么。</p>
+    <h2>声音：三个人，三件乐器</h2>
+    <p>标准的法多是三件东西：一个嗓子、一把葡萄牙吉他、一把古典吉他（有时加一把低音）。葡萄牙吉他是十二弦，琴身像一滴眼泪，声音亮得发脆，专门用来在唱句之间插那种快速的下行音。</p>
+    <p>歌手不按拍子唱。句子会稍稍往前赶一点，或者在最后一个音上拖住不放——乐队跟着歌手走，不是反过来。这是法多最难学的地方：谱子只是骨架，真正的歌在骨架外面。</p>
+    <p>唱的时候全场安静，唱完才出声。这条规矩在旅游区的酒馆里也还守着。</p>
+    <h2>场合：tasca 里的「野法多」</h2>
+    <p>里斯本老城有一种更松的形式，叫 fado vadio——「野的」法多。不需要名气，谁都可以站起来唱一首；唱得不好也没关系，坐下就有人递酒。</p>
+    <p>阿尔法玛（Alfama）和莫拉里亚（Mouraria）是它的两个老窝。白墙、窄巷、阳台上晾的衣服、夜里从某扇窗户飘出来的半句歌——法多的场景和它的声音是一件事，分不开。</p>
+    <p>还有另一种：科英布拉的学生法多，穿黑色斗篷，唱的是校园里的离别。同一个词，两种气候。</p>
+    <h2>人物：从 Maria Severa 到 Amália</h2>
+    <p>法多成形在 19 世纪中叶。Maria Severa（1820–1846）是一个混血歌女，据说她把法多从码头带进了贵族客厅；她二十六岁就死了，没有留下录音，只留下传说。</p>
+    <p>真正把它变成「国歌」的是 Amália Rodrigues（1920–1999）。她改了唱法：把句子拉长，把音量收小，让整间屋子安静下来听一个音怎么拐弯。她也让法多走出了葡萄牙——去巴西、去美国、去日本。</p>
+    <p>2011 年，联合国教科文组织把法多列入人类非物质文化遗产名录。</p>
+  </div>
+
+  <figure class="mag__figure" style="--fig-pos: 50% 50%">
+    <img src={inline} alt="里斯本阿尔法玛区，一辆黄色电车驶过粉色的老楼" loading="lazy" decoding="async" />
+    <figcaption>
+      阿尔法玛：法多从这里的小酒馆里长出来 · 摄影 <a href="https://commons.wikimedia.org/wiki/File:Lissabon_-_Alfama_-_Largo_Santa_Luzia_-_Streetcar_-_1.jpg" target="_blank" rel="noopener noreferrer">Ingo Mehling</a> / <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+    </figcaption>
+  </figure>
+
+  <div class="mag__body">
+    <h2>今天：Mariza 与之后</h2>
+    <p>Amália 1999 年去世后，很多人以为法多会跟着走。结果相反：Mariza 在 2001 年发了第一张唱片，把法多唱回了世界的舞台上。她生在莫桑比克，长在里斯本的莫拉里亚，五岁开始在父母的酒馆里唱。</p>
+    <p>今天里斯本的法多有两个观众：旅游区里一晚上五场、每场四十分钟的；和本地人去的、唱到凌晨的那种。两种都存在，只是不在同一个钟点上。</p>
+    <h2>直达电台</h2>
+  </div>
+
+  <p class="mag__cta">
+    <a class="mag__more" href={countryHref}>
+      去葡萄牙页听全部电台
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h13M12 5l7 7-7 7" />
+      </svg>
+    </a>
+  </p>
+
+  <div class="mag__body">
+    <h2>延伸：去听完整的现场</h2>
+  </div>
+
+  <p class="mag__cta">
+    <a class="mag__more" href={extUrl} target="_blank" rel="noopener noreferrer">
+      里斯本法多博物馆 · 阿玛莉亚的礼服与录音档案
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h13M12 5l7 7-7 7" />
+      </svg>
+    </a>
+  </p>
+
+  <p class="mag__outro">
+    现在去葡萄牙页挑一个台。你多半会先遇到流行歌和足球解说——法多在白天的电台里并不占地方。但深夜时段会有一段：一把十二弦吉他先下来，然后一个嗓子进来。听不懂词也没关系，saudade 这个词本来就不靠懂。
+  </p>
+</Magazine>

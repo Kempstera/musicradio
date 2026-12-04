@@ -1,0 +1,95 @@
+---
+// 文案页：版式全部由 layouts/Magazine.astro 承担。期号清单在 src/lib/issues.ts，加一期只改那一处。
+// 页脚（往期列表、落款）由版式自动生成，这里不要写 .mag__endmatter。
+import Magazine from '../../layouts/Magazine.astro';
+
+const hero = '/magazine/bulgaria-choir.jpg';
+const inline = '/magazine/bulgaria-group.jpg';
+const ogImage = '/magazine/og-issue-07.jpg';
+const countryHref = '/countries/bulgaria/';
+const extUrl = 'https://www.themysteryofthebulgarianvoices.com/';
+---
+
+<Magazine
+  title="不协和的国宝：保加利亚女声与「怪异的和声」"
+  description="一种本国人嫌「土」的唱法，被一个瑞士人录成唱片卖到西方，拿了格莱美。保加利亚女声的故事，其实是关于「谁有资格定义好听」。大洲巡礼 · 每月之声 Vol. 07。"
+  lang="zh"
+  altHref="/magazine/issue-07-en/"
+  altLabel="Read in English"
+  kicker="大洲巡礼 · 每月之声"
+  issue="Vol. 07 | 保加利亚"
+  headline="不协和的国宝：保加利亚女声与「怪异的和声」"
+  readTime="阅读约 3 分钟"
+  issueNav={{ href: '/magazine/issue-06/', label: '上一期 · Vol. 06' }}
+  ogImage={ogImage}
+>
+  <figure class="mag__hero" style="--hero-pos: 50% 50%">
+    <img src={hero} alt="保加利亚女声合唱团在舞台上排成两列，穿彩色民族长裙，头顶射灯" fetchpriority="high" decoding="async" />
+    <figcaption>
+      「保加利亚之声之谜」合唱团在演出中 · 摄影 <a href="https://commons.wikimedia.org/wiki/File:Misteriata-na-balgarskite-glasove.jpg" target="_blank" rel="noopener noreferrer">Daznaempoveche</a> / <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>
+    </figcaption>
+  </figure>
+
+  <blockquote>
+    <p>平行四度、平行五度是欧洲古典音乐的禁忌，在这里却是和声语法的一部分。</p>
+    <cite>Lai Kin，1997 年香港乐评，乐团官方简介引用</cite>
+  </blockquote>
+
+  <div class="mag__body">
+    <p class="mag__lead">第一次听保加利亚女声，多数人会以为唱片坏了。两个声部贴得太近，近到一直在打架；底下还有一条低音不动，像谁把手按在琴键上不肯松。</p>
+    <p>这不是走音。这是他们的和声。</p>
+    <h2>声音：大二度，和一个不肯动的人</h2>
+    <p>西欧的古典和声把大二度当成必须解决的东西：撞上了，就要赶紧走开。保加利亚的唱法不让它走开——两个声部就停在那个刺耳的距离上，一直停到句子结束。</p>
+    <p>底下那条持续低音是地基。它不唱旋律，只负责让上面两个人可以随便撞。撞得越狠，歌越"开"。</p>
+    <p>节奏也不规矩。保加利亚民间舞曲大量使用不对称节拍：5/8、7/8、9/8、11/8，跳舞的人数着数着就换了步子。</p>
+    <h2>场合：田里唱的，不是台上唱的</h2>
+    <p>这些歌原本是干活的歌：收葡萄、除草、纺线。一群人在地里，一个人起头，其他人接——不是为了好听，是为了让一天过得快一点，也让消息传得远一点。</p>
+    <p>还有仪式上的：婚礼、命名、送别、求雨。这类歌有固定的位置和固定的时间，唱错场合是要被人说的。</p>
+    <p>所以它天生是"群体"的声音。没有独唱，也没有明星。</p>
+    <h2>人物：Philip Koutev 与 1951 年那次改编</h2>
+    <p>Philip Koutev（1903–1982）1951 年组建了国家歌舞团。他做的事和格鲁吉亚的 Anzor 有点像：把村子里的多声部合唱搬上舞台，配和声、配服装、配队形。</p>
+    <p>1950 年代初，广播系统的女声合唱团成立——那就是后来被全世界听到的那支团。她们唱的还是村里的旋律，但被修剪过：音准更稳，音量更整齐，刺耳的地方留了一部分，去掉了另一部分。</p>
+    <p>这个"修剪"是后来所有争论的起点。国内有人说，这不是我们的歌，是被整理过的歌；也有人说，不整理的话，外面根本听不见。</p>
+  </div>
+
+  <figure class="mag__figure" style="--fig-pos: 50% 50%">
+    <img src={inline} alt="一支保加利亚民间合唱团在白色背景前排成一排，穿各色民族服装" loading="lazy" decoding="async" />
+    <figcaption>
+      各地村子的合唱团各有各的服装，也各有各的唱法 · 摄影 <a href="https://commons.wikimedia.org/wiki/File:Cosmic_Voices_from_Bulgaria.jpg" target="_blank" rel="noopener noreferrer">D elenski</a> / <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+    </figcaption>
+  </figure>
+
+  <div class="mag__body">
+    <h2>今天：一个瑞士人把它带出去</h2>
+    <p>1975 年，瑞士录音师 Marcel Cellier 把她们的录音做成一张唱片，取名《Le Mystère des Voix Bulgares》——「保加利亚之声之谜」。唱片在欧洲慢慢卖开了。</p>
+    <p>1987 年他出了第二卷；1990 年，第二卷拿了格莱美最佳传统民谣录音奖。那几年，西方流行乐手开始找她们合作，这支团也把名字改成了唱片名。</p>
+    <p>最有意思的是顺序：先在国外被当成"神秘的东西"，再回过头成为国内的国宝。一种唱法的价值，有时候要靠别人的耳朵来确认。</p>
+    <h2>直达电台</h2>
+  </div>
+
+  <p class="mag__cta">
+    <a class="mag__more" href={countryHref}>
+      去保加利亚页听全部电台
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h13M12 5l7 7-7 7" />
+      </svg>
+    </a>
+  </p>
+
+  <div class="mag__body">
+    <h2>延伸：去听完整的现场</h2>
+  </div>
+
+  <p class="mag__cta">
+    <a class="mag__more" href={extUrl} target="_blank" rel="noopener noreferrer">
+      合唱团官网 · 六十年演出史与现任指挥
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h13M12 5l7 7-7 7" />
+      </svg>
+    </a>
+  </p>
+
+  <p class="mag__outro">
+    现在去保加利亚页挑一个台。白天多是流行歌，偶尔会有 Chalga——那种节奏更重、更电的巴尔干流行。但如果你在深夜听到一段没有伴奏的女声，先别换台：那是这套唱法还在日常里活着的证据，不只是音乐厅里的曲目。
+  </p>
+</Magazine>

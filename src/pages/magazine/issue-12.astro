@@ -1,0 +1,90 @@
+---
+// 文案页：版式全部由 layouts/Magazine.astro 承担。期号清单在 src/lib/issues.ts，加一期只改那一处。
+// 页脚（往期列表、落款）由版式自动生成，这里不要写 .mag__endmatter。
+import Magazine from '../../layouts/Magazine.astro';
+
+const hero = '/magazine/cuba-trumpet.jpg';
+const inline = '/magazine/cuba-bvsc.jpg';
+const ogImage = '/magazine/og-issue-12.jpg';
+const countryHref = '/countries/cuba/';
+const extUrl = 'https://www.cubarte.cult.cu/';
+---
+
+<Magazine
+  title="son 之前：甘蔗田里的鼓与吉他"
+  description="在 Buena Vista 之前一百年，古巴东部的人已经用小吉他、两只鼓和一只陶罐，把新闻、情书和抱怨编成了歌。那种歌叫 son，后来成了这个国家的声音。大洲巡礼 · 每月之声 Vol. 12。"
+  lang="zh"
+  altHref="/magazine/issue-12-en/"
+  altLabel="Read in English"
+  kicker="大洲巡礼 · 每月之声"
+  issue="Vol. 12 | 古巴"
+  headline="son 之前：甘蔗田里的鼓与吉他"
+  readTime="阅读约 3 分钟"
+  issueNav={{ href: '/magazine/issue-11/', label: '上一期 · Vol. 11' }}
+  ogImage={ogImage}
+>
+  <figure class="mag__hero" style="--hero-pos: 50% 50%">
+    <img src={hero} alt="哈瓦那街头，一位戴草帽的老人坐在窗边吹小号，窗台上放着花" fetchpriority="high" decoding="async" />
+    <figcaption>
+      哈瓦那的窗边：son 的编制里，小号是后来才加进去的 · 摄影 <a href="https://commons.wikimedia.org/wiki/File:Street_Musician_in_Havana_(49042271832).jpg" target="_blank" rel="noopener noreferrer">kuhnmi</a> / <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>
+    </figcaption>
+  </figure>
+
+  <div class="mag__body">
+    <p class="mag__lead">son 不是从哈瓦那开始的，是从东部开始的。19 世纪末，圣地亚哥、关塔那摩一带的乡下，有人把西班牙的吉他、非洲的鼓和本地人说话的方式凑在一起，做出一种很省材料的歌。</p>
+    <p>省到什么程度：一把小吉他、两只手鼓、一只装水的陶罐，就能演出一个晚上。</p>
+    <h2>声音：一只陶罐也有活干</h2>
+    <p>son 的核心是三样东西：tres（三对弦的小吉他，负责旋律与即兴）、bongó（两只连在一起的小鼓）、和 clave——一段五拍的节奏型，整支乐队都靠它对齐。</p>
+    <p>最早还有 marímbula（一排金属簧片装在木箱上，弹低音）或者 botija（埋在地下过的陶罐，吹口产生低音）。陶罐后来被低音提琴取代，但在东部的老录音里还能听到那种土腥的低音。</p>
+    <p>唱法是一问一答：主唱唱一句，副歌接一句。这个结构让一首歌可以无限延长——想加点新闻就加，想骂人就骂。</p>
+    <h2>场合：从乡下到哈瓦那</h2>
+    <p>20 世纪初，大量东部人往哈瓦那迁，带着这套音乐。1920 年代古巴的唱片业起飞，son 被录成唱片，一下子从地方曲变成了全国的东西。</p>
+    <p>上流社会一开始嫌它"土"、"有色人种的音乐"，后来跟着跳起来；再后来，它成了"古巴音乐"的代名词。</p>
+    <p>这个路径和很多地方一样：先在底层成形，再被城市消费，最后被追认为传统。</p>
+    <h2>人物：Arsenio Rodríguez 与编制扩张</h2>
+    <p>Arsenio Rodríguez（1911–1970）是 son 的关键人物。他幼年失明，弹 tres，把原来的小组合扩成 conjunto：加小号、加钢琴、加更多打击乐，让 son 有了编曲的空间。</p>
+    <p>他写了几百首歌，还把非洲的鼓（congas）正式带进编制——这在当时是有争议的。他自己管这叫「把黑人的东西放回它该在的地方」。</p>
+    <p>后来的一切——mambo、salsa、timba——都能在他那里找到一半的源头。</p>
+  </div>
+
+  <figure class="mag__figure" style="--fig-pos: 50% 50%">
+    <img src={inline} alt="一位穿浅蓝色西装的乐手坐在走廊椅子上，旁边立着一把长号" loading="lazy" decoding="async" />
+    <figcaption>
+      Buena Vista Social Club 的乐手在白宫后台等待上场 · 摄影 <a href="https://commons.wikimedia.org/wiki/File:A_member_of_the_Orquesta_Buena_Vista_Social_Club_waiting_in_the_Green_Room_of_the_White_House.jpg" target="_blank" rel="noopener noreferrer">Chuck Kennedy</a> / <a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener noreferrer">Public domain</a>
+    </figcaption>
+  </figure>
+
+  <div class="mag__body">
+    <h2>今天：Buena Vista 之后</h2>
+    <p>1996 年，一批上了年纪的古巴乐手被请进哈瓦那的一间录音室，录了后来叫《Buena Vista Social Club》的唱片；1997 年发行，1999 年 Wenders 的纪录片把它变成了全球现象。</p>
+    <p>问题是：那张唱片让 Compay Segundo、Ibrahim Ferrer、Omara Portuondo 在七八十岁成了国际明星，也让他们中的一些人在成名后不久就去世了（Ferrer 2005，Compay 2003）。</p>
+    <p>「再发现」这个词因此有点尴尬：这些歌一直在古巴活着，只是别处的人晚了一百年才听见。</p>
+    <h2>直达电台</h2>
+  </div>
+
+  <p class="mag__cta">
+    <a class="mag__more" href={countryHref}>
+      去古巴页听全部电台
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h13M12 5l7 7-7 7" />
+      </svg>
+    </a>
+  </p>
+
+  <div class="mag__body">
+    <h2>延伸：去听完整的现场</h2>
+  </div>
+
+  <p class="mag__cta">
+    <a class="mag__more" href={extUrl} target="_blank" rel="noopener noreferrer">
+      Cubarte · 古巴文化门户
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h13M12 5l7 7-7 7" />
+      </svg>
+    </a>
+  </p>
+
+  <p class="mag__outro">
+    现在去古巴页挑一个台。你会先听到 timba、reggaetón 和大量谈话节目；son 在今天的电台里已经是"经典曲目"。但注意听低音：那种一步一顿、绕开重拍的走法，是从 tres 与陶罐那里一路传下来的。
+  </p>
+</Magazine>

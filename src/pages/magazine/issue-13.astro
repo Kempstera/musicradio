@@ -1,0 +1,95 @@
+---
+// 文案页：版式全部由 layouts/Magazine.astro 承担。期号清单在 src/lib/issues.ts，加一期只改那一处。
+// 页脚（往期列表、落款）由版式自动生成，这里不要写 .mag__endmatter。
+import Magazine from '../../layouts/Magazine.astro';
+
+const hero = '/magazine/finland-joik.jpg';
+const inline = '/magazine/finland-kantele.jpg';
+const ogImage = '/magazine/og-issue-13.jpg';
+const countryHref = '/countries/finland/';
+const extUrl = 'https://kalevalaseura.fi/en';
+---
+
+<Magazine
+  title="卡勒瓦拉与 joik：两种「没有和声」的北方声音"
+  description="一种是把史诗唱成四音步的老人，一种是对着一个人、一只狼或一片湖唱歌的萨米人。两种声音都没有和声，因为它们本来就不需要第二个人。大洲巡礼 · 每月之声 Vol. 13。"
+  lang="zh"
+  altHref="/magazine/issue-13-en/"
+  altLabel="Read in English"
+  kicker="大洲巡礼 · 每月之声"
+  issue="Vol. 13 | 芬兰"
+  headline="卡勒瓦拉与 joik：两种「没有和声」的北方声音"
+  readTime="阅读约 3 分钟"
+  issueNav={{ href: '/magazine/issue-12/', label: '上一期 · Vol. 12' }}
+  ogImage={ogImage}
+>
+  <figure class="mag__hero" style="--hero-pos: 50% 50%">
+    <img src={hero} alt="一位萨米老妇人站在草地上，手扶着一面框鼓，身后是帐篷与树林" fetchpriority="high" decoding="async" />
+    <figcaption>
+      萨米歌手 Berit Alette Mienna，2025 年 Riddu Riđđu 音乐节 · 摄影 <a href="https://commons.wikimedia.org/wiki/File:Berit_Alette_Mienna_at_2025_Riddu_Ri%C4%91%C4%91u.jpg" target="_blank" rel="noopener noreferrer">John Sears</a> / <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+    </figcaption>
+  </figure>
+
+  <blockquote>
+    <p>我想唱，让歌从舌头上流下来。</p>
+    <cite>《卡勒瓦拉》开篇（大意）</cite>
+  </blockquote>
+
+  <div class="mag__body">
+    <p class="mag__lead">在芬兰，史诗不是念的，是唱的。两个人在长凳上对坐，手拉手，一个人唱一行，另一个人接一行；没有乐器，没有和声，膝盖一起一落地打拍子。</p>
+    <p>这种唱法叫 runolaulu。19 世纪，一个乡村医生把它一句一句记下来，编成了一本书：《卡勒瓦拉》。</p>
+    <h2>声音：四个音步，五个音</h2>
+    <p>runolaulu 的格律很硬：每行四个重音，前三个词配上扬的调子，最后一个词往下落。押韵不靠韵脚，靠头韵——一行里几个词的辅音要相撞。</p>
+    <p>旋律窄到五个音以内，反复同一句。听起来像念经，其实更像有人在你耳边把一件事慢慢说出来。</p>
+    <p>唯一的乐器是康特勒琴（kantele）：最初五根弦，后来加到十几、二十几根。它不是伴奏，是给歌垫一层空气。</p>
+    <h2>场合：婚礼、熊的葬礼、治病</h2>
+    <p>这些歌原本不是文学，是工具。婚礼上唱，教新人该怎么做；熊被猎杀后唱，因为熊在这套信仰里是特殊的；有人病了也唱，词里带着"从哪来、往哪去"的交代。</p>
+    <p>所以它的句式高度程式化：固定的开头、固定的称呼、大段重复。记的人不必背整首，只要记住骨架。</p>
+    <p>19 世纪，这些歌开始消失。教堂不喜欢它们，因为它们是"异教的"；现代化的生活也不需要它们。</p>
+    <h2>人物：Lönnrot 与 1835 / 1849</h2>
+    <p>Elias Lönnrot 是个乡村医生，也是收集者。他走了十几趟卡累利阿，把不同人唱的片段记下来，拼成一个连贯的叙事：1835 年出第一版（三十二首诗），1849 年出扩编版（五十首，约两万两千行）。</p>
+    <p>这件事本身有争议：他做了编辑，做了排序，也做了一些改写。所以《卡勒瓦拉》既是民间史诗，也是一部 19 世纪的文学作品——这两件事它同时是。</p>
+    <p>它对芬兰的意义超出了文学：1860 年代起，它成了语言与民族认同的核心文本；西贝柳斯 1892 年的《库勒沃》直接从这里取题材。</p>
+  </div>
+
+  <figure class="mag__figure" style="--fig-pos: 50% 50%">
+    <img src={inline} alt="佩卡·哈洛宁的油画：一位老人坐在木箱边弹康特勒琴，光线昏暗" loading="lazy" decoding="async" />
+    <figcaption>
+      Pekka Halonen《弹康特勒琴的人》，19 世纪末 · 摄影 <a href="https://commons.wikimedia.org/wiki/File:Pekka_Halonen_-_The_Kantele_Player.jpg" target="_blank" rel="noopener noreferrer">Pekka Halonen</a> / <a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener noreferrer">Public domain</a>
+    </figcaption>
+  </figure>
+
+  <div class="mag__body">
+    <h2>今天：joik 不是「关于」，而是「就是」</h2>
+    <p>芬兰北部的萨米人有另一种唱法：joik。它没有歌词，也不描述对象——joik 一只狼，不是唱关于狼的歌，而是把那只狼"唱出来"。</p>
+    <p>这一点常被外面的人误会：joik 不是表演，也不是赞美诗。它是称呼，是记忆，是一种把人和地方绑在一起的记号。</p>
+    <p>20 世纪很长一段时间，萨米孩子在寄宿学校里因为唱 joik 被处罚，因为教会认为它"不敬"。今天它在音乐节上被听见——Riddu Riđđu 就是其中一个——也仍在被讨论：谁有资格唱，唱给谁听。</p>
+    <h2>直达电台</h2>
+  </div>
+
+  <p class="mag__cta">
+    <a class="mag__more" href={countryHref}>
+      去芬兰页听全部电台
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h13M12 5l7 7-7 7" />
+      </svg>
+    </a>
+  </p>
+
+  <div class="mag__body">
+    <h2>延伸：去听完整的现场</h2>
+  </div>
+
+  <p class="mag__cta">
+    <a class="mag__more" href={extUrl} target="_blank" rel="noopener noreferrer">
+      卡勒瓦拉学会 · 史诗的版本、录音与档案
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h13M12 5l7 7-7 7" />
+      </svg>
+    </a>
+  </p>
+
+  <p class="mag__outro">
+    现在去芬兰页挑一个台。你会听到金属乐队、电子乐和很安静的民谣节目。芬兰的电台有一个习惯：深夜会放很长的人声作品，不加伴奏。听见那种没有和声、一个人一直唱下去的东西时，你可以想想：它其实不需要第二个声部。
+  </p>
+</Magazine>

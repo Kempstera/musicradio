@@ -1,0 +1,94 @@
+---
+// 文案页：版式全部由 layouts/Magazine.astro 承担。期号清单在 src/lib/issues.ts，加一期只改那一处。
+// 页脚（往期列表、落款）由版式自动生成，这里不要写 .mag__endmatter。
+import Magazine from '../../layouts/Magazine.astro';
+
+const hero = '/magazine/mali-toumani.jpg';
+const inline = '/magazine/mali-kora.jpg';
+const ogImage = '/magazine/og-issue-05.jpg';
+const countryHref = '/countries/mali/';
+const extUrl = 'https://www.toumanidiabate.com/';
+---
+
+<Magazine
+  title="科拉琴的 21 根弦：一个家族守着八百年的曲库"
+  description="在西非，弹科拉琴的人不是「音乐人」，是史官、外交官和调解人——这个身份是世袭的。从曼丁帝国的史诗到伦敦的电子乐现场，一条线拉了八百年。大洲巡礼 · 每月之声 Vol. 05。"
+  lang="zh"
+  altHref="/magazine/issue-05-en/"
+  altLabel="Read in English"
+  kicker="大洲巡礼 · 每月之声"
+  issue="Vol. 05 | 马里"
+  headline="科拉琴的 21 根弦：一个家族守着八百年的曲库"
+  readTime="阅读约 3 分钟"
+  issueNav={{ href: '/magazine/issue-04/', label: '上一期 · Vol. 04' }}
+  ogImage={ogImage}
+>
+  <figure class="mag__hero" style="--hero-pos: 50% 50%">
+    <img src={hero} alt="Toumani Diabaté 身穿金色长袍，在暗色舞台上弹奏科拉琴" fetchpriority="high" decoding="async" />
+    <figcaption>
+      Toumani Diabaté，科拉琴世家第 71 代 · 摄影 <a href="https://commons.wikimedia.org/wiki/File:Toumani_Diabate_and_His_Kora_(16694631450).jpg" target="_blank" rel="noopener noreferrer">Michael Coghlan</a> / <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>
+    </figcaption>
+  </figure>
+
+  <blockquote>
+    <p>当一个老人死去，一座图书馆就烧掉了。</p>
+    <cite>阿马杜·昂帕泰·巴，马里作家</cite>
+  </blockquote>
+
+  <div class="mag__body">
+    <p class="mag__lead">一只剖开的葫芦，蒙上一张牛皮，插一根长木颈，挂上 21 根弦——这就是科拉琴。在西非，它不只是一种乐器：弹它的人记得这片土地上所有人的家谱。</p>
+    <p>这些人叫 jeli（法语写作 griot）。他们的职业是世袭的：父亲弹，儿子弹，一直往前数，能数到曼丁帝国的宫廷。</p>
+    <h2>声音：21 根弦，两只手，三个声部</h2>
+    <p>科拉琴的弦分两排，右手弹高音，左手弹低音。老手能在一条旋律下面同时铺一层低音、再插一段对位——一个人干三个人的活。</p>
+    <p>它不按西方的大小调定弦。同一个家族、同一个村子，调弦方式可能都不一样；有一整套地方调弦法，名字都是地名。所以两支科拉琴碰在一起，往往需要重新调过才能合奏。</p>
+    <p>声音的底子是金属的：弦是尼龙，但琴桥把弦压得很紧，拨下去有一种硬亮，像拨竖琴的钢丝。</p>
+    <h2>场合：婚礼、命名礼，和一场谈判</h2>
+    <p>jeli 的工作场所不是音乐厅。婚礼上他唱两家人的祖先，把两条家谱接起来；孩子出生第七天的命名礼上，他负责说出这个孩子应该成为谁。</p>
+    <p>更少被提到的一半工作是调解：两个家族争地、争婚约、争面子，jeli 站在中间，用歌把双方的家世各夸一遍，让谁都下不来台也谁都下得了台。</p>
+    <p>所以「音乐家」这个词在这里太窄。他是档案，也是外交。</p>
+    <h2>人物：Toumani Diabaté 与第 71 代</h2>
+    <p>Toumani Diabaté（1965–2024）出自这样一个家族，按谱系算是第 71 代。他父亲 Sidiki Diabaté 是把这个乐器带进录音室的一代人之一。</p>
+    <p>1987 年，他录了《Kaira》——一张只有科拉琴的独奏唱片，没有任何伴奏。在那之前，科拉琴通常藏在乐队后面；那张唱片把它单独摆到了正中间。</p>
+    <p>之后他一直在做同一件事的不同版本：和 Ballaké Sissoko 做双科拉（《New Ancient Strings》，1999），和马里的吉他手 Ali Farka Touré 做对话（《In the Heart of the Moon》，2005，拿了格莱美），又和伦敦、巴塞罗那的乐手做跨界。</p>
+  </div>
+
+  <figure class="mag__figure" style="--fig-pos: 50% 50%">
+    <img src={inline} alt="Jali Fily Cissokho 身穿红袍弹奏科拉琴，琴身是剖开的葫芦" loading="lazy" decoding="async" />
+    <figcaption>
+      一只葫芦、一张牛皮、21 根尼龙弦：科拉琴的全部构造 · 摄影 <a href="https://commons.wikimedia.org/wiki/File:Jali_Fily_Cissokho_-_Kora-Player.jpg" target="_blank" rel="noopener noreferrer">kevinzim</a> / <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>
+    </figcaption>
+  </figure>
+
+  <div class="mag__body">
+    <h2>今天：采样、移民与新一代</h2>
+    <p>科拉琴现在出现在很多地方：电影配乐、电子舞曲的采样、伦敦的爵士现场。这带来一个老问题——一段被采样的科拉琴，还算不算 jeli 的歌？</p>
+    <p>在巴马科，答案是分两派的。学院派把科拉琴搬进课堂，按谱教学；家族派仍然坚持「你得先知道自己是谁，才能弹这段」。两边都承认对方的琴弹得好，但都不认为那是同一件事。</p>
+    <h2>直达电台</h2>
+  </div>
+
+  <p class="mag__cta">
+    <a class="mag__more" href={countryHref}>
+      去马里页听全部电台
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h13M12 5l7 7-7 7" />
+      </svg>
+    </a>
+  </p>
+
+  <div class="mag__body">
+    <h2>延伸：去听完整的现场</h2>
+  </div>
+
+  <p class="mag__cta">
+    <a class="mag__more" href={extUrl} target="_blank" rel="noopener noreferrer">
+      Toumani Diabaté 官网 · 唱片目录与家族谱系
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h13M12 5l7 7-7 7" />
+      </svg>
+    </a>
+  </p>
+
+  <p class="mag__outro">
+    现在去马里页随便点一个台。你多半会听到曼丁流行乐——电吉他、鼓机、自动调音，听起来离科拉琴很远。但注意副歌下面那条一直在走的低音：那是科拉琴的弹法，被电贝斯接手了。八百年没有断，只是换了件乐器。
+  </p>
+</Magazine>

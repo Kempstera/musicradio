@@ -3,7 +3,6 @@
 # 专栏约定的对外地址带 .html 后缀（/magazine/issue-01.html），
 # 但 Astro 默认输出目录式路径（/magazine/issue-01/index.html）。
 # 这里把两种写法接起来，外部链接怎么写都能到，且只保留一个规范地址。
-
 /magazine/issue-01.html     /magazine/issue-01/     301
 /magazine/issue-01-en.html  /magazine/issue-01-en/  301
 /magazine/issue-02.html     /magazine/issue-02/     301
@@ -12,6 +11,24 @@
 /magazine/issue-03-en.html  /magazine/issue-03-en/  301
 /magazine/issue-04.html     /magazine/issue-04/     301
 /magazine/issue-04-en.html  /magazine/issue-04-en/  301
+/magazine/issue-05.html     /magazine/issue-05/     301
+/magazine/issue-05-en.html  /magazine/issue-05-en/  301
+/magazine/issue-06.html     /magazine/issue-06/     301
+/magazine/issue-06-en.html  /magazine/issue-06-en/  301
+/magazine/issue-07.html     /magazine/issue-07/     301
+/magazine/issue-07-en.html  /magazine/issue-07-en/  301
+/magazine/issue-08.html     /magazine/issue-08/     301
+/magazine/issue-08-en.html  /magazine/issue-08-en/  301
+/magazine/issue-09.html     /magazine/issue-09/     301
+/magazine/issue-09-en.html  /magazine/issue-09-en/  301
+/magazine/issue-10.html     /magazine/issue-10/     301
+/magazine/issue-10-en.html  /magazine/issue-10-en/  301
+/magazine/issue-11.html     /magazine/issue-11/     301
+/magazine/issue-11-en.html  /magazine/issue-11-en/  301
+/magazine/issue-12.html     /magazine/issue-12/     301
+/magazine/issue-12-en.html  /magazine/issue-12-en/  301
+/magazine/issue-13.html     /magazine/issue-13/     301
+/magazine/issue-13-en.html  /magazine/issue-13-en/  301
 
 # /magazine/ 本身是**目录页**（src/pages/magazine/index.astro），不要再 301 到当期：
 # 那是「没有目录可翻」的权宜之计，期数一多，读者就找不到旧内容了。

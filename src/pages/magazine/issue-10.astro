@@ -1,0 +1,95 @@
+---
+// 文案页：版式全部由 layouts/Magazine.astro 承担。期号清单在 src/lib/issues.ts，加一期只改那一处。
+// 页脚（往期列表、落款）由版式自动生成，这里不要写 .mag__endmatter。
+import Magazine from '../../layouts/Magazine.astro';
+
+const hero = '/magazine/mongolia-throat.jpg';
+const inline = '/magazine/mongolia-morin.jpg';
+const ogImage = '/magazine/og-issue-10.jpg';
+const countryHref = '/countries/mongolia/';
+const extUrl = 'https://ich.unesco.org/en/lists';
+---
+
+<Magazine
+  title="呼麦与长调：一个人的嗓子里有两个声部"
+  description="一个人，一个嗓子，同时发出两个音。草原上的另一种唱法更慢——一首歌只有几行字，能唱三分钟。两种声音都指向同一件事：让声音走得更远。大洲巡礼 · 每月之声 Vol. 10。"
+  lang="zh"
+  altHref="/magazine/issue-10-en/"
+  altLabel="Read in English"
+  kicker="大洲巡礼 · 每月之声"
+  issue="Vol. 10 | 蒙古"
+  headline="呼麦与长调：一个人的嗓子里有两个声部"
+  readTime="阅读约 3 分钟"
+  issueNav={{ href: '/magazine/issue-09/', label: '上一期 · Vol. 09' }}
+  ogImage={ogImage}
+>
+  <figure class="mag__hero" style="--hero-pos: 50% 50%">
+    <img src={hero} alt="两名穿传统长袍的蒙古乐手在室内演奏马头琴，墙上挂着唐卡" fetchpriority="high" decoding="async" />
+    <figcaption>
+      马头琴与歌：草原上两件最常一起出现的东西 · 摄影 <a href="https://commons.wikimedia.org/wiki/File:MongolianthroatsingersAmsterdam.JPG" target="_blank" rel="noopener noreferrer">Jimfbleak</a> / <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>
+    </figcaption>
+  </figure>
+
+  <blockquote>
+    <p>长调与草原上的游牧生活、与马、与风直接相关。</p>
+    <cite>UNESCO 名录说明（大意）</cite>
+  </blockquote>
+
+  <div class="mag__body">
+    <p class="mag__lead">呼麦最容易被当成杂技：一个人唱一个低音，同时在上头飘一个哨音，两个音清清楚楚是两回事。第一次听的人常常要凑近音箱，确认那不是两个人。</p>
+    <p>但它不是杂技。在草原上，它原本是一种让声音传得远、传得进风里的办法。</p>
+    <h2>声音：一个基音，一串泛音</h2>
+    <p>人的嗓子发出一个基音，同时在口腔里选出一串泛音放大——技术上就是这么回事。做起来要在喉部挤出第二个振动源，再用舌头和口腔把某一个泛音挑出来。</p>
+    <p>有几种类型：khoomei 是基础的那种，音色厚；sygyt 把泛音推到最高，像哨子；kargyraa 把基音压到最低，像石头滚过地面。</p>
+    <p>另一种唱法完全相反：长调（urtyn duu）。节拍是自由的，一个字可以拖十几秒，中间加一串往下滑的装饰音（nugalaa）。一首长调只有几行词，唱完要三分钟。</p>
+    <h2>场合：风里、毡房里、马背上</h2>
+    <p>长调在户外唱。牧民在放羊、赶马、找走失的牲口时唱；也有专门给牲畜唱的调子，让羊群安定下来。这些歌的功能不是表演，是让声音覆盖一片地。</p>
+    <p>所以它的旋律线条长、音区高、不加和声。和声会让声音变厚，但不会让它变远。</p>
+    <p>呼麦的场景更小一些：毡房里、聚会时、比赛中。它靠得近听才有效果——两个音要同时进到一个人的耳朵里。</p>
+    <h2>人物：从牧场到音乐学院</h2>
+    <p>2005 年，长调被教科文组织宣布为「人类口头与非物质遗产杰作」（当时还叫这个名字），2008 年并入代表作名录；马头琴同年进入名录。</p>
+    <p>这两件事促成了一个转变：原本靠家庭与牧场传承的东西，开始进课堂。乌兰巴托的音乐学院有呼麦课，也有长调课；考试要唱，毕业要唱。</p>
+    <p>好处是存下来了，坏处是标准变窄了——学院给一个统一的版本，地方的差异就容易被抹平。</p>
+  </div>
+
+  <figure class="mag__figure" style="--fig-pos: 50% 50%">
+    <img src={inline} alt="一排乐手坐在乌兰巴托的屋顶上拉马头琴，背景是城市与蓝天" loading="lazy" decoding="async" />
+    <figcaption>
+      乌兰巴托：马头琴从牧场进了城，但没有离开露天 · 摄影 <a href="https://commons.wikimedia.org/wiki/File:Morin_Khuur_performance_in_Ulaanbaatar.jpg" target="_blank" rel="noopener noreferrer">Quintin Soloviev</a> / <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+    </figcaption>
+  </figure>
+
+  <div class="mag__body">
+    <h2>今天：乌兰巴托的年轻人</h2>
+    <p>蒙古一半以上的人口住在乌兰巴托。牧场在退，城市在长，呼麦也跟着变了：它进了摇滚乐队、进了金属、进了电子音乐，在国外的世界音乐节上，它常常是这个国家最容易被认出的声音。</p>
+    <p>这带来一个新的问题：一个在柏林夜店里被采样的呼麦，和牧场上对着风唱的那一段，还是不是同一件事？</p>
+    <p>乌兰巴托的年轻乐手大多不纠结这个。他们的答案很直接：先让它活着，再讨论它是什么。</p>
+    <h2>直达电台</h2>
+  </div>
+
+  <p class="mag__cta">
+    <a class="mag__more" href={countryHref}>
+      去蒙古页听全部电台
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h13M12 5l7 7-7 7" />
+      </svg>
+    </a>
+  </p>
+
+  <div class="mag__body">
+    <h2>延伸：去听完整的现场</h2>
+  </div>
+
+  <p class="mag__cta">
+    <a class="mag__more" href={extUrl} target="_blank" rel="noopener noreferrer">
+      UNESCO 名录 · 长调与马头琴都在其中
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h13M12 5l7 7-7 7" />
+      </svg>
+    </a>
+  </p>
+
+  <p class="mag__outro">
+    现在去蒙古页挑一个台。这里只有八个台，白天多是流行歌和长调节目混着放。如果你听到一段只有人声、没有伴奏的长音，别急着判断它跑没跑调——那是自由节拍，它本来就不打算跟谁对齐。
+  </p>
+</Magazine>

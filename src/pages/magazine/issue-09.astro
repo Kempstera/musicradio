@@ -1,0 +1,95 @@
+---
+// 文案页：版式全部由 layouts/Magazine.astro 承担。期号清单在 src/lib/issues.ts，加一期只改那一处。
+// 页脚（往期列表、落款）由版式自动生成，这里不要写 .mag__endmatter。
+import Magazine from '../../layouts/Magazine.astro';
+
+const hero = '/magazine/indonesia-gongs.jpg';
+const inline = '/magazine/indonesia-wayang.jpg';
+const ogImage = '/magazine/og-issue-09.jpg';
+const countryHref = '/countries/indonesia/';
+const extUrl = 'https://ich.unesco.org/en/RL/01607';
+---
+
+<Magazine
+  title="加麦兰：一整个乐团就是一件乐器"
+  description="几十个人，没有指挥，没有独奏，却像一个人在演奏。加麦兰的秘密不在演奏者，在乐器本身——它们是按一整套音高铸出来的，换一套就合不上。大洲巡礼 · 每月之声 Vol. 09。"
+  lang="zh"
+  altHref="/magazine/issue-09-en/"
+  altLabel="Read in English"
+  kicker="大洲巡礼 · 每月之声"
+  issue="Vol. 09 | 印度尼西亚"
+  headline="加麦兰：一整个乐团就是一件乐器"
+  readTime="阅读约 3 分钟"
+  issueNav={{ href: '/magazine/issue-08/', label: '上一期 · Vol. 08' }}
+  ogImage={ogImage}
+>
+  <figure class="mag__hero" style="--hero-pos: 50% 50%">
+    <img src={hero} alt="一名乐手站在一排悬挂的青铜大锣之间，手持红色鼓槌" fetchpriority="high" decoding="async" />
+    <figcaption>
+      一排 gong：加麦兰里最低的那一层，一敲就是整个乐团的底 · 摄影 <a href="https://commons.wikimedia.org/wiki/File:Peralatan_Gamelan_(Gong).jpg" target="_blank" rel="noopener noreferrer">Herusutimbul</a> / <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+    </figcaption>
+  </figure>
+
+  <blockquote>
+    <p>旋律由一组乐器同时奏出；多件乐器以交错的声部合成一个节奏。</p>
+    <cite>联合国教科文组织 2021 年名录说明</cite>
+  </blockquote>
+
+  <div class="mag__body">
+    <p class="mag__lead">第一次看加麦兰排练，最不习惯的是没有指挥。几十个人坐着，谁也没抬手，音乐就开始了；中途变速、转段、收尾，也没有人给信号。</p>
+    <p>他们不是在"跟着"谁。他们是在听同一件乐器——只不过这件乐器被拆成了二十几个人的手。</p>
+    <h2>声音：两套音阶，一套乐器</h2>
+    <p>爪哇和巴厘的加麦兰用两套音阶：slendro（五个音，间隔接近平均）和 pelog（七个音，间隔很不平均）。一支乐团通常两套都有，但同一时间只用一套。</p>
+    <p>乐器是铸出来的，不是调出来的。一套加麦兰在铸造时就被定死了一组音高，换一套乐器的某个音，整套就不合了。所以乐团不"调音"，只"配一套"。</p>
+    <p>最典型的手法叫交错：两个人各打一半，合起来才是一条完整的旋律。听的人听到的是一条线，做的人做的是两半。</p>
+    <h2>场合：仪式、皮影与宫廷</h2>
+    <p>加麦兰不是音乐会音乐。它在仪式上奏，在婚礼上奏，在皮影戏（wayang kulit）后面奏——一场皮影从晚上九点演到天亮，乐团就在幕布后面坐一整夜，跟着剧情走。</p>
+    <p>爪哇有两套宫廷传统（日惹与梭罗），风格更慢、更克制；巴厘的更亮、更快，常常用来配合庙会与舞蹈。</p>
+    <p>同一个词，两个岛，两种性格。</p>
+    <h2>人物：谁在指挥</h2>
+    <p>如果一定要找指挥，那是鼓手（kendang）：他用鼓点给速度、给转折、给段落。但鼓手不是站在前面的那个人，他坐在乐团中间。</p>
+    <p>另一层结构是锣。最大的锣一响，标志一个大段落结束；小一些的锣标记更小的单位。整套音乐像一圈一圈的钟，把人锁在同一个时间里。</p>
+    <p>这种结构老得很：爪哇的婆罗浮屠（8 世纪）浮雕上已经刻着加麦兰的乐器。</p>
+  </div>
+
+  <figure class="mag__figure" style="--fig-pos: 50% 50%">
+    <img src={inline} alt="皮影戏（哇扬）演出：白色幕布上投出精致的人物影子和灯光" loading="lazy" decoding="async" />
+    <figcaption>
+      哇扬皮影：加麦兰最常见的搭档，一演就是一整夜 · 摄影 <a href="https://commons.wikimedia.org/wiki/File:Pertunjukan_Wayang_Kulit.jpg" target="_blank" rel="noopener noreferrer">FaizAttariqi</a> / <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+    </figcaption>
+  </figure>
+
+  <div class="mag__body">
+    <h2>今天：2021 年与课堂</h2>
+    <p>2021 年 12 月，联合国教科文组织把加麦兰列入人类非物质文化遗产名录。申报材料里反复强调一件事：它不只是表演，还包括铸乐器的人和调音的人。</p>
+    <p>在印尼，加麦兰现在既是音乐学院的正课，也是小学的课外活动；在国外，很多大学有整套加麦兰，学生在课上学的第一件事往往不是技巧，而是"不要抢"。</p>
+    <p>1889 年巴黎世博会上，爪哇加麦兰第一次大规模被西方听见——这件事后来被反复提起，作为西方现代音乐转向的一个注脚。但那一次，印尼人只是被展出的对象。</p>
+    <h2>直达电台</h2>
+  </div>
+
+  <p class="mag__cta">
+    <a class="mag__more" href={countryHref}>
+      去印度尼西亚页听全部电台
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h13M12 5l7 7-7 7" />
+      </svg>
+    </a>
+  </p>
+
+  <div class="mag__body">
+    <h2>延伸：去听完整的现场</h2>
+  </div>
+
+  <p class="mag__cta">
+    <a class="mag__more" href={extUrl} target="_blank" rel="noopener noreferrer">
+      UNESCO · 加麦兰（2021 年列入）
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h13M12 5l7 7-7 7" />
+      </svg>
+    </a>
+  </p>
+
+  <p class="mag__outro">
+    现在去印度尼西亚页挑一个台。你会听到 dangdut、流行歌、宗教诵经，加麦兰在电台里并不常见。但如果碰上节庆时段，会有一段青铜的声音插进来——很慢，很密，像有人在很远的地方敲一口钟，而你知道那口钟有多大。
+  </p>
+</Magazine>

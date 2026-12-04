@@ -5,28 +5,31 @@
 // 好处是① 切换语言时立刻跟着变，不需要任何事件② 脚本挂掉也不会变成空白。
 // 非中文一律给英文版（专栏目前只有中英两版），所以判据写成「不是 zh 就是英文」。
 //
-// 主图是 2026 年 10 月 Oireachtas na Samhna（基拉尼）酒馆里的一圈乐手（Wikimedia Commons，
-// CC BY-SA 4.0，署名压在卡片右上角）。自托管在 public/magazine/：Commons 原站在部分网络下
-// 会间歇性超时，首屏主图不能赌它。宽构图按 2.13:1 裁过，卡片是 16:9，靠 object-fit 微裁两侧。
-const hero = '/magazine/ireland-oireachtas-session.jpg';
+// 主图是萨米议会开幕式上 Inga Máret Gaup Juuso 唱 joik 的现场（Wikimedia Commons，
+// CC BY 2.0，Sámediggi / Sametinget 摄，署名压在卡片右上角）。
+// 正文主图是另一位歌手的人像特写，脸落在画面下部，压到卡片的深色遮罩里就看不见了 ——
+// 卡片这张刻意选了脸在画面上缘的横构图，左侧留出空墙给文字。
+// 自托管在 public/magazine/：Commons 原站在部分网络下会间歇性超时，首屏主图不能赌它。
+// 宽构图按 2.13:1 裁过，卡片是 16:9，靠 object-fit 微裁两侧。
+const hero = '/magazine/finland-joik-live.jpg';
 ---
 
 <section class="spot" aria-label="Featured spotlight">
   <div class="spot__inner">
-    <a class="spot__card spot__card--zh" href="/magazine/issue-04/">
+    <a class="spot__card spot__card--zh" href="/magazine/issue-13/">
       <img class="spot__img" src={hero} alt="" loading="lazy" decoding="async" />
       <span class="spot__veil" aria-hidden="true"></span>
-      <span class="spot__credit">Oireachtas na Samhna 2026 · Pdeburca / CC BY-SA 4.0</span>
+      <span class="spot__credit">Sámediggi / Sametinget · CC BY 2.0</span>
       <span class="spot__content">
         <span class="spot__tag">
           <span class="spot__badge">最新一期</span>
           <span class="spot__series">音乐文化双周刊</span>
-          <span class="spot__vol">Vol. 04 | 爱尔兰</span>
+          <span class="spot__vol">Vol. 13 | 芬兰</span>
         </span>
-        <span class="spot__title">冬夜的独唱：sean-nós 与那些不伴奏的歌</span>
+        <span class="spot__title">卡勒瓦拉与 joik：两种「没有和声」的北方声音</span>
         <span class="spot__desc">
-          1905 年，第一批爱尔兰语歌被录进蜡筒。
-          没有和声、没有伴奏，一个人一张嘴。
+          一种是把史诗唱成四音步的老人，
+          一种是对着一个人、一只狼或一片湖唱歌的萨米人。
         </span>
         <span class="spot__foot">
           <span class="spot__cta">
@@ -40,20 +43,20 @@ const hero = '/magazine/ireland-oireachtas-session.jpg';
       </span>
     </a>
 
-    <a class="spot__card spot__card--en" href="/magazine/issue-04-en/">
+    <a class="spot__card spot__card--en" href="/magazine/issue-13-en/">
       <img class="spot__img" src={hero} alt="" loading="lazy" decoding="async" />
       <span class="spot__veil" aria-hidden="true"></span>
-      <span class="spot__credit">Oireachtas na Samhna 2026 · Pdeburca / CC BY-SA 4.0</span>
+      <span class="spot__credit">Sámediggi / Sametinget · CC BY 2.0</span>
       <span class="spot__content">
         <span class="spot__tag">
           <span class="spot__badge">Latest issue</span>
           <span class="spot__series">A Music-Culture Fortnightly</span>
-          <span class="spot__vol">Vol. 04 | Ireland</span>
+          <span class="spot__vol">Vol. 13 | Finland</span>
         </span>
-        <span class="spot__title">A Solo on a Winter Night: sean-nós and the Songs With No Accompaniment</span>
+        <span class="spot__title">The Kalevala and the Joik: Two Northern Sounds Without Harmony</span>
         <span class="spot__desc">
-          No harmony, no accompaniment: one voice,
-          and a song older than the name it was given.
+          An old man sings an epic in four beats. A Sámi song is
+          addressed to a person, a wolf, or a lake.
         </span>
         <span class="spot__foot">
           <span class="spot__cta">
@@ -173,8 +176,9 @@ const hero = '/magazine/ireland-oireachtas-session.jpg';
     width: 100%;
     height: 100%;
     object-fit: cover;
-    /* 这一期的主图是横构图的舞台全景（已是 2.13:1），居中取景即可；
-       Vol.01 是竖构图人像，必须抬到 20% 才不会切在鼻梁下方。 */
+    /* 每期的主图都是 2.13:1 的横构图，卡片是 16:9，居中取景只微裁两侧。
+       如果哪天换了竖构图人像，必须在这里把取景点往上抬（Vol.01 用过 50% 20%），
+       否则 cover 会把脸切在鼻梁下方。 */
     object-position: 50% 50%;
     /* 图加载不出来时，这块暖褐渐变自己撑住版面 */
     background: linear-gradient(150deg, #4a3c2c, #1b1712 70%);
