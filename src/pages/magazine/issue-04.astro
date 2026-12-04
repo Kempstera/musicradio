@@ -1,0 +1,180 @@
+---
+// 大洲巡礼 · 每月之声 —— Vol. 04（中文版）
+//
+// 版面全部由 layouts/Magazine.astro 承担，这里只放文案。跟前三期同一种做法。
+// 前三期分别往南美（木箱里的鼓）、非洲之角（只有五个音）、高加索（三个声部）走，
+// 这一期上爱尔兰西海岸：没有和声、没有乐器，乐器就是一个人一口气。
+import Magazine from '../../layouts/Magazine.astro';
+
+// 两张都是 Wikimedia Commons 的实拍，自托管在 public/magazine/：
+// - 主图：2026 年 10 月 30 日，Oireachtas na Samhna（基拉尼）酒馆里的一圈乐手，
+//   Pdeburca / CC BY-SA 4.0。原图 4000×1786，按版面 2.31:1 取景后裁成 2.13:1 → 1200×563。
+//   为什么不用歌手单人像：Commons 上那张 Nell Ní Chróinín（2014）是 2500×3150 的竖构图
+//   近景，横切成 2.13:1 必然切掉下巴，宁可换一张有场合的实拍。
+// - 插图：Carna（Ard 一带）的大西洋海岸，JoachimKohler-HB / CC BY-SA 4.0。
+//   原图 4800×3200，裁 2.63:1 → 1400×533。
+// upload.wikimedia.org 在部分网络下会间歇超时，首屏主图不能赌它，所以一律自托管。
+const hero = '/magazine/ireland-oireachtas-session.jpg';
+const inline = '/magazine/ireland-carna-coast.jpg';
+
+// 分享图另存 1200×630：固定尺寸，省得各平台自己去猜怎么裁。
+const ogImage = '/magazine/og-issue-04.jpg';
+
+const irelandHref = '/countries/ireland/';
+const archiveUrl = 'https://www.joeheaney.org/';
+---
+
+<Magazine
+  title="冬夜的独唱：sean-nós 与那些不伴奏的歌"
+  description="1905 年，第一批爱尔兰语歌被录进蜡筒。没有和声、没有伴奏，一个人一张嘴，怎么把一首歌唱成一段历史——以及把它带到两个大洲的 Joe Heaney。大洲巡礼 · 每月之声 Vol. 04。"
+  lang="zh"
+  altHref="/magazine/issue-04-en/"
+  altLabel="Read in English"
+  kicker="大洲巡礼 · 每月之声"
+  issue="Vol. 04 | 爱尔兰"
+  headline="冬夜的独唱：sean-nós 与那些不伴奏的歌"
+  readTime="阅读约 8 分钟"
+  issueNav={{ href: '/magazine/issue-03/', label: '上一期 · Vol.03' }}
+  ogImage={ogImage}
+>
+  <figure class="mag__hero" style="--hero-pos: 50% 50%">
+    <img src={hero} alt="酒馆里的一圈乐手：有人在拉小提琴，有人抱着吉他，桌上放着啤酒，墙上贴着海报" fetchpriority="high" decoding="async" />
+    <figcaption>
+      Oireachtas na Samhna 2026，基拉尼的一场 session · 摄影 <a href="https://commons.wikimedia.org/wiki/File:Ceol_ag_Oireachtas_na_Samhna_26_Cill_Airne.jpg" target="_blank" rel="noopener noreferrer">Pdeburca</a> / <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+    </figcaption>
+  </figure>
+
+  <blockquote>
+    <p>那是历史上所有爱尔兰风笛手一起发出的声音。</p>
+    <cite>Joe Heaney 谈 neá · 转引自 Sean Williams，《New Hibernia Review》2004 年第一期</cite>
+  </blockquote>
+
+  <div class="mag__body">
+    <p class="mag__lead">
+      爱尔兰西部的冬天，天黑得比晚饭还早。屋外是雨，是风，是大西洋。屋里一圈人坐着，
+      没有人报幕；一个人清一下嗓子，开口唱。没有前奏，没有伴奏，也没有第二个声音来接他。
+    </p>
+    <p>
+      这种唱法叫 sean-nós，爱尔兰语里就是「老样子」。名字并不古老：把它固定成一个唱法的名称，
+      是 1940 年代初在 Oireachtas na Gaeilge（爱尔兰语艺术节）上的事——当时需要把这种唱法，
+      与更流行、受过美声训练的唱法分开。
+    </p>
+    <p>
+      歌本身比名字老得多。第一批录音是 1905 年：教士 Richard Henebry（Risteard De Hindeberg）
+      在沃特福德郡的 An Rinn 与 Cill Ghobnait 用蜡筒录下当地歌手，那批蜡筒今天仍能在
+      爱尔兰传统音乐档案馆（ITMA）的网站上听见。1907 年，奥地利民族学家 Rudolf Trebitsch
+      又带着录音机走了一遍沃特福德、凯里、多尼戈尔和都柏林。
+    </p>
+
+    <h2>声音：一条不用换气的线</h2>
+    <p>
+      第一次听 sean-nós，多数人会觉得它没拍子。确实没有固定节拍。歌由 <em>cuisle</em> 推着走——
+      这个词是「脉搏」，跟的是诗的行数，不是鼓点。一句可以拖得很长，长到你以为他要停了，
+      他又拐一个弯接下去。
+    </p>
+    <p>
+      装饰音是这套唱法的骨架。一个音节上能绕三四个音，而且每一遍都不一样：同一个歌手唱同一首歌，
+      第二段和第三段不会完全相同。装饰多落在弱音节上，作用不是炫技，是把上一句和下一句之间的
+      空隙填住，让声音不断线。
+    </p>
+    <p>
+      还有两件反直觉的事。一是几乎不用颤音：美声里那种稳定的波动，在这里被当成杂质，
+      声音薄一点、干一点都算正常。二是鼻腔共鸣：许多歌手把声音送到鼻腔，得到一个介于唱和哼
+      之间的音色。Joe Heaney 管它叫 <em>neá</em>，说那是在脑子里给自己留一个持续的低音，
+      好让音准不掉。
+    </p>
+    <p>
+      三个地方三种唱法。康尼马拉（Connemara）最花，几乎每个词都要装饰一遍；芒斯特（Munster）
+      也花，但装饰音之间跨得更宽；多尼戈尔（Donegal）反过来，音更高、更开、装饰最少，
+      一般认为受过苏格兰盖尔语唱法的影响。所以「sean-nós 是什么样」，答案取决于你站在哪个郡。
+    </p>
+
+    <h2>场合：火边的一圈人，不是舞台</h2>
+    <p>
+      这种歌原本不在音乐厅里。冬天夜长，村里人聚到某一家的厨房，围着火坐成一圈，轮流唱。
+      不唱的人说故事、出谜语、讲闲话。这个场合叫 <em>céilí</em>——今天多半指舞会，
+      原意只是「串门」。
+    </p>
+    <p>
+      唱的人不必站起来，也不必面对听众。有人会侧过身对着墙角，闭着眼唱：声音聚拢，
+      也更容易记住几十段词。听的人并不安静，唱到动情处会有人插一句「Maith thú」（好样的），
+      或者握住歌手的手，跟着节奏一圈一圈地摇。这个动作叫 <em>windáil</em>，
+      握着的那只手就是歌手的节拍器。
+    </p>
+    <p>
+      歌的内容也不是风花雪月。在康尼马拉，海是最常见的题材：船翻了，人没回来，母亲在海边等。
+      还有唱移民的——十九世纪到二十世纪，西海岸的人一批批上船去波士顿、去利物浦，
+      送行时唱的歌，后来成了留下的人唱的歌。
+    </p>
+    <p>
+      这就是它不需要和声、也不需要伴奏的原因。一首歌要装下的是一件事：谁在哪一年，
+      因为什么走了，或者死了。伴奏会占掉那个位置。
+    </p>
+
+    <h2>人物：Joe Heaney，从 Carna 的厨房到西雅图的课堂</h2>
+    <p>
+      这套唱法在二十世纪差点断掉。爱尔兰语在西部退潮，年轻人进城，厨房里的圈子散了。
+      把它接住的人里最有名的一个，是 Joe Heaney（爱尔兰语名 Seosamh Ó hÉanaí）。
+    </p>
+    <p>
+      1919 年他生在康尼马拉的 Carna，一个爱尔兰语村庄。他说自己五岁开始唱，但害羞，
+      二十岁才敢在人前开口；会唱的歌超过五百首，绝大多数是小时候在村里学的。1949 年他去了伦敦，
+      在工地干活，混进民谣圈，开始为 Topic 与 Gael-Linn 录音。1957 年，Gael-Linn 出了他的
+      78 转唱片，一面是《Caoineadh na dTrí Máire》（三位玛利亚的哭丧歌）——那是商业发行的
+      最早一批 sean-nós 录音之一。
+    </p>
+    <p>
+      1959 年，BBC 的 Peter Kennedy 为他录了一批带子，后来做成一张不公开发行的唱片
+      （BBC LP 22570）。1965 年他受邀去纽波特民谣节，唱完没有回欧洲，留在了纽约。1982 年，
+      他拿到美国国家艺术基金会第一批「国家遗产奖」；同年起在西雅图的华盛顿大学做驻校艺术家，
+      直到 1984 年 5 月 1 日在那里去世。
+    </p>
+    <p>
+      他留下的不只是唱片。华盛顿大学的 Joe Heaney Collection 后来并入戈尔韦的爱尔兰国立大学，
+      做成公开网站 joeheaney.org：三百首歌，带歌词转写与英译。想知道一个人怎么把一首歌
+      唱满七分钟，那里比任何精选集都直接。
+    </p>
+  </div>
+
+  <figure class="mag__figure" style="--fig-pos: 50% 50%">
+    <img src={inline} alt="康尼马拉 Carna 一带的大西洋海岸：低矮的石墙、礁石、浅蓝的海水，坡上有几栋白房子" loading="lazy" decoding="async" />
+    <figcaption>
+      Carna 的海岸，Ard 一带 · 摄影 <a href="https://commons.wikimedia.org/wiki/File:Atlantikk%C3%BCste_und_H%C3%A4user_in_Ard_(Carna),_Connemara,_Co._Galway_(2014).jpg" target="_blank" rel="noopener noreferrer">JoachimKohler-HB</a> / <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+    </figcaption>
+  </figure>
+
+  <div class="mag__body">
+    <h2>直达电台</h2>
+  </div>
+
+  <p class="mag__cta">
+    <a class="mag__more" href={irelandHref}>
+      去爱尔兰页听全部电台
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h13M12 5l7 7-7 7" />
+      </svg>
+    </a>
+  </p>
+
+  <div class="mag__body">
+    <h2>延伸：Joe Heaney 档案</h2>
+  </div>
+
+  <p class="mag__cta">
+    <a class="mag__more" href={archiveUrl} target="_blank" rel="noopener noreferrer">
+      joeheaney.org · 三百首歌的录音、转写与英译
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h13M12 5l7 7-7 7" />
+      </svg>
+    </a>
+  </p>
+
+  <p class="mag__outro">
+    现在去爱尔兰页随便点开一个台：白天多半是流行、摇滚和谈话节目，sean-nós 挤不进去。
+    它只剩下几个固定的位置——十月的 Oireachtas，和一年一度的 Corn Uí Riada 决赛，
+    参赛者轮流上台，一个人一张嘴，没有伴奏。2014 年那个奖给了 Nell Ní Chróinín：
+    历来最年轻的得主，也是马斯克里（Múscraí）——Seán Ó Riada 的家乡——第一个拿到它的人。
+    她唱的是《Cuisle mo Chroí》和《An Chóisire》。
+  </p>
+
+</Magazine>

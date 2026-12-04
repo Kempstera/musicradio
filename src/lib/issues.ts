@@ -35,6 +35,22 @@ export interface Issue {
 
 export const ISSUES: Issue[] = [
   {
+    vol: 'Vol. 04',
+    region: { zh: '爱尔兰', en: 'Ireland' },
+    title: {
+      zh: '冬夜的独唱：sean-nós 与那些不伴奏的歌',
+      en: 'A Solo on a Winter Night: sean-nós and the Songs With No Accompaniment',
+    },
+    blurb: {
+      zh: '1905 年，第一批爱尔兰语歌被录进蜡筒。没有和声、没有伴奏，一个人一张嘴，把谁在哪一年走了这件事唱成一段历史。',
+      en: 'In 1905 the first Irish-language songs were cut into wax. No harmony, no accompaniment — one voice holding the year someone left, and why.',
+    },
+    href: { zh: '/magazine/issue-04/', en: '/magazine/issue-04-en/' },
+    date: '2026-12-18',
+    read: { zh: '阅读约 8 分钟', en: '8 min read' },
+    cover: '/magazine/ireland-oireachtas-session.jpg',
+  },
+  {
     vol: 'Vol. 03',
     region: { zh: '高加索', en: 'The Caucasus' },
     title: {

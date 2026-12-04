@@ -70,6 +70,7 @@
 | **V11.0** | 11-22 | 双周刊第二期 | Vol.02「亚的斯亚贝巴的五声音阶：Mulatu Astatke 与 Ethio-jazz」，中英双语两页；首页焦点卡换到 Vol.02；四页补 hreflang 三行（zh-CN / en / x-default）—— 杂志是全站唯一排出两套真实 URL 的板块，不声明对应关系会被判重复内容；分享图从全站封面改成每期专用 1200×630（`og-issue-01/02.jpg`），文章自己的照片比通用图更能换来点击；`/magazine/` 与 `.html` 别名同步跟到当期 |
 | **V11.1** | 12-04 | 双周刊第三期 | Vol.03「三个声音：格鲁吉亚复调与那首上了太空的饮酒歌」——从 1977 年旅行者号金唱片里的《Chakrulo》讲到 supra 餐桌上的三个声部，再到 Anzor Erkomaishvili 与 Rustavi 把山谷搬进音乐厅、2001 年 UNESCO 名录与 Basiani 的教堂传承。主图 Basiani 男声合唱团、插图 Rustavi 舞台，均为 Commons 实拍、自托管、图注带作者与许可证双链接；另出 `og-issue-03.jpg`。首页焦点卡、旧两期页眉入口、`/magazine/` 301 目标全部指向 Vol.03，feed 补第三条。版式层只动一处：图注里的「CC BY-SA 4.0」整串不换行，窄屏不再被拆成「CC BY-」「SA 4.0」两截 |
 | **V11.2** | 12-04 | 专栏目录页 | `/magazine/` 从「301 到当期」改成真正的目录（全部往期一览）：封面缩略图 + 期号/地区/标题/提要/日期，「最新」标在当期，底部一条 RSS 订阅；中英两套列表按 `html[lang]` 显隐（两边链接本身就不一样）。期号清单收进 `src/lib/issues.ts` —— 加一期只改这一处，首页焦点卡取 `LATEST_ISSUE`、目录页与正文页脚都从 `ISSUES` 排，不用再手改四五处。正文页脚新增「往期」列表（自动排除本期）与「全部往期 · 目录」，页脚落款同时收进版式，六页各写一遍的 `.mag__endmatter` 删掉；页眉导航与页脚补「双周刊」入口，首页焦点卡右下角加一条往期入口 |
+| **V11.3** | 12-04 | 双周刊第四期 | Vol.04「冬夜的独唱：sean-nós 与那些不伴奏的歌」——从 1905 年 Henebry 在沃特福德录下的蜡筒、1940 年代初 Oireachtas 上定下的「老样子」之名，讲到 cuisle 与装饰音、céilí 厨房里的一圈人，再到 Joe Heaney（1919–1984）：1957 年 Gael-Linn 78 转、1959 年 BBC 录音、1965 年纽波特、1982 年 NEA 首届国家遗产奖，以及 joeheaney.org 的三百首歌。主图 Oireachtas na Samhna 2026 酒馆 session（Pdeburca / CC BY-SA 4.0）、插图 Carna 海岸（JoachimKohler-HB / CC BY-SA 4.0），图注双链接、自托管，另出 `og-issue-04.jpg`。首页焦点卡与旧三期「最新一期」入口改指 Vol.04，`_redirects` 补两条 `.html` 别名，feed 补第四条 |
 
 ---
 

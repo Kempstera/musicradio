@@ -25,6 +25,13 @@ const DIST = process.env.MR_OUTDIR
 // 上新一期时两处都要加 —— 漏了这里，页面能看，但 RSS 会少一条。
 const ISSUES = [
   {
+    zh: { title: '冬夜的独唱：sean-nós 与那些不伴奏的歌', path: '/magazine/issue-04/' },
+    en: { title: 'A Solo on a Winter Night: sean-nós and the Songs With No Accompaniment', path: '/magazine/issue-04-en/' },
+    vol: 'Vol. 04',
+    source: 'src/pages/magazine/issue-04.astro',
+    fallbackDate: '2026-12-18',
+  },
+  {
     zh: { title: '三个声音：格鲁吉亚复调与那首上了太空的饮酒歌', path: '/magazine/issue-03/' },
     en: { title: 'Three Voices: Georgian Polyphony and the Drinking Song That Went to Space', path: '/magazine/issue-03-en/' },
     vol: 'Vol. 03',

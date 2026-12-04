@@ -1,0 +1,202 @@
+---
+// 大洲巡礼 · 每月之声 —— Vol. 04（英文版）
+//
+// 与中文版共用 layouts/Magazine.astro：版式只有一份，两页之间不会漂移。
+// Vol.01 went to Peru (a drum built by the oppressed), Vol.02 to the Horn of Africa
+// (a world of only five notes), Vol.03 up to the Caucasus (three throats as the instrument).
+// This one goes to the west coast of Ireland, where there is no harmony, no instrument,
+// and one voice has to carry a whole night.
+import Magazine from '../../layouts/Magazine.astro';
+
+// Both photos are Wikimedia Commons, self-hosted in public/magazine/:
+// - hero: a session in a Killarney pub during Oireachtas na Samhna, 30 October 2026,
+//   Pdeburca / CC BY-SA 4.0. Original 4000×1786, cropped to the 2.13:1 masthead
+//   ratio, 1200×563. Why not the available portrait of a singer: the Commons photo of
+//   Nell Ní Chróinín (2014) is 2500×3150 — a close portrait that loses its chin in any
+//   2.13:1 crop. An occasion picture beats a mutilated face.
+// - inline: the Atlantic coast at Ard, Carna, JoachimKohler-HB / CC BY-SA 4.0.
+//   Original 4800×3200, cropped to 2.63:1, 1400×533.
+// upload.wikimedia.org intermittently times out on some networks; the hero is a
+// first-paint element, so we never depend on it at runtime.
+const hero = '/magazine/ireland-oireachtas-session.jpg';
+const inline = '/magazine/ireland-carna-coast.jpg';
+
+// Share card gets its own 1200×630 file so every platform receives a fixed size.
+const ogImage = '/magazine/og-issue-04.jpg';
+
+const irelandHref = '/countries/ireland/';
+const archiveUrl = 'https://www.joeheaney.org/';
+---
+
+<Magazine
+  title="A Solo on a Winter Night: sean-nós and the Songs With No Accompaniment"
+  description="In 1905 the first Irish-language songs were cut into wax. No harmony, no accompaniment, one voice: how a song becomes a record of history — and the man who carried it to two continents, Joe Heaney. Continental Tour · Voice of the Month, Vol. 04."
+  lang="en"
+  altHref="/magazine/issue-04/"
+  altLabel="阅读中文版"
+  kicker="Continental Tour · Voice of the Month"
+  issue="Vol. 04 | Ireland"
+  headline="A Solo on a Winter Night: sean-nós and the Songs With No Accompaniment"
+  readTime="8 min read"
+  issueNav={{ href: '/magazine/issue-03-en/', label: 'Previous · Vol.03' }}
+  ogImage={ogImage}
+>
+  <figure class="mag__hero" style="--hero-pos: 50% 50%">
+    <img src={hero} alt="A circle of musicians in a pub: fiddles, a guitar, pints on the table, posters on the wall" fetchpriority="high" decoding="async" />
+    <figcaption>
+      A session in Killarney, Oireachtas na Samhna 2026 · photo by <a href="https://commons.wikimedia.org/wiki/File:Ceol_ag_Oireachtas_na_Samhna_26_Cill_Airne.jpg" target="_blank" rel="noopener noreferrer">Pdeburca</a> / <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+    </figcaption>
+  </figure>
+
+  <blockquote>
+    <p>The sound of a thousand Irish pipers all through history.</p>
+    <cite>Joe Heaney on the neá · quoted in Sean Williams, New Hibernia Review, 2004</cite>
+  </blockquote>
+
+  <div class="mag__body">
+    <p class="mag__lead">
+      Winter in the west of Ireland: dark falls before dinner. Outside it is rain, wind, the
+      Atlantic. Inside, a circle of people, no announcement — one person clears their throat and
+      starts. No introduction, no accompaniment, and no second voice coming in to meet them.
+    </p>
+    <p>
+      The style is called sean-nós, which in Irish means “the old way.” The name is not old.
+      It settled on the singing in the early 1940s at Oireachtas na Gaeilge, the Irish-language
+      arts festival, at a moment when a line had to be drawn between this and the more popular,
+      bel-canto-trained way of singing.
+    </p>
+    <p>
+      The songs are far older than the name. The first recordings were made in 1905: the priest
+      Richard Henebry (Risteard De Hindeberg) cut local singers onto wax cylinders at An Rinn and
+      Cill Ghobnait in County Waterford, and those cylinders can still be heard on the website of
+      the Irish Traditional Music Archive. In 1907 the Austrian ethnologist Rudolf Trebitsch
+      arrived with a recorder and worked through Waterford, Kerry, Donegal and Dublin.
+    </p>
+
+    <h2>The Sound: One Line, Nowhere to Breathe</h2>
+    <p>
+      Most people hearing sean-nós for the first time think it has no beat. It has no fixed beat.
+      The song is carried by the <em>cuisle</em> — the word means “pulse” — and the pulse follows
+      the metre of the poem, not a drum. A phrase can run so long that you think the singer has
+      finished, and then it turns a corner and keeps going.
+    </p>
+    <p>
+      Ornament is the skeleton of the style. Three or four notes can turn on a single syllable,
+      and no two verses are alike: the same singer, the same song, and the second verse will not
+      match the third. The ornament usually falls on unstressed syllables, and its job is not
+      display — it fills the gaps between phrases so the voice never breaks.
+    </p>
+    <p>
+      Two things run against instinct. First, almost no vibrato: the steady wave of trained
+      singing is treated here as an impurity, and a thin, dry tone is perfectly acceptable.
+      Second, nasal resonance: many singers place the voice in the nose, producing a timbre
+      somewhere between singing and humming. Joe Heaney called it the <em>neá</em> and said it
+      gave him a quiet drone inside his head to hold the pitch.
+    </p>
+    <p>
+      Three regions, three ways. Connemara is the most ornate — nearly every word decorated.
+      Munster is ornate too, but its ornaments span wider intervals. Donegal goes the other way:
+      higher, more open, least ornamented, apparently under the influence of Scottish Gaelic
+      singing. So the answer to “what does sean-nós sound like” depends on which county you are
+      standing in.
+    </p>
+
+    <h2>The Occasion: A Circle by the Fire, Not a Stage</h2>
+    <p>
+      This was never concert-hall music. Winter nights are long; people gathered in someone's
+      kitchen, sat in a circle around the fire and sang in turn. Those who did not sing told
+      stories, posed riddles, passed on gossip. The occasion was a <em>céilí</em> — today the word
+      mostly means a dance, but it originally meant a visit.
+    </p>
+    <p>
+      The singer did not have to stand, or face the room. Some turned to the corner and sang with
+      their eyes closed: the sound gathers, and it is easier to hold dozens of verses in mind.
+      Listeners were not silent. At a moving line someone might call out “Maith thú!” — good for
+      you — or take the singer's hand and swing it, in time, in a small circle. The gesture is
+      called <em>windáil</em>, and the held hand is the singer's metronome.
+    </p>
+    <p>
+      Nor were the songs decorative. In Connemara the sea is the commonest subject: a boat lost,
+      a man not coming back, a mother waiting on the shore. Others are about emigration — through
+      the nineteenth and twentieth centuries the west coast left in waves for Boston and
+      Liverpool, and the songs sung at the quay became the songs sung by those who stayed.
+    </p>
+    <p>
+      That is why it needs no harmony and no accompaniment. A song has to hold one thing: who
+      left, or died, in which year, and why. An instrument would take up that space.
+    </p>
+
+    <h2>The Man: Joe Heaney, from a Kitchen in Carna to a Classroom in Seattle</h2>
+    <p>
+      The tradition nearly broke in the twentieth century. Irish retreated along the west, the
+      young left for the cities, the kitchen circles emptied. Among the people who caught it, the
+      best known is Joe Heaney — Seosamh Ó hÉanaí.
+    </p>
+    <p>
+      He was born in 1919 in Carna, an Irish-speaking village in Connemara. He said he began
+      singing at five but was too shy to sing in public until he was twenty; his repertoire ran
+      past five hundred songs, nearly all learned in the village as a child. In 1949 he went to
+      London, worked on building sites, fell in with the folk revival and began recording for
+      Topic and Gael-Linn. In 1957 Gael-Linn issued his 78 rpm record, with “Caoineadh na dTrí
+      Máire” — the lament of the three Marys — on one side: one of the first commercially released
+      recordings of sean-nós.
+    </p>
+    <p>
+      In 1959 Peter Kennedy recorded him for the BBC; the tapes became an LP that was never
+      commercially issued (BBC LP 22570). In 1965 he was invited to the Newport Folk Festival,
+      did not go back, and settled in New York. In 1982 he received one of the first National
+      Heritage Fellowships from the National Endowment for the Arts, and from that year until his
+      death on 1 May 1984 he was artist-in-residence at the University of Washington in Seattle.
+    </p>
+    <p>
+      What he left behind is not only records. The Joe Heaney Collection at the University of
+      Washington later passed to the University of Ireland at Galway and became a public archive,
+      joeheaney.org: three hundred songs with transcripts and English translations. If you want to
+      know how one person holds a song for seven minutes, that is a more direct answer than any
+      compilation.
+    </p>
+  </div>
+
+  <figure class="mag__figure" style="--fig-pos: 50% 50%">
+    <img src={inline} alt="The Atlantic coast at Carna, Connemara: low stone walls, wet rock, pale blue water, a few white houses on the slope" loading="lazy" decoding="async" />
+    <figcaption>
+      The coast at Ard, Carna · photo by <a href="https://commons.wikimedia.org/wiki/File:Atlantikk%C3%BCste_und_H%C3%A4user_in_Ard_(Carna),_Connemara,_Co._Galway_(2014).jpg" target="_blank" rel="noopener noreferrer">JoachimKohler-HB</a> / <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+    </figcaption>
+  </figure>
+
+  <div class="mag__body">
+    <h2>Listen Now</h2>
+  </div>
+
+  <p class="mag__cta">
+    <a class="mag__more" href={irelandHref}>
+      Every station in Ireland
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h13M12 5l7 7-7 7" />
+      </svg>
+    </a>
+  </p>
+
+  <div class="mag__body">
+    <h2>Further Listening: The Joe Heaney Archive</h2>
+  </div>
+
+  <p class="mag__cta">
+    <a class="mag__more" href={archiveUrl} target="_blank" rel="noopener noreferrer">
+      joeheaney.org · 300 songs, transcripts and translations
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h13M12 5l7 7-7 7" />
+      </svg>
+    </a>
+  </p>
+
+  <p class="mag__outro">
+    Open the Ireland page now and pick a station: daytime is pop, rock and phone-ins, and
+    sean-nós does not get in. It survives in a few fixed slots — the Oireachtas in October, and
+    the Corn Uí Riada, where the contestants take the stage one at a time, one voice, no
+    accompaniment. In 2014 the cup went to Nell Ní Chróinín: the youngest winner on record, and
+    the first from Múscraí, Seán Ó Riada's own place. She won with “Cuisle mo Chroí” and
+    “An Chóisire.”
+  </p>
+
+</Magazine>
