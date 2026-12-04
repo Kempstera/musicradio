@@ -88,8 +88,8 @@ const ISSUES = [
     date: '2026-08-14',
   },
   {
-    zh: { title: '冬夜的独唱：sean-nós 与「不伴奏的歌」', path: '/magazine/issue-04/' },
-    en: { title: 'A Winter Night, One Voice: sean-nós and the Song Without Accompaniment', path: '/magazine/issue-04-en/' },
+    zh: { title: '冬夜的独唱：sean‑nós 与「不伴奏的歌」', path: '/magazine/issue-04/' },
+    en: { title: 'A Winter Night, One Voice: sean‑nós and the Song Without Accompaniment', path: '/magazine/issue-04-en/' },
     vol: 'Vol. 04',
     source: 'src/pages/magazine/issue-04.astro',
     date: '2026-07-31',

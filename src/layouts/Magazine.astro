@@ -330,20 +330,14 @@ const GF =
       font-weight: 600;
       color: var(--mag-gold-deep);
     }
-    @supports (initial-letter: 2) {
-      .mag__body > p.mag__lead::first-letter {
-        -webkit-initial-letter: 2;
-        initial-letter: 2;
-        padding-right: 0.14em;
-      }
-    }
-    @supports not (initial-letter: 2) {
-      .mag__body > p.mag__lead::first-letter {
-        float: left;
-        font-size: 3.15em;
-        line-height: 0.82;
-        padding: 0.04em 0.1em 0 0;
-      }
+    /* 一律用 float 做首字下沉，不用 initial-letter。
+       Chrome 的 initial-letter 在 1.9 倍行高的正文里只缩进第一行，
+       第二行会折回字母下面，和下沉的首字母叠在一起（英文长段落上很明显）。 */
+    .mag__body > p.mag__lead::first-letter {
+      float: left;
+      font-size: 3.15em;
+      line-height: 0.82;
+      padding: 0.04em 0.13em 0 0;
     }
 
     /* 中文不做首字下沉：汉字是方块，浮起来会把第一行咬出一个不规则缺口，

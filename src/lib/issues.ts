@@ -51,7 +51,7 @@ export const ISSUES: Issue[] = [
     },
     href: { zh: '/magazine/issue-13/', en: '/magazine/issue-13-en/' },
     date: '2026-12-04',
-    read: { zh: '阅读约 4 分钟', en: '4 min read' },
+    read: { zh: '阅读约 9 分钟', en: '10 min read' },
     cover: '/magazine/finland-joik.jpg',
   },
   {
@@ -67,7 +67,7 @@ export const ISSUES: Issue[] = [
     },
     href: { zh: '/magazine/issue-12/', en: '/magazine/issue-12-en/' },
     date: '2026-11-20',
-    read: { zh: '阅读约 4 分钟', en: '4 min read' },
+    read: { zh: '阅读约 10 分钟', en: '10 min read' },
     cover: '/magazine/cuba-trumpet.jpg',
   },
   {
@@ -83,7 +83,7 @@ export const ISSUES: Issue[] = [
     },
     href: { zh: '/magazine/issue-11/', en: '/magazine/issue-11-en/' },
     date: '2026-11-06',
-    read: { zh: '阅读约 4 分钟', en: '4 min read' },
+    read: { zh: '阅读约 8 分钟', en: '9 min read' },
     cover: '/magazine/japan-tsugaru.jpg',
   },
   {
@@ -99,7 +99,7 @@ export const ISSUES: Issue[] = [
     },
     href: { zh: '/magazine/issue-10/', en: '/magazine/issue-10-en/' },
     date: '2026-10-23',
-    read: { zh: '阅读约 4 分钟', en: '4 min read' },
+    read: { zh: '阅读约 8 分钟', en: '9 min read' },
     cover: '/magazine/mongolia-throat.jpg',
   },
   {
@@ -115,7 +115,7 @@ export const ISSUES: Issue[] = [
     },
     href: { zh: '/magazine/issue-09/', en: '/magazine/issue-09-en/' },
     date: '2026-10-09',
-    read: { zh: '阅读约 4 分钟', en: '4 min read' },
+    read: { zh: '阅读约 9 分钟', en: '10 min read' },
     cover: '/magazine/indonesia-gongs.jpg',
   },
   {
@@ -131,7 +131,7 @@ export const ISSUES: Issue[] = [
     },
     href: { zh: '/magazine/issue-08/', en: '/magazine/issue-08-en/' },
     date: '2026-09-25',
-    read: { zh: '阅读约 4 分钟', en: '4 min read' },
+    read: { zh: '阅读约 9 分钟', en: '10 min read' },
     cover: '/magazine/uruguay-llamadas.jpg',
   },
   {
@@ -147,7 +147,7 @@ export const ISSUES: Issue[] = [
     },
     href: { zh: '/magazine/issue-07/', en: '/magazine/issue-07-en/' },
     date: '2026-09-11',
-    read: { zh: '阅读约 4 分钟', en: '4 min read' },
+    read: { zh: '阅读约 10 分钟', en: '11 min read' },
     cover: '/magazine/bulgaria-choir.jpg',
   },
   {
@@ -163,7 +163,7 @@ export const ISSUES: Issue[] = [
     },
     href: { zh: '/magazine/issue-06/', en: '/magazine/issue-06-en/' },
     date: '2026-08-28',
-    read: { zh: '阅读约 6 分钟', en: '6 min read' },
+    read: { zh: '阅读约 9 分钟', en: '9 min read' },
     cover: '/magazine/portugal-mariza.jpg',
   },
   {
@@ -179,23 +179,23 @@ export const ISSUES: Issue[] = [
     },
     href: { zh: '/magazine/issue-05/', en: '/magazine/issue-05-en/' },
     date: '2026-08-14',
-    read: { zh: '阅读约 7 分钟', en: '7 min read' },
+    read: { zh: '阅读约 9 分钟', en: '10 min read' },
     cover: '/magazine/mali-toumani.jpg',
   },
   {
     vol: 'Vol. 04',
     region: { zh: '爱尔兰', en: 'Ireland' },
     title: {
-      zh: '冬夜的独唱：sean-nós 与「不伴奏的歌」',
-      en: 'A Winter Night, One Voice: sean-nós and the Song Without Accompaniment',
+      zh: '冬夜的独唱：sean‑nós 与「不伴奏的歌」',
+      en: 'A Winter Night, One Voice: sean‑nós and the Song Without Accompaniment',
     },
     blurb: {
-      zh: '爱尔兰西岸有一种唱法：不用乐器、不用和声，一个人从头唱到尾。它叫 sean-nós——「旧的方式」。在大饥荒与语言流失之后，它成了这个岛最不肯放手的东西。',
-      en: 'On Ireland’s western seaboard there is a way of singing with no instrument and no harmony — one person, start to finish. It is called sean-nós: the old way.',
+      zh: '爱尔兰西岸有一种唱法：不用乐器、不用和声，一个人从头唱到尾。它叫 sean‑nós——「旧的方式」。在大饥荒与语言流失之后，它成了这个岛最不肯放手的东西。',
+      en: 'On Ireland’s western seaboard there is a way of singing with no instrument and no harmony — one person, start to finish. It is called sean‑nós: the old way.',
     },
     href: { zh: '/magazine/issue-04/', en: '/magazine/issue-04-en/' },
     date: '2026-07-31',
-    read: { zh: '阅读约 6 分钟', en: '6 min read' },
+    read: { zh: '阅读约 10 分钟', en: '11 min read' },
     cover: '/magazine/ireland-iarla.jpg',
   },
   {
