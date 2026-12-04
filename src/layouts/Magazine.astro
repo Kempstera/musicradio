@@ -9,6 +9,7 @@
 // 也不给站点增加任何依赖。
 import Base from './Base.astro';
 import { SITE_URL } from '../lib/config';
+import { ISSUES, issueByPath } from '../lib/issues';
 
 interface Props {
   title: string;
@@ -27,10 +28,9 @@ interface Props {
   /**
    * 与本篇相邻的另一期。放在页眉右上角、语言切换旁边。
    *
-   * 为什么要显式传：新一期上线后 /magazine/ 会被 301 指到最新一期，
-   * 旧一期就只剩直接输入地址这一条路——必须给一个看得见的入口，
-   * 否则读者永远发现不了它还在。翻旧期和看新期都走这一个字段，
-   * 语义由 label 决定，版式不必再分叉。
+   * 为什么要显式传：页眉右上角只有一格位置，放「上一期」还是「最新一期」
+   * 取决于这一页是哪一期，版式自己判断不了。语义由 label 决定，版式不分叉。
+   * 全部期数的清单在页脚（.mag__past）和 /magazine/ 目录页，不靠这里兜。
    */
   issueNav?: { href: string; label: string };
   /**
@@ -43,6 +43,13 @@ interface Props {
 const { title, description, lang, altHref, altLabel, kicker, headline, standfirst, issue, readTime,
   issueNav, ogImage } =
   Astro.props;
+
+// 这一页是哪一期 —— 用它把「自己」从页脚往期列表里排掉。
+// 认不出就当作没有（比如某期还没登记进 lib/issues.ts），那时页脚会列出全部。
+const self = issueByPath(Astro.url.pathname);
+const pastIssues = ISSUES.filter((it) => it !== self);
+// 页脚落款只要「Vol. 03」这半截，issue 传进来的是「Vol. 03 | 高加索」
+const volOnly = issue.split('|')[0].trim();
 
 // hreflang 只在杂志这一块做得起来，原因是结构性的：全站其他板块（首页、195 个国家页）
 // 是中英共用**同一个 URL**、靠 JS 换文案，根本没有第二个地址可以指；杂志是唯一
@@ -513,6 +520,133 @@ const GF =
       color: var(--mag-ink-2);
     }
 
+    /* ── 页脚：往期目录 ─────────────────────────────────────────────────── */
+    /* 读完一篇的人有两种去向：再读一期，或者回目录。这里一次给全，
+       不必让读者先回首页再找 —— 那是三期以内才忍得了的路径。 */
+    .mag__past {
+      /* 跟页脚、插图同宽（1000px），不跟正文同宽：它下面紧接的就是页脚那道
+         通栏罫线，两者宽度不一致会露出「一块窄的东西浮在宽的东西上面」。 */
+      max-width: calc(1000px + 2 * var(--gutter));
+      margin: clamp(2.8rem, 6vw, 4.2rem) auto 0;
+      padding: 0 var(--gutter);
+    }
+    .mag__past-inner {
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--mag-rule);
+    }
+    .mag__past-head {
+      margin: 0 0 0.35rem;
+      font-family: var(--f-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      color: var(--mag-gold-deep);
+    }
+    .mag__past-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    /* 分隔用极浅的线：这里是「存目」，不是内容，不该有卡片的分量 */
+    .mag__past-list li + li {
+      border-top: 1px solid var(--mag-rule-soft);
+    }
+    .mag__past-list a {
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      padding: 0.72rem 0;
+      text-decoration: none;
+      color: inherit;
+    }
+    .mag__past-vol {
+      flex: none;
+      font-family: var(--f-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      color: rgba(44, 44, 44, 0.42);
+    }
+    .mag__past-region {
+      flex: none;
+      font-family: var(--f-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      color: rgba(44, 44, 44, 0.3);
+    }
+    .mag__past-region::before {
+      content: '·';
+      margin-right: 0.65rem;
+      opacity: 0.6;
+    }
+    .mag__past-title {
+      /* 中文长标题在窄屏上会顶到箭头，允许折两行但不再多 */
+      min-width: 0;
+      font-family: var(--mag-body);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: rgba(44, 44, 44, 0.82);
+      transition: color var(--dur-2) var(--ease-out);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .mag__past-list a > svg {
+      flex: none;
+      margin-left: auto;
+      align-self: center;
+      color: rgba(44, 44, 44, 0.28);
+      transition: transform var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out);
+    }
+    @media (hover: hover) {
+      .mag__past-list a:hover .mag__past-title,
+      .mag__past-all:hover {
+        color: var(--mag-gold-deep);
+      }
+      .mag__past-list a:hover > svg {
+        transform: translateX(3px);
+        color: var(--mag-gold-deep);
+      }
+    }
+    .mag__past-all {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.95rem;
+      font-family: var(--f-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.12em;
+      color: rgba(44, 44, 44, 0.5);
+      text-decoration: none;
+      border-bottom: 1px solid var(--mag-rule);
+      padding-bottom: 0.2rem;
+      transition: color var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out);
+    }
+    .mag__past-all svg {
+      transition: transform var(--dur-2) var(--ease-out);
+    }
+    @media (hover: hover) {
+      .mag__past-all:hover {
+        border-color: var(--mag-gold);
+      }
+      .mag__past-all:hover svg {
+        transform: translateX(3px);
+      }
+    }
+    @media (max-width: 520px) {
+      /* 手机：期号与地区缩到同一行的两头，标题独占一行 */
+      .mag__past-list a {
+        flex-wrap: wrap;
+        gap: 0.3rem 0.55rem;
+      }
+      .mag__past-title {
+        flex: 1 1 100%;
+        order: 3;
+      }
+      .mag__past-list a > svg {
+        order: 2;
+      }
+    }
+
     .mag__endmatter {
       max-width: calc(1000px + 2 * var(--gutter));
       margin: clamp(3rem, 7vw, 5rem) auto 0;
@@ -570,6 +704,16 @@ const GF =
       .mag__back:hover {
         transform: none;
       }
+      .mag__past-title,
+      .mag__past-list a > svg,
+      .mag__past-all,
+      .mag__past-all svg {
+        transition: none;
+      }
+      .mag__past-list a:hover > svg,
+      .mag__past-all:hover svg {
+        transform: none;
+      }
     }
   </style>
 
@@ -597,5 +741,40 @@ const GF =
     </header>
 
     <slot />
+
+    {pastIssues.length > 0 && (
+      <aside class="mag__past" aria-label={lang === 'zh' ? '往期目录' : 'Past issues'}>
+        <div class="mag__past-inner">
+          <p class="mag__past-head">{lang === 'zh' ? '往期' : 'Past issues'}</p>
+          <ul class="mag__past-list">
+            {pastIssues.map((it) => (
+              <li>
+                <a href={it.href[lang]}>
+                  <span class="mag__past-vol">{it.vol}</span>
+                  <span class="mag__past-region">{it.region[lang]}</span>
+                  <span class="mag__past-title">{it.title[lang]}</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h13M12 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a class="mag__past-all" href="/magazine/">
+            {lang === 'zh' ? '全部往期 · 目录' : 'All issues'}
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h13M12 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </aside>
+    )}
+
+    <div class="mag__endmatter">
+      <div class="mag__endmatter-inner">
+        <a class="mag__back" href="/">{lang === 'zh' ? '← 回到首页' : '← Back to home'}</a>
+        <span class="mag__mark">{kicker} · {volOnly}</span>
+      </div>
+    </div>
   </article>
 </Base>

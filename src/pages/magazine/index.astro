@@ -1,0 +1,445 @@
+---
+// 《大洲巡礼 · 每月之声》—— 全部往期（专栏目录）
+//
+// 这是专栏的「书架」：从首页、正文页底部的往期列表、页眉导航、旧链接都能落到这里。
+// 之前 `/magazine/` 是 301 到当期的，等于没有目录可翻；期数一多，老人想看第二期
+// 就只能靠记忆敲地址。现在它就是目录本身。
+//
+// 语言：跟首页焦点卡同一个做法 —— 中英两套都写进 HTML，靠 html[lang] 用 CSS 显隐。
+// 这里比首页那张卡还多一层必要性：中英是不同的真实 URL（issue-03/ 与 issue-03-en/），
+// 不是同一页换文案，所以两套列表连链接都不一样，只能各排一份。
+import Base from '../../layouts/Base.astro';
+import { ISSUES, LATEST_ISSUE } from '../../lib/issues';
+
+const count = ISSUES.length;
+// 覆盖月份区间：从最早一期到最新一期，比写死「2026」耐用，也不会在跨年时出错
+const toMonth = (iso: string) => iso.slice(0, 7).replace('-', '.');
+const firstMonth = toMonth(ISSUES[ISSUES.length - 1].date);
+const lastMonth = toMonth(ISSUES[0].date);
+const span = firstMonth === lastMonth ? firstMonth : `${firstMonth} – ${lastMonth}`;
+const fmt = (iso: string) => iso.replace(/-/g, '.');
+
+const description =
+  `《大洲巡礼 · 每月之声》全部往期：每两周一期，一期一座土地的声音。已出 ${count} 期，` +
+  `从秘鲁的木箱鼓、埃塞俄比亚的五声音阶到格鲁吉亚的三个声部。`;
+---
+
+<Base title="双周刊 · 全部往期" description={description}>
+  <main class="arch">
+    <!-- ── 中文 ──────────────────────────────────────────────────────────── -->
+    <section class="arch__lang arch__lang--zh">
+      <header class="arch__head">
+        <div class="container container--narrow">
+          <p class="arch__kicker">音乐文化双周刊</p>
+          <h1 class="arch__title">全部往期</h1>
+          <p class="arch__lede">
+            每两周一期，一期一座土地的声音：先讲它的历史，再讲一个具体的人，
+            最后把能听的电台交给你自己挑。
+          </p>
+          <p class="arch__meta">
+            <span>{count} 期</span>
+            <i aria-hidden="true"></i>
+            <span>{span}</span>
+            <i aria-hidden="true"></i>
+            <span>每两周一期</span>
+          </p>
+        </div>
+      </header>
+
+      <div class="container container--narrow">
+        <ol class="arch__list">
+          {
+            ISSUES.map((it) => (
+              <li class="arch__item">
+                <a class="arch__link" href={it.href.zh}>
+                  <span class="arch__thumb">
+                    <img
+                      src={it.cover}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      style={`object-position:${it.coverPos ?? '50% 50%'}`}
+                    />
+                  </span>
+                  <span class="arch__body">
+                    <span class="arch__row">
+                      <span class="arch__vol">{it.vol}</span>
+                      <i class="arch__dot" aria-hidden="true" />
+                      <span class="arch__region">{it.region.zh}</span>
+                      {it.vol === LATEST_ISSUE.vol && <span class="arch__badge">最新</span>}
+                    </span>
+                    <span class="arch__h">{it.title.zh}</span>
+                    <span class="arch__blurb">{it.blurb.zh}</span>
+                    <span class="arch__foot">
+                      <span class="arch__date">{fmt(it.date)}</span>
+                      <span class="arch__read">{it.read.zh}</span>
+                      <span class="arch__go">
+                        阅读
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M5 12h13M12 5l7 7-7 7" />
+                        </svg>
+                      </span>
+                    </span>
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+
+        <p class="arch__feed">
+          <a href="/feed.xml">
+            订阅 RSS · 每期自动送进阅读器
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16" />
+              <circle cx="5" cy="19" r="1.6" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ── English ───────────────────────────────────────────────────────── -->
+    <section class="arch__lang arch__lang--en">
+      <header class="arch__head">
+        <div class="container container--narrow">
+          <p class="arch__kicker">A Music-Culture Fortnightly</p>
+          <h1 class="arch__title">All Issues</h1>
+          <p class="arch__lede">
+            One issue every two weeks, one patch of ground at a time: its history first,
+            then one particular person, and finally the radio stations for you to choose from.
+          </p>
+          <p class="arch__meta">
+            <span>{count} issues</span>
+            <i aria-hidden="true"></i>
+            <span>{span}</span>
+            <i aria-hidden="true"></i>
+            <span>one every two weeks</span>
+          </p>
+        </div>
+      </header>
+
+      <div class="container container--narrow">
+        <ol class="arch__list">
+          {
+            ISSUES.map((it) => (
+              <li class="arch__item">
+                <a class="arch__link" href={it.href.en}>
+                  <span class="arch__thumb">
+                    <img
+                      src={it.cover}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      style={`object-position:${it.coverPos ?? '50% 50%'}`}
+                    />
+                  </span>
+                  <span class="arch__body">
+                    <span class="arch__row">
+                      <span class="arch__vol">{it.vol}</span>
+                      <i class="arch__dot" aria-hidden="true" />
+                      <span class="arch__region">{it.region.en}</span>
+                      {it.vol === LATEST_ISSUE.vol && <span class="arch__badge">Latest</span>}
+                    </span>
+                    <span class="arch__h">{it.title.en}</span>
+                    <span class="arch__blurb">{it.blurb.en}</span>
+                    <span class="arch__foot">
+                      <span class="arch__date">{fmt(it.date)}</span>
+                      <span class="arch__read">{it.read.en}</span>
+                      <span class="arch__go">
+                        Read
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M5 12h13M12 5l7 7-7 7" />
+                        </svg>
+                      </span>
+                    </span>
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+
+        <p class="arch__feed">
+          <a href="/feed.xml">
+            Subscribe via RSS · every issue, straight into your reader
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16" />
+              <circle cx="5" cy="19" r="1.6" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+        </p>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<style>
+  /* 目录页是全站唯一要「按日期倒着读」的页面：一条一条排下来，
+     像书末的存目，不做网格。网格里三期还能看，三十期就成了调色板。 */
+  .arch {
+    padding: clamp(2.4rem, 6vw, 4rem) 0 clamp(3rem, 8vw, 6rem);
+  }
+
+  /* 双语显隐：不是中文就显示英文那份（与首页焦点卡同一套判据） */
+  .arch__lang--en {
+    display: none;
+  }
+  :global(html:not([lang^='zh'])) .arch__lang--zh {
+    display: none;
+  }
+  :global(html:not([lang^='zh'])) .arch__lang--en {
+    display: block;
+  }
+
+  .arch__head {
+    padding-bottom: clamp(1.6rem, 4vw, 2.4rem);
+  }
+
+  .arch__kicker {
+    font-family: var(--f-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--shu);
+  }
+
+  .arch__title {
+    margin: 0.7rem 0 0;
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: clamp(1.9rem, 5vw, 2.9rem);
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+  }
+
+  .arch__lede {
+    max-width: 34em;
+    margin: 1rem 0 0;
+    font-family: var(--f-serif);
+    font-size: clamp(0.95rem, 1.4vw, 1.02rem);
+    line-height: 1.9;
+    color: var(--ink-2);
+  }
+
+  .arch__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.8rem;
+    margin: 1.1rem 0 0;
+    font-family: var(--f-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    color: var(--ink-3);
+  }
+  /* 三个数据项之间用一枚 3px 的点隔开，比分隔符干净 */
+  .arch__meta i {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.6;
+  }
+
+  .arch__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--rule);
+  }
+
+  .arch__item {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  /* 整行可点：缩略图 + 文字块。拇指压暗一点，hover 才提亮 —— 
+     目录页最怕「每张封面都很跳」，眼睛没法顺着期号往下走。 */
+  .arch__link {
+    display: grid;
+    grid-template-columns: 232px 1fr;
+    gap: clamp(1rem, 3vw, 1.9rem);
+    align-items: start;
+    padding: clamp(1.2rem, 3vw, 1.7rem) 0;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .arch__thumb {
+    display: block;
+    overflow: hidden;
+    border-radius: var(--radius-xs);
+    background: linear-gradient(150deg, #4a3c2c, #1b1712 70%);
+    aspect-ratio: 16 / 10;
+  }
+  .arch__thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.92) brightness(0.96);
+    transition: transform 640ms var(--ease-out), filter var(--dur-3, 320ms) var(--ease-out);
+  }
+
+  .arch__body {
+    display: block;
+    padding-top: 0.15rem;
+  }
+
+  .arch__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--f-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.16em;
+    color: var(--ink-3);
+  }
+  .arch__vol {
+    color: var(--shu);
+  }
+  .arch__dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.55;
+  }
+  /* 「最新」只在当期出现：目录页最需要一眼看出「哪一期是新的」 */
+  .arch__badge {
+    padding: 0.1rem 0.36rem 0.14rem;
+    border: 1px solid rgba(177, 80, 58, 0.45);
+    border-radius: 2px;
+    background: rgba(177, 80, 58, 0.08);
+    font-size: 0.55rem;
+    letter-spacing: 0.14em;
+    color: var(--shu);
+  }
+
+  .arch__h {
+    display: block;
+    margin: 0.5rem 0 0;
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: clamp(1.02rem, 1.9vw, 1.22rem);
+    line-height: 1.45;
+    letter-spacing: 0.005em;
+    color: var(--ink);
+    text-wrap: pretty;
+    /* 下划线只画到文字宽度，且 hover 才出现 —— 目录页不该有满屏的链接装饰 */
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size var(--dur-3, 320ms) var(--ease-out), color var(--dur-2, 200ms) var(--ease-out);
+  }
+
+  .arch__blurb {
+    max-width: 44ch;
+    margin: 0.55rem 0 0;
+    font-family: var(--f-serif);
+    font-size: 0.9rem;
+    line-height: 1.85;
+    color: var(--ink-2);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .arch__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.9rem;
+    margin: 0.7rem 0 0;
+    font-family: var(--f-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    color: var(--ink-3);
+  }
+  .arch__go {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--ink-2);
+    transition: color var(--dur-2, 200ms) var(--ease-out);
+  }
+  .arch__go svg {
+    transition: transform var(--dur-2, 200ms) var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .arch__link:hover .arch__thumb img {
+      transform: scale(1.035);
+      filter: saturate(1) brightness(1.03);
+    }
+    .arch__link:hover .arch__h {
+      background-size: 100% 1px;
+      color: var(--shu);
+    }
+    .arch__link:hover .arch__go {
+      color: var(--shu);
+    }
+    .arch__link:hover .arch__go svg {
+      transform: translateX(3px);
+    }
+  }
+  .arch__link:focus-visible {
+    outline: 2px solid var(--ai-line, rgba(51, 96, 143, 0.3));
+    outline-offset: 4px;
+  }
+
+  .arch__feed {
+    margin: clamp(1.8rem, 4vw, 2.6rem) 0 0;
+    text-align: center;
+  }
+  .arch__feed a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--f-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    color: var(--ink-2);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 0.25rem;
+    transition: color var(--dur-2, 200ms) var(--ease-out), border-color var(--dur-2, 200ms) var(--ease-out);
+  }
+  .arch__feed a:hover {
+    color: var(--shu);
+    border-color: var(--shu);
+  }
+
+  /* 手机：缩略图从左侧窄条改成通栏 16:9，否则 232px 一占，
+     右边只剩十来个字一行，标题要折三行 */
+  @media (max-width: 640px) {
+    .arch__link {
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+    .arch__thumb {
+      aspect-ratio: 16 / 9;
+    }
+    .arch__blurb {
+      -webkit-line-clamp: 3;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .arch__thumb img,
+    .arch__h,
+    .arch__go,
+    .arch__go svg,
+    .arch__feed a {
+      transition: none;
+    }
+    .arch__link:hover .arch__thumb img,
+    .arch__link:hover .arch__go svg {
+      transform: none;
+    }
+  }
+</style>

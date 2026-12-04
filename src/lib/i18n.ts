@@ -39,6 +39,7 @@ export interface Translation {
   navHome: string;
   navExplore: string;
   navGuestbook: string;
+  navMagazine: string;
   footerAbout: string;
   footerAboutLine: string;
   footerExplore: string;
@@ -153,6 +154,7 @@ const zhCN: Translation = {
   navHome: '首页',
   navExplore: '大洲巡礼',
   navGuestbook: '留言板',
+  navMagazine: '双周刊',
   moreSites: '更多',
   siteAmbient: '氛围',
   siteEthnic: '民族',
@@ -254,6 +256,7 @@ const zhTW: Translation = {
   navHome: '首頁',
   navExplore: '大洲巡禮',
   navGuestbook: '留言板',
+  navMagazine: '雙週刊',
   moreSites: '更多',
   siteAmbient: '氛圍',
   siteEthnic: '民族',
@@ -355,6 +358,7 @@ const en: Translation = {
   navHome: 'Home',
   navExplore: 'Continents',
   navGuestbook: 'Guestbook',
+  navMagazine: 'Magazine',
   moreSites: 'More',
   siteAmbient: 'Ambient',
   siteEthnic: 'Ethnic',
@@ -457,6 +461,7 @@ const cy: Translation = {
   navHome: 'Hafan',
   navExplore: 'Cyfandiroedd',
   navGuestbook: 'Llyfr ymwelwyr',
+  navMagazine: 'Cylchgrawn',
   moreSites: 'Mwy',
   siteAmbient: 'Awyrgylch',
   siteEthnic: 'Ethnig',
@@ -558,6 +563,7 @@ const fr: Translation = {
   navHome: 'Accueil',
   navExplore: 'Continents',
   navGuestbook: 'Livre d\'or',
+  navMagazine: 'Magazine',
   moreSites: 'Plus',
   siteAmbient: 'Ambiance',
   siteEthnic: 'Ethnique',
@@ -660,6 +666,7 @@ const de: Translation = {
   navHome: 'Startseite',
   navExplore: 'Kontinente',
   navGuestbook: 'Gästebuch',
+  navMagazine: 'Magazin',
   moreSites: 'Mehr',
   siteAmbient: 'Ambient',
   siteEthnic: 'Ethnisch',
@@ -762,6 +769,7 @@ const it: Translation = {
   navHome: 'Home',
   navExplore: 'Continenti',
   navGuestbook: 'Libro degli ospiti',
+  navMagazine: 'Rivista',
   moreSites: 'Altro',
   siteAmbient: 'Ambiente',
   siteEthnic: 'Etnico',
@@ -864,6 +872,7 @@ const es: Translation = {
   navHome: 'Inicio',
   navExplore: 'Continentes',
   navGuestbook: 'Libro de visitas',
+  navMagazine: 'Revista',
   moreSites: 'Más',
   siteAmbient: 'Ambiente',
   siteEthnic: 'Étnico',

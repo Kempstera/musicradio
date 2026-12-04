@@ -67,6 +67,23 @@ const hero = '/magazine/georgia-basiani.jpg';
       </span>
     </a>
   </div>
+
+  {/* 往期入口：卡片只能指向当期，读者想翻旧内容得有第二条路。
+      放卡片右下角、和卡片同一栏宽，不抢主视觉；期数再多就交给 /magazine/ 目录页。 */}
+  <p class="spot__archive">
+    <a class="spot__archive-zh" href="/magazine/">
+      全部往期 · 目录
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h13M12 5l7 7-7 7" />
+      </svg>
+    </a>
+    <a class="spot__archive-en" href="/magazine/">
+      All issues
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h13M12 5l7 7-7 7" />
+      </svg>
+    </a>
+  </p>
 </section>
 
 <style>
@@ -94,6 +111,49 @@ const hero = '/magazine/georgia-basiani.jpg';
     color: #fff;
     isolation: isolate;
     transition: transform var(--dur-3) var(--ease-out), box-shadow var(--dur-3) var(--ease-out);
+  }
+
+  /* 往期入口：右对齐的一行小链接，与卡片同宽同栏 */
+  .spot__archive {
+    display: flex;
+    justify-content: flex-end;
+    max-width: calc(1000px + 2 * var(--gutter));
+    margin: 0.9rem auto 0;
+    padding: 0 var(--gutter);
+  }
+  .spot__archive a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--f-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    color: var(--ink-2);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 0.22rem;
+    transition: color var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out);
+  }
+  .spot__archive a svg {
+    transition: transform var(--dur-2) var(--ease-out);
+  }
+  .spot__archive a:hover {
+    color: var(--shu);
+    border-color: var(--shu);
+  }
+  .spot__archive a:hover svg {
+    transform: translateX(3px);
+  }
+  /* 注意选择器要带 a：上面那条 `.spot__archive a` 是 (0,1,1)，单类名的
+     `.spot__archive-en` 只有 (0,1,0)，压不住它 —— 两行会同时显示。 */
+  .spot__archive a.spot__archive-en {
+    display: none;
+  }
+  :global(html:not([lang^='zh'])) .spot__archive a.spot__archive-zh {
+    display: none;
+  }
+  :global(html:not([lang^='zh'])) .spot__archive a.spot__archive-en {
+    display: inline-flex;
   }
 
   /* 双语显隐：不是中文就显示英文版 */

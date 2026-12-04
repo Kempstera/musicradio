@@ -10,6 +10,7 @@ const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const isHome = path === '/';
 const isExplore = path === '/explore' || path.startsWith('/countries/');
 const isBoard = path === '/message-board';
+const isMagazine = path === '/magazine' || path.startsWith('/magazine/');
 ---
 
 <header class="site-header">
@@ -26,6 +27,7 @@ const isBoard = path === '/message-board';
       <nav class="site-nav" aria-label="Main navigation">
         <a href="/" class:list={[{ 'is-active': isHome }]} aria-current={isHome ? 'page' : undefined} data-i18n="navHome">{t0.navHome}</a>
         <a href="/explore" class:list={[{ 'is-active': isExplore }]} aria-current={isExplore ? 'page' : undefined} data-i18n="navExplore">{t0.navExplore}</a>
+        <a href="/magazine/" class:list={[{ 'is-active': isMagazine }]} aria-current={isMagazine ? 'page' : undefined} data-i18n="navMagazine">{t0.navMagazine}</a>
         <a href="/message-board" class:list={[{ 'is-active': isBoard }]} aria-current={isBoard ? 'page' : undefined} data-i18n="navGuestbook">{t0.navGuestbook}</a>
         <LanguageSwitcher client:load />
         <AuthWidget client:load />

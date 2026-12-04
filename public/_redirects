@@ -11,6 +11,5 @@
 /magazine/issue-03.html     /magazine/issue-03/     301
 /magazine/issue-03-en.html  /magazine/issue-03-en/  301
 
-# 中文版是专栏的主地址，其它语言的访客直接给英文版。
-# 注意：这条要跟着「当期」走 —— 新一期上线时改成最新那一期。
-/magazine/                  /magazine/issue-03/     301
+# /magazine/ 本身是**目录页**（src/pages/magazine/index.astro），不要再 301 到当期：
+# 那是「没有目录可翻」的权宜之计，期数一多，读者就找不到旧内容了。
