@@ -5,28 +5,28 @@
 // 好处是① 切换语言时立刻跟着变，不需要任何事件② 脚本挂掉也不会变成空白。
 // 非中文一律给英文版（专栏目前只有中英两版），所以判据写成「不是 zh 就是英文」。
 //
-// 主图是 Mulatu Astatke 2024 年在伯克利的现场照（Wikimedia Commons，CC BY-SA 4.0，
+// 主图是 Basiani 男声合唱团在木地板舞台上的合影（Wikimedia Commons，CC BY-SA 4.0，
 // 署名压在卡片右上角）。自托管在 public/magazine/：Commons 原站在部分网络下会间歇性超时，
 // 首屏主图不能赌它。宽构图按 2.13:1 裁过，--hero-pos 再把重心抬到人物身上。
-const hero = '/magazine/ethiopia-mulatu.jpg';
+const hero = '/magazine/georgia-basiani.jpg';
 ---
 
 <section class="spot" aria-label="Featured spotlight">
   <div class="spot__inner">
-    <a class="spot__card spot__card--zh" href="/magazine/issue-02/">
+    <a class="spot__card spot__card--zh" href="/magazine/issue-03/">
       <img class="spot__img" src={hero} alt="" loading="lazy" decoding="async" />
       <span class="spot__veil" aria-hidden="true"></span>
-      <span class="spot__credit">Mulatu Astatke · TurquoiseGoose / CC BY-SA 4.0</span>
+      <span class="spot__credit">Ensemble Basiani · Anukitskvito / CC BY-SA 4.0</span>
       <span class="spot__content">
         <span class="spot__tag">
           <span class="spot__badge">最新一期</span>
           <span class="spot__series">音乐文化双周刊</span>
-          <span class="spot__vol">Vol. 02 | 非洲之角</span>
+          <span class="spot__vol">Vol. 03 | 高加索</span>
         </span>
-        <span class="spot__title">亚的斯亚贝巴的五声音阶：Mulatu Astatke 与 Ethio-jazz</span>
+        <span class="spot__title">三个声音：格鲁吉亚复调与那首上了太空的饮酒歌</span>
         <span class="spot__desc">
-          在 1984 年的饥荒影像之外，听这位八十一岁的音乐家如何用五个音，
-          把拉丁节奏与比波普拧成一段高原记忆。
+          一首格鲁吉亚饮酒歌，1977 年随旅行者号去了太空。
+          一张餐桌，三个声部。
         </span>
         <span class="spot__foot">
           <span class="spot__cta">
@@ -40,20 +40,20 @@ const hero = '/magazine/ethiopia-mulatu.jpg';
       </span>
     </a>
 
-    <a class="spot__card spot__card--en" href="/magazine/issue-02-en/">
+    <a class="spot__card spot__card--en" href="/magazine/issue-03-en/">
       <img class="spot__img" src={hero} alt="" loading="lazy" decoding="async" />
       <span class="spot__veil" aria-hidden="true"></span>
-      <span class="spot__credit">Mulatu Astatke · TurquoiseGoose / CC BY-SA 4.0</span>
+      <span class="spot__credit">Ensemble Basiani · Anukitskvito / CC BY-SA 4.0</span>
       <span class="spot__content">
         <span class="spot__tag">
           <span class="spot__badge">Latest issue</span>
           <span class="spot__series">A Music-Culture Fortnightly</span>
-          <span class="spot__vol">Vol. 02 | Voices of the Horn</span>
+          <span class="spot__vol">Vol. 03 | The Caucasus</span>
         </span>
-        <span class="spot__title">The Pentatonic Nights of Addis Ababa: Mulatu &amp; Ethio-jazz</span>
+        <span class="spot__title">Three Voices: Georgian Polyphony and the Drinking Song That Went to Space</span>
         <span class="spot__desc">
-          Beyond the images of 1984, listen to how an eighty-one-year-old musician folded Latin
-          rhythm and bebop into five notes.
+          In 1977 a Georgian drinking song left Earth on Voyager.
+          Three voices, one table.
         </span>
         <span class="spot__foot">
           <span class="spot__cta">
@@ -113,8 +113,8 @@ const hero = '/magazine/ethiopia-mulatu.jpg';
     width: 100%;
     height: 100%;
     object-fit: cover;
-    /* 这一期的主图是横构图的舞台照（已是 2.13:1），居中取景即可；
-       之前 Vol.01 是竖构图人像，必须抬到 20% 才不会切在鼻梁下方。 */
+    /* 这一期的主图是横构图的舞台全景（已是 2.13:1），居中取景即可；
+       Vol.01 是竖构图人像，必须抬到 20% 才不会切在鼻梁下方。 */
     object-position: 50% 50%;
     /* 图加载不出来时，这块暖褐渐变自己撑住版面 */
     background: linear-gradient(150deg, #4a3c2c, #1b1712 70%);

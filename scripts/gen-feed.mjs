@@ -21,6 +21,13 @@ const DIST = process.env.MR_OUTDIR
 // 顺序：最新一期放最前面（feed 的第一条就是读者看到的第一条）。
 const ISSUES = [
   {
+    zh: { title: '三个声音：格鲁吉亚复调与那首上了太空的饮酒歌', path: '/magazine/issue-03/' },
+    en: { title: 'Three Voices: Georgian Polyphony and the Drinking Song That Went to Space', path: '/magazine/issue-03-en/' },
+    vol: 'Vol. 03',
+    source: 'src/pages/magazine/issue-03.astro',
+    fallbackDate: '2026-12-04',
+  },
+  {
     zh: { title: '亚的斯亚贝巴的五声音阶：Mulatu Astatke 与被中断的爵士年代', path: '/magazine/issue-02/' },
     en: { title: 'The Pentatonic Nights of Addis Ababa: Mulatu Astatke and an Interrupted Jazz Age', path: '/magazine/issue-02-en/' },
     vol: 'Vol. 02',

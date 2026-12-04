@@ -1,0 +1,188 @@
+---
+// 大洲巡礼 · 每月之声 —— Vol. 03（中文版）
+//
+// 版面全部由 layouts/Magazine.astro 承担，这里只放文案。跟前两期同一种做法。
+// 第一期往南美走（被压迫者造出的鼓），第二期往非洲之角走（只有五个音的世界），
+// 这一期上高加索：没有人造乐器，乐器就是三个人的嗓子。
+import Magazine from '../../layouts/Magazine.astro';
+
+// 两张都是 Wikimedia Commons 的实拍，自托管在 public/magazine/：
+// - 主图：Basiani 男声合唱团（2000 年在东正教会祝福下成立），Anukitskvito / CC BY-SA 4.0
+//   原图 2048×1365，上下都是黑场，按版面 2.13:1 裁掉多余的黑，1200×563 / 53KB
+// - 插图：Rustavi 的舞台，舞者在前、合唱团在后，Levan Totosashvili / CC BY-SA 2.0
+//   原图 3556×2388，同样裁 2.13:1，1280×600 / 49KB
+// Commons 原站在部分网络下会间歇性超时，首屏主图不能赌它，所以一律自托管。
+const hero = '/magazine/georgia-basiani.jpg';
+const inline = '/magazine/georgia-rustavi.jpg';
+
+// 分享图另存 1200×630：固定尺寸，省得各平台自己去猜怎么裁。
+const ogImage = '/magazine/og-issue-03.jpg';
+
+const georgiaHref = '/countries/georgia/';
+const rustaviUrl = 'https://www.ensemblerustavi.com/';
+---
+
+<Magazine
+  title="三个声音：格鲁吉亚复调与那首上了太空的饮酒歌"
+  description="1977 年，NASA 把一首格鲁吉亚饮酒歌装进了旅行者号的金唱片。这个只有 370 万人的国家，拥有世界上最复杂的民间和声之一——而它最初不是为了舞台，是为了一张餐桌。大洲巡礼 · 每月之声 Vol. 03。"
+  lang="zh"
+  altHref="/magazine/issue-03-en/"
+  altLabel="Read in English"
+  kicker="大洲巡礼 · 每月之声"
+  issue="Vol. 03 | 高加索"
+  headline="三个声音：格鲁吉亚复调与那首上了太空的饮酒歌"
+  readTime="阅读约 7 分钟"
+  issueNav={{ href: '/magazine/issue-02/', label: '上一期 · Vol.02' }}
+  ogImage={ogImage}
+>
+  <figure class="mag__hero" style="--hero-pos: 50% 50%">
+    <img src={hero} alt="一支身穿深红色长袍的格鲁吉亚男声合唱团，在木地板的舞台上排成弧线" fetchpriority="high" decoding="async" />
+    <figcaption>
+      Ensemble Basiani · 摄影 <a href="https://commons.wikimedia.org/wiki/File:Ensemble_Basiani.jpg" target="_blank" rel="noopener noreferrer">Anukitskvito</a> / <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+    </figcaption>
+  </figure>
+
+  <blockquote>
+    <p>客人是上帝送来的礼物。</p>
+    <cite>格鲁吉亚谚语</cite>
+  </blockquote>
+
+  <div class="mag__body">
+    <p class="mag__lead">
+      1977 年 8 月 20 日，旅行者 2 号从卡纳维拉尔角升空。它带了一张镀金铜唱片，
+      里面刻着二十七段地球的声音：巴赫的赋格、贝多芬的第五交响曲、查克·贝里的摇滚、
+      一群座头鲸的呼叫，还有一段两个人的歌声。
+    </p>
+    <p>
+      那是《Chakrulo》，一首格鲁吉亚的饮酒歌。录于 1957 年，由当时的格鲁吉亚国家歌舞团演唱。
+      选曲的人里有卡尔·萨根和音乐学家艾伦·洛马克斯，他们要的不是「最有名的音乐」，
+      而是「最能代表这颗星球的东西」。在一万多种人类音乐里，他们为高加索山谷里的这种唱法留了一个位置。
+    </p>
+    <p>
+      格鲁吉亚只有三百七十万人。它夹在大高加索山脉和黑海之间，被波斯、奥斯曼、俄罗斯轮流统治过，
+      1991 年才重新独立。但它保留了一种在全世界都罕见的音乐结构：一首歌里同时有三条独立的旋律线，
+      各走各的，谁也不给谁让路。
+    </p>
+
+    <h2>声音：三个声部，谁也不让谁</h2>
+    <p>
+      第一次听格鲁吉亚复调，多数人的反应是「是不是唱跑了」。因为它的和声不追求干净。
+    </p>
+    <p>
+      三个声部各有名字。<strong>Mkhmodaneli</strong> 是领唱，旋律线装饰极多，一个音上能拐三四个弯；
+      <strong>modzakhili</strong> 是应答声部，从下方接住领唱，经常和它撞出二度音程；
+      <strong>bani</strong> 是底下的持续低音，像风箱一样一直摁着不放。三条线同时行进，
+      中间不断擦出西方古典和声里必须「解决」的刺耳音。
+    </p>
+    <p>
+      在格鲁吉亚，那些刺耳音不需要解决。它们就是这首歌的质地——
+      像山谷里的回声，本来就叠在一起，本来就分不清哪一句是谁的。
+    </p>
+    <p>
+      不同地区的叠法还不一样。东部卡赫季（Kakheti）的歌偏对位，两条旋律互相追赶；
+      西部古里亚（Guria）的三声部最复杂，装饰音密到几乎听不出主旋律；
+      北边斯瓦涅季（Svaneti）在山里，声音压得低，像从石头缝里传出来。
+    </p>
+
+    <h2>场合：歌不是唱给观众听的</h2>
+    <p>
+      理解这种音乐，得先理解它在哪里被唱。
+    </p>
+    <p>
+      不是音乐厅，是餐桌。格鲁吉亚人管宴席叫 <em>supra</em>，字面意思是「桌布」。
+      宴席上有一个固定的角色：<em>tamada</em>，酒令官。他负责一轮一轮地祝酒——
+      先祝和平，再祝国家，然后是在座的人、已经走了的人、孩子、母亲。
+      每一轮祝酒词都是一段即兴演说，短则一分钟，长则五分钟。
+    </p>
+    <p>
+      祝酒词说完，全桌举杯，然后唱。这时候没有表演者，也没有观众：
+      坐在桌边的每个人都在某一个声部里。你不会唱主旋律，就唱低音；
+      低音也跟不上，就唱那个一直摁着的持续音。
+    </p>
+    <p>
+      所以它是三声部的。不是为了炫技，是因为一张桌子边坐着三种嗓子。
+      这也是为什么格鲁吉亚人说「客人是上帝送来的礼物」—— 人来了，桌子才成其为桌子，歌才唱得起来。
+    </p>
+
+    <h2>人物：把山谷搬进音乐厅的人<br />—— Anzor Erkomaishvili</h2>
+    <p>
+      这套唱法差点没能留下来。苏联时期，宗教歌曲被禁，民间的多声部合唱被当作「落后的乡土气」，
+      很多村庄的老歌手在战争和迁徙中散掉了。
+    </p>
+    <p>
+      1968 年，Anzor Erkomaishvili 在首都第比利斯组建了 Rustavi 合唱团。
+      他的家族七代人都在采集民歌，祖父一辈在十九世纪末就已经用蜡筒录音机记录格鲁吉亚各地的歌。
+      他做的事很直接：把这些歌从村子里带到舞台上，配上统一的服装和编排，让它们能被音乐厅装下。
+    </p>
+    <p>
+      这个做法一直有争议。有人说他简化了各地复杂的音阶，把「粗糙的、带着土的声音」磨得太干净，
+      是为了让外国人听得懂。也有人说，如果没有他，这些歌根本活不到被讨论「纯不纯」的那一天。
+    </p>
+    <p>
+      结果是清楚的：Rustavi 去了八十多个国家。1997 年他们登上伦敦的 BBC Proms，
+      唱了十七首；2025 年 9 月，这支团的第二代又回到皇家阿尔伯特音乐厅。
+      1998 年的专辑《Mirangula》里那首《Tsintskaro》，后来被全世界的 DJ 采样。
+    </p>
+  </div>
+
+  <figure class="mag__figure" style="--fig-pos: 50% 50%">
+    <img src={inline} alt="格鲁吉亚传统舞蹈的舞台：一名舞者在前面旋转，身后是穿红裙鼓掌的合唱团" loading="lazy" decoding="async" />
+    <figcaption>
+      Rustavi 的舞台 · 摄影 <a href="https://commons.wikimedia.org/wiki/File:Ensemble_Rustavi_1.jpg" target="_blank" rel="noopener noreferrer">Levan Totosashvili</a> / <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>
+    </figcaption>
+  </figure>
+
+  <div class="mag__body">
+    <h2>今天：从宴席到音乐厅，再回宴席</h2>
+    <p>
+      2001 年 5 月 18 日，联合国教科文组织把格鲁吉亚复调列入「人类口头与非物质遗产杰作」，
+      《Chakrulo》被写进了申报文本，作为首要例证。
+    </p>
+    <p>
+      照片里这支 Basiani 合唱团成立于 2000 年，是在东正教会的祝福下组建的。
+      这件事本身说明了复调在苏联解体后的去向：教堂接住了它。
+      东正教会的圣咏本来就是多声部的，礼拜成了最稳定的传承场——不是音乐厅，也不是宴席，是第三种地方。
+    </p>
+    <p>
+      于是这种音乐现在有三个家：餐桌、教堂、舞台。三种场合唱同一首歌，唱法其实不一样。
+      餐桌上松，教堂里稳，舞台上亮。老派的人坚持第一种才算数。
+    </p>
+
+    <h2>直达电台</h2>
+  </div>
+
+  <p class="mag__cta">
+    <a class="mag__more" href={georgiaHref}>
+      去格鲁吉亚页听全部电台
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h13M12 5l7 7-7 7" />
+      </svg>
+    </a>
+  </p>
+
+  <div class="mag__body">
+    <h2>延伸：去他们的片库看现场</h2>
+  </div>
+
+  <p class="mag__cta">
+    <a class="mag__more" href={rustaviUrl} target="_blank" rel="noopener noreferrer">
+      Rustavi 官网 · 三十余部演出影片与巡演档案
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h13M12 5l7 7-7 7" />
+      </svg>
+    </a>
+  </p>
+
+  <p class="mag__outro">
+    现在去格鲁吉亚页随便点开一个台。你多半会先听到当代流行，甚至俄语歌。但别急着换台——
+    格鲁吉亚的电台有一个习惯，节目结束前会放一段合唱。三个声音一起进来的时候，
+    你会听出那不是和弦，是三个人在同时说话。
+  </p>
+
+  <div class="mag__endmatter">
+    <div class="mag__endmatter-inner">
+      <a class="mag__back" href="/">← 回到首页</a>
+      <span class="mag__mark">大洲巡礼 · 每月之声 · Vol. 03</span>
+    </div>
+  </div>
+</Magazine>

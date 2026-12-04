@@ -1,0 +1,207 @@
+---
+// 大洲巡礼 · 每月之声 —— Vol. 03（英文版）
+//
+// 与中文版共用 layouts/Magazine.astro：版式只有一份，两页之间不会漂移。
+// Vol.01 went to Peru (a drum built by the oppressed), Vol.02 to the Horn of Africa
+// (a world of only five notes). This one goes up to the Caucasus — where there is no
+// instrument at all, because the instrument is three throats.
+import Magazine from '../../layouts/Magazine.astro';
+
+// Both photos are Wikimedia Commons, self-hosted in public/magazine/:
+// - hero: Ensemble Basiani (founded 2000 under the blessing of the Georgian Orthodox
+//   Church), Anukitskvito / CC BY-SA 4.0. Original 2048×1365, cropped to the 2.13:1
+//   masthead ratio (the top and bottom are pure black anyway), 1200×563 / 53KB.
+// - inline: Rustavi on stage — dancer in front, choir behind, Levan Totosashvili /
+//   CC BY-SA 2.0. Original 3556×2388, same crop, 1280×600 / 49KB.
+// upload.wikimedia.org intermittently times out on some networks; the hero is a
+// first-paint element, so we never depend on it at runtime.
+const hero = '/magazine/georgia-basiani.jpg';
+const inline = '/magazine/georgia-rustavi.jpg';
+
+// Share card gets its own 1200×630 file so every platform receives a fixed size.
+const ogImage = '/magazine/og-issue-03.jpg';
+
+const georgiaHref = '/countries/georgia/';
+const rustaviUrl = 'https://www.ensemblerustavi.com/';
+---
+
+<Magazine
+  title="Three Voices: Georgian Polyphony and the Drinking Song That Went to Space"
+  description="In 1977 NASA put a Georgian drinking song on the Voyager Golden Record. A country of 3.7 million people holds one of the world's most complex folk harmonies — and it was never written for a stage. Continental Tour · Voice of the Month, Vol. 03."
+  lang="en"
+  altHref="/magazine/issue-03/"
+  altLabel="阅读中文版"
+  kicker="Continental Tour · Voice of the Month"
+  issue="Vol. 03 | The Caucasus"
+  headline="Three Voices: Georgian Polyphony and the Drinking Song That Went to Space"
+  readTime="7 min read"
+  issueNav={{ href: '/magazine/issue-02-en/', label: 'Previous · Vol.02' }}
+  ogImage={ogImage}
+>
+  <figure class="mag__hero" style="--hero-pos: 50% 50%">
+    <img src={hero} alt="A Georgian male choir in dark red robes, standing in an arc on a wooden stage" fetchpriority="high" decoding="async" />
+    <figcaption>
+      Ensemble Basiani · photo by <a href="https://commons.wikimedia.org/wiki/File:Ensemble_Basiani.jpg" target="_blank" rel="noopener noreferrer">Anukitskvito</a> / <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+    </figcaption>
+  </figure>
+
+  <blockquote>
+    <p>A guest is a gift from God.</p>
+    <cite>Georgian proverb</cite>
+  </blockquote>
+
+  <div class="mag__body">
+    <p class="mag__lead">
+      On 20 August 1977, Voyager 2 lifted off from Cape Canaveral carrying a gold-plated copper
+      record. Etched into it were twenty-seven pieces of Earth: a Bach fugue, Beethoven's Fifth,
+      Chuck Berry, the calls of humpback whales — and two men singing.
+    </p>
+    <p>
+      The song was “Chakrulo,” a Georgian drinking song recorded in 1957 by the Georgian State
+      Song and Dance Ensemble. The committee choosing the contents included Carl Sagan and the
+      ethnomusicologist Alan Lomax. They were not after the most famous music on the planet; they
+      wanted whatever best represented it. Out of tens of thousands of traditions, they kept a slot
+      for the way people sing in a valley in the Caucasus.
+    </p>
+    <p>
+      Georgia has 3.7 million people. It sits between the Greater Caucasus range and the Black Sea,
+      has been ruled in turn by Persia, the Ottomans and Russia, and only regained independence in
+      1991. Yet it preserved a structure that is genuinely rare: a song in which three independent
+      melodic lines run at the same time, each going its own way, none of them yielding.
+    </p>
+
+    <h2>The Sound: Three Voices That Refuse to Agree</h2>
+    <p>
+      Most people's first reaction to Georgian polyphony is that someone is singing out of tune.
+      That is because the harmony does not aim to be clean.
+    </p>
+    <p>
+      Each voice has a job. <strong>Mkhmodaneli</strong> is the lead — heavily ornamented, turning
+      three or four times on a single syllable. <strong>Modzakhili</strong> answers from below, and
+      in doing so constantly collides with the lead in seconds. <strong>Bani</strong> is the drone
+      underneath, held like a bellows. Three lines moving at once, forever scraping against each
+      other in intervals that Western classical harmony insists must be resolved.
+    </p>
+    <p>
+      In Georgia they are not resolved. They are the texture of the thing — like echoes in a valley
+      that were always overlapping, where you were never meant to tell whose phrase was whose.
+    </p>
+    <p>
+      The stacking differs by region too. In the east, Kakheti favours counterpoint, two melodies
+      chasing each other. In the west, Guria's three parts are the most ornate of all, so dense with
+      decoration that the tune almost disappears. Up in the mountains, Svaneti keeps everything low,
+      as if the sound were coming out of a crack in the rock.
+    </p>
+
+    <h2>The Occasion: This Music Has No Audience</h2>
+    <p>
+      To understand it, you have to understand where it is sung.
+    </p>
+    <p>
+      Not in a concert hall. At a table. Georgians call the feast <em>supra</em> — literally
+      “tablecloth.” It has a fixed role: the <em>tamada</em>, the toastmaster, who leads round after
+      round of toasts — to peace first, then the country, then everyone present, then those who are
+      gone, then the children, then the mothers. Each toast is an improvised speech: a minute if he
+      is brief, five if he is good.
+    </p>
+    <p>
+      When the speech ends, the table raises its glasses. Then it sings. There are no performers and
+      no audience: everyone at the table is inside one of the parts. If you cannot carry the lead,
+      you take the bass. If you cannot find the bass, you hold the drone.
+    </p>
+    <p>
+      That is why there are three parts. Not for show — because three kinds of voice are sitting at
+      the table. It is also why Georgians say a guest is a gift from God: the people arrive, the
+      table becomes a table, and only then can the song start.
+    </p>
+
+    <h2>The Man Who Moved the Valley Into a Concert Hall<br />— Anzor Erkomaishvili</h2>
+    <p>
+      The tradition nearly did not survive. Under Soviet rule religious song was banned, village
+      polyphony was dismissed as backward provincial noise, and the old singers scattered through
+      war and resettlement.
+    </p>
+    <p>
+      In 1968, Anzor Erkomaishvili founded the Rustavi Ensemble in Tbilisi. He came from a family
+      that had been collecting folk song for seven generations — his forebears were already recording
+      songs across Georgia on wax cylinders at the end of the nineteenth century. What he did was
+      blunt: take the songs out of the villages and onto a stage, with matching costumes and
+      arrangements, in a form a concert hall could hold.
+    </p>
+    <p>
+      The approach has been argued about ever since. Some say he simplified the complex regional
+      scales and polished the rough, earthy sound until foreigners could digest it. Others say that
+      without him, these songs would not have survived long enough for anyone to debate their purity.
+    </p>
+    <p>
+      The outcome is not in doubt. Rustavi has toured more than eighty countries. In 1997 they
+      played seventeen songs at the BBC Proms in London; in September 2025 a later line-up returned
+      to the Royal Albert Hall. And “Tsintskaro,” from their 1998 album <em>Mirangula</em>, went on
+      to be sampled by DJs worldwide.
+    </p>
+  </div>
+
+  <figure class="mag__figure" style="--fig-pos: 50% 50%">
+    <img src={inline} alt="A Georgian folk dance on stage: a dancer spinning in front while a choir in red dresses claps behind him" loading="lazy" decoding="async" />
+    <figcaption>
+      Rustavi on stage · photo by <a href="https://commons.wikimedia.org/wiki/File:Ensemble_Rustavi_1.jpg" target="_blank" rel="noopener noreferrer">Levan Totosashvili</a> / <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>
+    </figcaption>
+  </figure>
+
+  <div class="mag__body">
+    <h2>Today: From Table to Hall, and Back to the Table</h2>
+    <p>
+      On 18 May 2001, UNESCO proclaimed Georgian polyphonic singing a Masterpiece of the Oral and
+      Intangible Heritage of Humanity. “Chakrulo” was named in the nomination as its prime example.
+    </p>
+    <p>
+      The choir in the photograph, Basiani, was founded in 2000 under the blessing of the Georgian
+      Orthodox Church. That detail explains where polyphony went after the Soviet Union collapsed:
+      the church caught it. Orthodox liturgy was already multi-part, so the weekly service became the
+      most reliable place to keep the singing alive — not a hall, not a feast, but a third room.
+    </p>
+    <p>
+      So the music now has three homes: the table, the church, the stage. The same song is sung
+      differently in each. Loose at the table, steady in church, bright on stage. Purists insist only
+      the first one really counts.
+    </p>
+
+    <h2>Listen Now</h2>
+  </div>
+
+  <p class="mag__cta">
+    <a class="mag__more" href={georgiaHref}>
+      Every station in Georgia
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h13M12 5l7 7-7 7" />
+      </svg>
+    </a>
+  </p>
+
+  <div class="mag__body">
+    <h2>Further Watching</h2>
+  </div>
+
+  <p class="mag__cta">
+    <a class="mag__more" href={rustaviUrl} target="_blank" rel="noopener noreferrer">
+      Rustavi official site · 30+ performance films and tour archive
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h13M12 5l7 7-7 7" />
+      </svg>
+    </a>
+  </p>
+
+  <p class="mag__outro">
+    Now open the Georgia page and pick any station. You will probably get contemporary pop first,
+    maybe even a Russian song. Do not switch away too fast — Georgian radio has a habit of closing a
+    programme with a choir. When the three voices come in together, you will hear that it is not a
+    chord. It is three people talking at once.
+  </p>
+
+  <div class="mag__endmatter">
+    <div class="mag__endmatter-inner">
+      <a class="mag__back" href="/">← Back to home</a>
+      <span class="mag__mark">Continental Tour · Voice of the Month · Vol. 03</span>
+    </div>
+  </div>
+</Magazine>

@@ -288,6 +288,9 @@ const GF =
     .mag__figure figcaption a {
       color: inherit;
       text-decoration: none;
+      /* 「CC BY-SA 4.0」这种带连字符的许可证名会被断行拆成「CC BY-」/「SA 4.0」，
+         窄屏上图注只有一行位置，一拆就变成没头没尾的两截。整串不换行。 */
+      white-space: nowrap;
       border-bottom: 1px solid var(--mag-rule);
       transition: color var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out);
     }
@@ -424,7 +427,6 @@ const GF =
     .mag__body > h2:first-child {
       margin-top: 0;
     }
-
     /* ── 文中插图 ───────────────────────────────────────────────────────── */
     .mag__figure {
       margin: clamp(2.4rem, 6vw, 3.6rem) 0;
