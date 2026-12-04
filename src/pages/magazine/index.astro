@@ -20,7 +20,7 @@ const span = firstMonth === lastMonth ? firstMonth : `${firstMonth} – ${lastMo
 const fmt = (iso: string) => iso.replace(/-/g, '.');
 
 const description =
-  `《大洲巡礼 · 每月之声》全部往期：每两周一期，一期一座土地的声音。已出 ${count} 期，` +
+  `《大洲巡礼 · 每月之声》全部往期：两周一期，一期一片土地的声音。已出 ${count} 期，` +
   `从秘鲁的木箱鼓、埃塞俄比亚的五声音阶、格鲁吉亚的三个声部，到爱尔兰一个人的清唱。`;
 ---
 
@@ -33,8 +33,7 @@ const description =
           <p class="arch__kicker">音乐文化双周刊</p>
           <h1 class="arch__title">全部往期</h1>
           <p class="arch__lede">
-            每两周一期，一期一座土地的声音：先讲它的历史，再讲一个具体的人，
-            最后把能听的电台交给你自己挑。
+            两周一期，一期一片土地的声音
           </p>
           <p class="arch__meta">
             <span>{count} 期</span>
@@ -106,8 +105,7 @@ const description =
           <p class="arch__kicker">A Music-Culture Fortnightly</p>
           <h1 class="arch__title">All Issues</h1>
           <p class="arch__lede">
-            One issue every two weeks, one patch of ground at a time: its history first,
-            then one particular person, and finally the radio stations for you to choose from.
+            One issue every two weeks, one patch of ground at a time
           </p>
           <p class="arch__meta">
             <span>{count} issues</span>
