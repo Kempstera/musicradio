@@ -35,8 +35,15 @@ export interface Issue {
    * 不传就是 center。
    */
   coverPos?: string;
-  /** 对应国家页的 slug，用于国家页 → 这一期的反向链接 */
-  slug: string;
+  /**
+   * 对应国家页的 slug，用于国家页 → 这一期的反向链接。
+   *
+   * 可以不给：特刊从「国家」换成了「地区」（Vol.14 威尔士）。威尔士在
+   * /countries/ 下没有自己的页 —— 只有英国那一页 —— 硬填 united-kingdom
+   * 会让英国页的页头挂上「威尔士那一期」，说的不是同一件事。所以特刊不填，
+   * 也就不生成这条反向链接。
+   */
+  slug?: string;
   /**
    * 国家页在「去 X 页听全部电台」这句里叫什么。不传就按 region 拼——
    * 但 region 有时不是地名（南美洲之声、非洲之角、高加索），直接拼会出来
@@ -51,8 +58,12 @@ export interface Issue {
   /**
    * 「本站可听」：这一国页面上真能点开的一个台。只写名字，链接由 slug 拼成
    * （`/countries/<slug>/#radio`），不在这里重复存 URL。
+   *
+   * 可以不给：特刊（Vol.14 威尔士）没有对应的国家页 —— 威尔士不是 /countries/
+   * 下的一页，站内也没有 BBC Radio Cymru 这条流。硬塞一个英国台会变成假链接，
+   * 所以这一类期数只留「延伸」那一行出口。
    */
-  station: { zh: string; en: string };
+  station?: { zh: string; en: string };
   /**
    * 文末「延伸」那一条外部链接。原来是一个独立小节 + 一个大按钮，
    * 2026-12-05 并入「本期收听」框的页脚：它和收听是一回事，不必单开一节。
@@ -73,6 +84,40 @@ export interface Source {
 }
 
 export const ISSUES: Issue[] = [
+  {
+    // 特刊。这一期以「地区」为题（威尔士），不是国家；版面上多了题献行、文中影片、
+    // 双语歌词对照，也去掉了往期每期文末的「现在去挑一个台」。station / slug 都不给，
+    // 收听框里就只剩「延伸」那一行出口。
+    vol: 'Vol. 14',
+    region: { zh: '威尔士 · 特刊', en: 'Wales · Special issue' },
+    title: {
+      zh: '煤尘、礼拜堂与三排弦：重读威尔士的「歌之国度」',
+      en: 'Coal Dust, Chapels and Three Rows of Strings: Wales, the Land of Song',
+    },
+    blurb: {
+      zh: '一个丢掉王冠的山地小邦，把声音寄存在三处：礼拜堂的长凳、矿区的排屋，和一只十六世纪从意大利来的三排弦竖琴。',
+      en: 'A hill country that lost its crown kept its voice in chapel pews, valley terraces and a triple harp.',
+    },
+    href: { zh: '/magazine/issue-14/', en: '/magazine/issue-14-en/' },
+    date: '2026-12-18',
+    read: { zh: '阅读约 15 分钟', en: '15 min read' },
+    cover: '/magazine/wales-stadium.jpg',
+    coverPos: '50% 45%',
+    sources: [
+      { text: { zh: "《威尔士人物传记辞典》（Dictionary of Welsh Biography）：Evan James、James James、Joseph Parry、John Hughes 诸条", en: "Dictionary of Welsh Biography: entries for Evan James, James James, Joseph Parry and John Hughes" }, href: 'https://biography.wales' },
+      { text: { zh: "Gareth Williams，《Valleys of Song: Music and Society in Wales 1840–1914》，威尔士大学出版社，1998 年", en: "Gareth Williams, Valleys of Song: Music and Society in Wales 1840–1914 (University of Wales Press, 1998)" }, href: 'https://search.worldcat.org/search?q=ti%3AValleys%20of%20Song' },
+      { text: { zh: "John Davies，《A History of Wales》，Penguin，2007 年修订版", en: "John Davies, A History of Wales (Penguin, revised edition 2007)" }, href: 'https://search.worldcat.org/search?q=ti%3AA%20History%20of%20Wales%20au%3ADavies' },
+      { text: { zh: "2021 年人口普查：威尔士的威尔士语能力 —— 17.8%，538,300 人，历次普查最低", en: "Census 2021: Welsh language ability in Wales — 17.8%, 538,300 people, the lowest share recorded" }, href: 'https://www.ons.gov.uk' },
+      { text: { zh: "公国球场官方数据：可容纳 73,931 人", en: "Principality Stadium official figures: capacity 73,931" }, href: 'https://www.principalitystadium.wales' },
+      { text: { zh: "威尔士弦歌协会（Cymdeithas Cerdd Dant）· cerdd dant 的赛制、主干曲调与对位规则", en: "Cymdeithas Cerdd Dant · the competition form, cainc repertory and counterpoint rules of cerdd dant" }, href: 'https://cerdd-dant.org' },
+    ],
+    extend: { zh: "威尔士全国赛诗会 · 每年八月，一场搭在帐篷里的国家级文学比赛", en: "The National Eisteddfod · a national literature competition held under canvas each August", href: 'https://eisteddfod.wales' },
+    listen: [
+      { zh: '《我先祖的土地》开哨前 — 公国球场，近七万四千人无谱齐唱', en: 'Hen Wlad Fy Nhadau before kick-off — seventy-four thousand singing from memory at Principality Stadium', href: 'https://www.youtube.com/watch?v=jxF7GE4tPFQ' },
+      { zh: '《一颗纯洁的心》— Dunvant 男声合唱团与 Bryn Terfel', en: 'Calon Lân — Dunvant Male Choir and Bryn Terfel', href: 'https://www.youtube.com/watch?v=NEAAdqRVJY0' },
+      { zh: '《我们依然在此》— Dafydd Iwan，附英译', en: 'Yma o Hyd — Dafydd Iwan, with English translation', href: 'https://www.youtube.com/watch?v=llkwpwdk2ro' },
+    ],
+  },
   {
     vol: 'Vol. 13',
     region: { zh: '芬兰', en: 'Finland' },

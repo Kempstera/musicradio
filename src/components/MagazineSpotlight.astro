@@ -5,31 +5,29 @@
 // 好处是① 切换语言时立刻跟着变，不需要任何事件② 脚本挂掉也不会变成空白。
 // 非中文一律给英文版（专栏目前只有中英两版），所以判据写成「不是 zh 就是英文」。
 //
-// 主图是萨米议会开幕式上 Inga Máret Gaup Juuso 唱 joik 的现场（Wikimedia Commons，
-// CC BY 2.0，Sámediggi / Sametinget 摄，署名压在卡片右上角）。
-// 正文主图是另一位歌手的人像特写，脸落在画面下部，压到卡片的深色遮罩里就看不见了 ——
-// 卡片这张刻意选了脸在画面上缘的横构图，左侧留出空墙给文字。
+// 主图是 2025 年 11 月 22 日公国球场威尔士对新西兰的赛前（Wikimedia Commons，
+// CC BY-SA 4.0，Bearas 摄，署名压在卡片右上角）。这张和正文首图是同一张：
+// 三层红衫看台压满画面、场边双语横幅可读，缩到卡片尺寸仍然认得出来。
 // 自托管在 public/magazine/：Commons 原站在部分网络下会间歇性超时，首屏主图不能赌它。
 // 宽构图按 2.13:1 裁过，卡片是 16:9，靠 object-fit 微裁两侧。
-const hero = '/magazine/finland-joik-live.jpg';
+const hero = '/magazine/wales-stadium.jpg';
 ---
 
 <section class="spot" aria-label="Featured spotlight">
   <div class="spot__inner">
-    <a class="spot__card spot__card--zh" href="/magazine/issue-13/">
+    <a class="spot__card spot__card--zh" href="/magazine/issue-14/">
       <img class="spot__img" src={hero} alt="" loading="lazy" decoding="async" />
       <span class="spot__veil" aria-hidden="true"></span>
-      <span class="spot__credit">Sámediggi / Sametinget · CC BY 2.0</span>
+      <span class="spot__credit">Bearas · CC BY-SA 4.0</span>
       <span class="spot__content">
         <span class="spot__tag">
           <span class="spot__badge">最新一期</span>
           <span class="spot__series">音乐文化双周刊</span>
-          <span class="spot__vol">Vol. 13 | 芬兰</span>
+          <span class="spot__vol">特刊 Vol. 14 | 威尔士</span>
         </span>
-        <span class="spot__title">卡勒瓦拉与 joik：两种「没有和声」的北方声音</span>
+        <span class="spot__title">煤尘、礼拜堂与三排弦：重读威尔士的「歌之国度」</span>
         <span class="spot__desc">
-          一种是把史诗唱成四音步的老人，
-          一种是对着一个人、一只狼或一片湖唱歌的萨米人。
+          一个丢掉王冠的山地小邦，把声音寄存在礼拜堂的长凳、矿区的排屋，和一只三排弦竖琴里。
         </span>
         <span class="spot__foot">
           <span class="spot__cta">
@@ -38,25 +36,25 @@ const hero = '/magazine/finland-joik-live.jpg';
               <path d="M5 12h13M12 5l7 7-7 7" />
             </svg>
           </span>
-          <span class="spot__meta">每两周更新 · 逢双周上线</span>
+          <span class="spot__meta">圣诞特刊 · 系列逢双周更新</span>
         </span>
       </span>
     </a>
 
-    <a class="spot__card spot__card--en" href="/magazine/issue-13-en/">
+    <a class="spot__card spot__card--en" href="/magazine/issue-14-en/">
       <img class="spot__img" src={hero} alt="" loading="lazy" decoding="async" />
       <span class="spot__veil" aria-hidden="true"></span>
-      <span class="spot__credit">Sámediggi / Sametinget · CC BY 2.0</span>
+      <span class="spot__credit">Bearas · CC BY-SA 4.0</span>
       <span class="spot__content">
         <span class="spot__tag">
           <span class="spot__badge">Latest issue</span>
           <span class="spot__series">A Music-Culture Fortnightly</span>
-          <span class="spot__vol">Vol. 13 | Finland</span>
+          <span class="spot__vol">Special issue · Vol. 14 | Wales</span>
         </span>
-        <span class="spot__title">The Kalevala and the Joik: Two Northern Sounds Without Harmony</span>
+        <span class="spot__title">Coal Dust, Chapels and Three Rows of Strings</span>
         <span class="spot__desc">
-          An old man sings an epic in four beats. A Sámi song is
-          addressed to a person, a wolf, or a lake.
+          A hill country that lost its crown kept its voice
+          in chapel pews and a triple harp.
         </span>
         <span class="spot__foot">
           <span class="spot__cta">
@@ -65,7 +63,7 @@ const hero = '/magazine/finland-joik-live.jpg';
               <path d="M5 12h13M12 5l7 7-7 7" />
             </svg>
           </span>
-          <span class="spot__meta">Updated every two weeks</span>
+          <span class="spot__meta">Christmas special · series fortnightly</span>
         </span>
       </span>
     </a>

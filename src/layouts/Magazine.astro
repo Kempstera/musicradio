@@ -23,6 +23,11 @@ interface Props {
   kicker: string;
   headline: string;
   standfirst?: string;
+  /**
+   * 题献行：特刊用。排在副题之下、署期之上，一行小字（如「Nadolig Llawen —
+   * 给威尔士的朋友们」）。常规期不传，整行不出现，版式不变。
+   */
+  dedication?: string;
   issue: string;
   readTime: string;
   /**
@@ -40,7 +45,7 @@ interface Props {
   ogImage?: string;
 }
 
-const { title, description, lang, altHref, altLabel, kicker, headline, standfirst, issue, readTime,
+const { title, description, lang, altHref, altLabel, kicker, headline, standfirst, dedication, issue, readTime,
   issueNav, ogImage } =
   Astro.props;
 
@@ -259,6 +264,29 @@ const GF =
       font-style: italic;
     }
 
+    /* 题献行：特刊专用。比副题低一级，用正文衬线斜体 + 金色小竖线，
+       读起来像写在扉页上的一句话，不是又一个标题。 */
+    .mag__dedication {
+      display: flex;
+      align-items: baseline;
+      gap: 0.7rem;
+      margin: 1.5rem 0 0;
+      font-family: var(--mag-body);
+      font-size: 0.94rem;
+      line-height: 1.7;
+      font-style: italic;
+      color: var(--mag-gold-deep);
+    }
+    .mag__dedication::before {
+      content: '';
+      flex: none;
+      width: 18px;
+      height: 1px;
+      background: var(--mag-gold);
+      align-self: center;
+      margin-top: 2px;
+    }
+
     .mag__byline {
       display: flex;
       flex-wrap: wrap;
@@ -474,6 +502,201 @@ const GF =
       text-transform: uppercase;
       color: var(--mag-ink-3);
       text-align: right;
+    }
+
+    /* ── 三级标题 ─────────────────────────────────────────────────────────
+       只给「四幅肖像」「两种邻居」这类一篇之内再分一次小节的长文用。
+       h2 是金线 + 衬线大字；h3 反过来：无金线、等宽小字 + 金色序号感，
+       一眼能看出层级差一档，不必再靠字号。 */
+    .mag__body h3 {
+      margin: clamp(2rem, 4.4vw, 2.6rem) 0 0.7rem;
+      font-family: var(--f-mono);
+      font-size: 0.76rem;
+      font-weight: 400;
+      line-height: 1.7;
+      letter-spacing: 0.16em;
+      color: var(--mag-ink-2);
+      text-wrap: pretty;
+    }
+    .mag__body h3 + p {
+      margin-top: 0;
+    }
+
+    /* ── 文中影片 ─────────────────────────────────────────────────────────
+       不预载 YouTube：先给一条可点的窄栏，点下去才换成 iframe。
+       理由是三条：① 文章页不为一支片子背 300KB 的播放器；② 不点就不发
+       第三方 cookie；③ 片子将来被下架，坏掉的只是这一条栏，不是整页。 */
+    .mag__video {
+      max-width: calc(var(--mag-measure) + 2 * var(--gutter));
+      margin: clamp(1.8rem, 4vw, 2.6rem) auto;
+      padding: 0 var(--gutter);
+    }
+    .mag__video-btn {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--mag-rule);
+      border-left: 2px solid var(--mag-gold);
+      border-radius: 2px;
+      background: #fffefb;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color var(--dur-2) var(--ease-out),
+        box-shadow var(--dur-3) var(--ease-out), transform var(--dur-2) var(--ease-out);
+    }
+    .mag__video-btn:hover {
+      border-color: rgba(212, 175, 55, 0.75);
+      border-left-color: var(--mag-gold-deep);
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px -22px rgba(90, 74, 30, 0.55);
+    }
+    .mag__video-btn:focus-visible {
+      outline: 2px solid var(--mag-gold);
+      outline-offset: 3px;
+    }
+    .mag__video-play {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--mag-gold);
+      color: var(--mag-gold-deep);
+    }
+    .mag__video-text {
+      display: block;
+      min-width: 0;
+      font-family: var(--mag-body);
+    }
+    .mag__video-kicker {
+      display: block;
+      font-family: var(--f-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      color: var(--mag-gold-deep);
+      margin-bottom: 0.25rem;
+    }
+    .mag__video-title {
+      display: block;
+      font-size: 0.98rem;
+      line-height: 1.55;
+      color: var(--mag-ink);
+    }
+    .mag__video-src {
+      display: block;
+      margin-top: 0.2rem;
+      font-family: var(--f-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      color: var(--mag-ink-3);
+    }
+    /* 嵌在 .mag__body 里的时候，这两块不要再自带一遍 gutter —— 正文已经让开了。
+       正文里只用一个 .mag__body 是特刊的做法（六张图分六段会叠六次上边距）。 */
+    .mag__body .mag__video,
+    .mag__body .mag__lyric {
+      max-width: none;
+      margin-left: 0;
+      margin-right: 0;
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    /* 歌词对照要破栏：留在 600px 的正文栏里，两栏各只有 290px，
+       威尔士语和英译都会在半句上折成两截（「…is dear」/「to me,」）。
+       破到插图那条 1000px，两栏各 490px，一句一行才成立。手法同插图。 */
+    @media (min-width: 900px) {
+      .mag__body .mag__lyric {
+        width: min(1000px, calc(100vw - 2 * var(--gutter)));
+        margin-left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+
+    /* 换成播放器之后：16:9、顶到插图那条 1000px 的宽度上，和插图一样破栏 */
+    .mag__video.is-playing {
+      padding: 0;
+      max-width: none;
+      margin-left: 0;
+      margin-right: 0;
+    }
+    @media (min-width: 900px) {
+      .mag__video.is-playing {
+        width: min(1000px, calc(100vw - 2 * var(--gutter)));
+        margin-left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+    .mag__video iframe {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      height: auto;
+      border: 0;
+      background: #1d1916;
+    }
+
+    /* ── 歌词对照 ─────────────────────────────────────────────────────────
+       原文与直译并排：左威尔士语、右中文/英文。中间一根金线。
+       窄屏折成上下两栏，不并排（中文行高不同，并排会歪）。 */
+    .mag__lyric {
+      max-width: calc(var(--mag-measure) + 2 * var(--gutter));
+      margin: clamp(2.2rem, 5vw, 3rem) auto;
+      padding: 0 var(--gutter);
+    }
+    .mag__lyric-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0 1.6rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--mag-rule);
+    }
+    .mag__lyric-inner > * {
+      min-width: 0;
+    }
+    .mag__lyric-cy,
+    .mag__lyric-tr {
+      margin: 0;
+      font-family: var(--mag-body);
+      font-size: 0.95rem;
+      line-height: 1.95;
+    }
+    .mag__lyric-cy {
+      font-style: italic;
+      color: var(--mag-ink);
+      /* 威尔士语长词多，允许在任何位置断，否则窄栏会顶出去 */
+      overflow-wrap: anywhere;
+    }
+    .mag__lyric-tr {
+      color: var(--mag-ink-2);
+      border-left: 1px solid var(--mag-gold);
+      padding-left: 1.6rem;
+    }
+    /* span 是行内元素：不显式 block，标签会和第一行歌词挤在同一行
+       （「威尔士语 · 第一节Mae hen wlad…」）。 */
+    .mag__lyric-head {
+      display: block;
+      margin: 0 0 0.6rem;
+      font-family: var(--f-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      color: var(--mag-ink-3);
+      font-style: normal;
+    }
+    @media (max-width: 600px) {
+      .mag__lyric-inner {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.9rem;
+      }
+      .mag__lyric-tr {
+        border-left: 0;
+        border-top: 1px solid var(--mag-rule-soft);
+        padding-left: 0;
+        padding-top: 0.9rem;
+      }
     }
 
     /* ── 本期收听 ────────────────────────────────────────────────────────
@@ -888,6 +1111,7 @@ const GF =
       <div class="mag__kicker">{issue}</div>
       <h1 class="mag__headline">{headline}</h1>
       {standfirst && <p class="mag__standfirst">{standfirst}</p>}
+      {dedication && <p class="mag__dedication">{dedication}</p>}
 
       <div class="mag__byline">
         {dateLabel && (
@@ -930,10 +1154,16 @@ const GF =
             </ol>
           )}
           <div class="mag__listen-foot">
-            <span class="mag__listen-tag">{lang === 'zh' ? '站内' : 'On site'}</span>
-            <span><a class="mag__listen-link" href={`/countries/${self.slug}/`}>{lang === 'zh'
-              ? `去${self.pageLabel?.zh ?? self.region.zh}页听全部电台`
-              : `All stations on the ${self.pageLabel?.en ?? self.region.en} page`}</a></span>
+            {/* 站内这一行只在真有对应国家页时才出：特刊没有国家页（威尔士不是
+                /countries/ 下的一页），硬拼一个链接就是死链。 */}
+            {self.station && (
+              <>
+                <span class="mag__listen-tag">{lang === 'zh' ? '站内' : 'On site'}</span>
+                <span><a class="mag__listen-link" href={`/countries/${self.slug}/`}>{lang === 'zh'
+                  ? `去${self.pageLabel?.zh ?? self.region.zh}页听全部电台`
+                  : `All stations on the ${self.pageLabel?.en ?? self.region.en} page`}</a></span>
+              </>
+            )}
             {self.extend && (
               <>
                 <span class="mag__listen-tag">{lang === 'zh' ? '延伸' : 'Further'}</span>
@@ -1029,4 +1259,27 @@ const GF =
       </div>
     </div>
   </article>
+
+  {/* 文中影片：只有 .mag__video 存在时才动作，其余 26 页空跑一条 querySelectorAll。
+      点开才插 iframe（youtube-nocookie），页面本身不发第三方请求。 */}
+  <script>
+    document.querySelectorAll('.mag__video').forEach((box) => {
+      const btn = box.querySelector('button');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const id = box.getAttribute('data-yt');
+        if (!id) return;
+        const frame = document.createElement('iframe');
+        frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+        frame.title = box.getAttribute('data-title') || 'YouTube';
+        frame.allow =
+          'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        frame.allowFullscreen = true;
+        frame.loading = 'lazy';
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+        box.replaceChildren(frame);
+        box.classList.add('is-playing');
+      });
+    });
+  </script>
 </Base>

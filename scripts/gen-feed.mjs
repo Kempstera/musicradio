@@ -25,6 +25,13 @@ const DIST = process.env.MR_OUTDIR
 // 上新一期时两处都要加 —— 漏了这里，页面能看，但 RSS 会少一条。
 const ISSUES = [
   {
+    zh: { title: '煤尘、礼拜堂与三排弦：重读威尔士的「歌之国度」', path: '/magazine/issue-14/' },
+    en: { title: 'Coal Dust, Chapels and Three Rows of Strings: Wales, the Land of Song', path: '/magazine/issue-14-en/' },
+    vol: 'Vol. 14',
+    source: 'src/pages/magazine/issue-14.astro',
+    date: '2026-12-18',
+  },
+  {
     zh: { title: '卡勒瓦拉与 joik：两种「没有和声」的北方声音', path: '/magazine/issue-13/' },
     en: { title: 'The Kalevala and the Joik: Two Northern Sounds Without Harmony', path: '/magazine/issue-13-en/' },
     vol: 'Vol. 13',

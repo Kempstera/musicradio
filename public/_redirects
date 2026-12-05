@@ -29,6 +29,8 @@
 /magazine/issue-12-en.html  /magazine/issue-12-en/  301
 /magazine/issue-13.html     /magazine/issue-13/     301
 /magazine/issue-13-en.html  /magazine/issue-13-en/  301
+/magazine/issue-14.html     /magazine/issue-14/     301
+/magazine/issue-14-en.html  /magazine/issue-14-en/  301
 
 # /magazine/ 本身是**目录页**（src/pages/magazine/index.astro），不要再 301 到当期：
 # 那是「没有目录可翻」的权宜之计，期数一多，读者就找不到旧内容了。
