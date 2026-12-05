@@ -54,6 +54,11 @@ export interface Issue {
    */
   station: { zh: string; en: string };
   /**
+   * 文末「延伸」那一条外部链接。原来是一个独立小节 + 一个大按钮，
+   * 2026-12-05 并入「本期收听」框的页脚：它和收听是一回事，不必单开一节。
+   */
+  extend?: { zh: string; en: string; href: string };
+  /**
    * 文末的资料来源 / 延伸阅读。**只列真的存在、真的对得上的东西**：
    * 专著给作者+书名+年份，机构给首页链接，具体条目查不到稳定 URL 就不给 href。
    * 宁可少一条，也不写一条点开是 404 的「参考文献」。
@@ -90,6 +95,7 @@ export const ISSUES: Issue[] = [
       { text: { zh: "Mari Boine，《Gula Gula》，1989 年", en: "Mari Boine, Gula Gula (1989)" } },
     ],
     slug: 'finland',
+    extend: { zh: "卡勒瓦拉学会 · 史诗的版本、录音与档案", en: "The Kalevala Society · versions, recordings and archives", href: 'https://kalevalaseura.fi/en' },
     station: { zh: "Yle Radio 1", en: "Yle Radio 1" },
     listen: [
       { zh: '《Gula Gula》— Mari Boine，joik 进了录音室', en: 'Gula Gula — Mari Boine, joik entering the studio' , href: 'https://www.youtube.com/results?search_query=Mari+Boine+Gula+Gula' },
@@ -117,6 +123,7 @@ export const ISSUES: Issue[] = [
       { text: { zh: "Buena Vista Social Club（World Circuit，1997 年）", en: "Buena Vista Social Club (World Circuit, 1997)" } },
     ],
     slug: 'cuba',
+    extend: { zh: "Cubarte · 古巴文化门户", en: "Cubarte · Cuba’s culture portal", href: 'https://www.cubarte.cult.cu/' },
     station: { zh: "Radio Musical Nacional", en: "Radio Musical Nacional" },
     listen: [
       { zh: '《Chan Chan》— Buena Vista Social Club，1997 年', en: '“Chan Chan” — Buena Vista Social Club, 1997' , href: 'https://www.youtube.com/results?search_query=Buena+Vista+Social+Club+Chan+Chan' },
@@ -144,6 +151,7 @@ export const ISSUES: Issue[] = [
       { text: { zh: "高桥竹山（1910–1998）的录音，与吉田兄弟 1990 年代末的唱片——同一件乐器的两端", en: "The recordings of Takahashi Chikuzan (1910–1998) and the Yoshida Brothers in the late 1990s — two ends of the same instrument" } },
     ],
     slug: 'japan',
+    extend: { zh: "青森县观光 · 津轻三味线的故乡", en: "Aomori tourism · the home of Tsugaru shamisen", href: 'https://aomori-tourism.com/' },
     station: { zh: "NHK-FM", en: "NHK-FM" },
     listen: [
       { zh: '《岩木》— 高桥竹山的代表作，津轻三味线的「作品」从这首算起', en: 'Iwaki — Takahashi Chikuzan’s signature piece' , href: 'https://www.youtube.com/results?search_query=Takahashi+Chikuzan+iwaki+tsugaru' },
@@ -167,10 +175,10 @@ export const ISSUES: Issue[] = [
     cover: '/magazine/mongolia-throat.jpg',
     sources: [
       { text: { zh: "Carole Pegg，《Mongolian Music, Dance, and Oral Narrative: Performing Diverse Identities》，2001 年", en: "Carole Pegg, Mongolian Music, Dance, and Oral Narrative: Performing Diverse Identities (2001)" } },
-      { text: { zh: "UNESCO 非物质文化遗产名录：马头琴传统音乐（2003 年宣布为杰作，2008 年并入代表名录）", en: "UNESCO Intangible Cultural Heritage list: traditional music of the morin khuur (proclaimed 2003, inscribed 2008)" }, href: 'https://ich.unesco.org/en/lists' },
       { text: { zh: "The HU，《The Gereg》，2019 年", en: "The HU, The Gereg (2019)" } },
     ],
     slug: 'mongolia',
+    extend: { zh: "UNESCO 名录 · 长调与马头琴都在其中", en: "UNESCO lists · both the long song and the morin khuur are on them", href: 'https://ich.unesco.org/en/lists' },
     station: { zh: "MNB 蒙古国家广播", en: "MNB, Mongolian National Broadcaster" },
     listen: [
       { zh: '《The Gereg》— The HU，呼麦压在重型吉他上', en: 'The Gereg — The HU, khoomei over heavy guitars' , href: 'https://www.youtube.com/results?search_query=The+HU+The+Gereg' },
@@ -198,6 +206,7 @@ export const ISSUES: Issue[] = [
       { text: { zh: "Colin McPhee，《A House in Bali》，1946 年", en: "Colin McPhee, A House in Bali (1946)" } },
     ],
     slug: 'indonesia',
+    extend: { zh: "UNESCO · 加麦兰（2021 年列入）", en: "UNESCO · Gamelan, inscribed 2021", href: 'https://ich.unesco.org/en/RL/01607' },
     station: { zh: "RRI Pro 2", en: "RRI Pro 2" },
     listen: [
       { zh: '德彪西《Pagodes》— 1889 年博览会之后他写出的那类声音', en: 'Debussy, “Pagodes” — the sound he wrote after the 1889 exhibition' , href: 'https://www.youtube.com/results?search_query=Debussy+Pagodes' },
@@ -220,11 +229,11 @@ export const ISSUES: Issue[] = [
     read: { zh: '阅读约 10 分钟', en: '10 min read' },
     cover: '/magazine/uruguay-llamadas.jpg',
     sources: [
-      { text: { zh: "UNESCO 非物质文化遗产名录：坎东贝及其社会文化空间（2009 年列入）", en: "UNESCO Intangible Cultural Heritage list: candombe and its socio-cultural space (inscribed 2009)" }, href: 'https://ich.unesco.org/en/lists' },
       { text: { zh: "George Reid Andrews，《Blackness in the White Nation: A History of Afro-Uruguay》，2010 年", en: "George Reid Andrews, Blackness in the White Nation: A History of Afro-Uruguay (2010)" } },
       { text: { zh: "乌拉圭提交的 candombe 申报文本（2009）——三个街区鼓点的差别写在这份文件里", en: "The Uruguayan nomination file for candombe (2009) — where the differences between the three districts are written down" } },
     ],
     slug: 'uruguay',
+    extend: { zh: "UNESCO · 坎东贝及其社会文化空间（2009 年列入）", en: "UNESCO · Candombe and its socio-cultural space (inscribed 2009)", href: 'https://www.unesco.org/en/node/285745' },
     pageLabel: { zh: '乌拉圭', en: 'Uruguay' },
     station: { zh: "Radio Clásica SODRE", en: "Radio Clásica SODRE" },
     listen: [
@@ -253,6 +262,7 @@ export const ISSUES: Issue[] = [
       { text: { zh: "Marcel Cellier 的录音与《Le Mystère des Voix Bulgares》，1975 / 1987 年", en: "The Marcel Cellier recordings and Le Mystère des Voix Bulgares (1975 / 1987)" } },
     ],
     slug: 'bulgaria',
+    extend: { zh: "合唱团官网 · 六十年演出史与现任指挥", en: "The choir’s official site · sixty years of touring", href: 'https://www.themysteryofthebulgarianvoices.com/' },
     station: { zh: "BNR Hristo Botev", en: "BNR Hristo Botev" },
     listen: [
       { zh: '《Le Mystère des Voix Bulgares》第一集 — 从瑞士电台的磁带变成世界唱片', en: 'Le Mystère des Voix Bulgares, volume one — Swiss radio tapes turned into a world record' , href: 'https://www.youtube.com/results?search_query=Le+Myst%C3%A8re+des+Voix+Bulgares' },
@@ -280,6 +290,7 @@ export const ISSUES: Issue[] = [
       { text: { zh: "Mariza，《Fado em Mim》，2001 年", en: "Mariza, Fado em Mim (2001)" } },
     ],
     slug: 'portugal',
+    extend: { zh: "里斯本法多博物馆 · 阿玛莉亚的礼服与录音档案", en: "Museu do Fado, Lisbon · Amália’s gowns and the recorded archive", href: 'https://www.museudofado.pt/' },
     station: { zh: "Rádio Amália", en: "Rádio Amália" },
     listen: [
       { zh: '《Fado em Mim》— Mariza，2001 年', en: 'Fado em Mim — Mariza, 2001' , href: 'https://www.youtube.com/results?search_query=Mariza+Fado+em+Mim' },
@@ -307,6 +318,7 @@ export const ISSUES: Issue[] = [
       { text: { zh: "Toumani Diabaté，《Kaira》，1988 年——一把科拉琴，没有别的乐器", en: "Toumani Diabaté, Kaira (1988) — one kora, nothing else" } },
     ],
     slug: 'mali',
+    extend: { zh: "Toumani Diabaté 官网 · 唱片目录与家族谱系", en: "Toumani Diabaté official site · discography and family line", href: 'https://www.toumanidiabate.com/' },
     station: { zh: "Radio Woyowayanko 93.0", en: "Radio Woyowayanko 93.0" },
     listen: [
       { zh: '《Kaira》— Toumani Diabaté，1988 年', en: 'Kaira — Toumani Diabaté, 1988' , href: 'https://www.youtube.com/results?search_query=Toumani+Diabate+Kaira' },
@@ -329,16 +341,17 @@ export const ISSUES: Issue[] = [
     read: { zh: '阅读约 11 分钟', en: '11 min read' },
     cover: '/magazine/ireland-emigrants-queenstown.jpg',
     sources: [
-      { text: { zh: "爱尔兰传统音乐档案馆（ITMA）——Henebry 1905 年的蜡筒、田野录音与乐谱都在这里，网上可听", en: "The Irish Traditional Music Archive (ITMA) — the Henebry cylinders of 1905, field recordings and scores, listenable online" }, href: 'https://www.itma.ie' },
       { text: { zh: "爱尔兰国家图书馆 Lawrence 摄影集：Robert French 摄《Emigrants leaving, Queenstown》，约 1900–1914 年", en: "National Library of Ireland, Lawrence Collection: Robert French, “Emigrants leaving, Queenstown”, c. 1900–1914" }, href: 'https://www.nli.ie' },
       { text: { zh: "Tomás Ó Canainn，《Traditional Music in Ireland》，1978 年", en: "Tomás Ó Canainn, Traditional Music in Ireland (1978)" } },
       { text: { zh: "Henebry 蜡筒（1905）——现存最早的一批 sean‑nós 录音", en: "The Henebry cylinders (1905) — the earliest surviving sean‑nós recordings" } },
     ],
     slug: 'ireland',
+    extend: { zh: "爱尔兰传统音乐档案馆 · 五万段田野录音在线可听", en: "Irish Traditional Music Archive · 50,000 field recordings, free to listen", href: 'https://www.itma.ie/' },
     station: { zh: "RTÉ Radio 1", en: "RTÉ Radio 1" },
     listen: [
       { zh: '《An Raibh Tú ag an gCarraig?》— 最常被唱的 sean‑nós 之一', en: '“An Raibh Tú ag an gCarraig?” — one of the most sung sean‑nós pieces' , href: 'https://www.youtube.com/results?search_query=An+Raibh+T%C3%BA+ag+an+gCarraig+sean-n%C3%B3s' },
-      { zh: 'ITMA 的 1905 年 Henebry 蜡筒录音 — 在爱尔兰传统音乐档案馆网站上能听到', en: 'the 1905 Henebry wax cylinders at the Irish Traditional Music Archive' , href: 'https://www.itma.ie' },
+      // 这一条不挂链接：页脚的「延伸」就是 ITMA，同一块里给同一个地址两遍会显得潦草
+      { zh: 'ITMA 的 1905 年 Henebry 蜡筒录音 — 现存最早的一批 sean‑nós 声音', en: 'the 1905 Henebry wax cylinders, the earliest surviving sean‑nós sound' },
     ],
   },
   {
@@ -362,6 +375,7 @@ export const ISSUES: Issue[] = [
       { text: { zh: "Rustavi 合唱团的录音——苏联时期把格鲁吉亚复调带到国外的那一批声音", en: "The Rustavi Ensemble recordings — the voices that carried Georgian polyphony abroad in the Soviet years" } },
     ],
     slug: 'georgia',
+    extend: { zh: "Rustavi 官网 · 三十余部演出影片与巡演档案", en: "Rustavi official site · 30+ performance films and tour archive", href: 'https://www.ensemblerustavi.com/' },
     pageLabel: { zh: '高加索', en: 'Caucasus' },
     station: { zh: "Radio Chveneburi（ჩვენებური）", en: "Radio Chveneburi" },
     listen: [
@@ -390,6 +404,7 @@ export const ISSUES: Issue[] = [
       { text: { zh: "Mulatu Astatke，《Mulatu of Ethiopia》，1972 年——他在纽约录的那一张", en: "Mulatu Astatke, Mulatu of Ethiopia (1972) — the one he cut in New York" } },
     ],
     slug: 'ethiopia',
+    extend: { zh: "Wikipedia · Mulatu Astatke（英文，年表与合作名单最全）", en: "Wikipedia · Mulatu Astatke (the fullest chronology and session list)", href: 'https://en.wikipedia.org/wiki/Mulatu_Astatke' },
     pageLabel: { zh: '非洲之角', en: 'Horn of Africa' },
     station: { zh: "Ethio FM 107.8", en: "Ethio FM 107.8" },
     listen: [
@@ -419,6 +434,7 @@ export const ISSUES: Issue[] = [
       { text: { zh: "Chabuca Granda《María Landó》——一位克里奥尔作曲家写给黑人女性的歌，后来成了这个曲库的门", en: "Chabuca Granda, “María Landó” — a criolla songwriter writing about a Black woman, and the song became the door to the whole repertoire" } },
     ],
     slug: 'peru',
+    extend: { zh: "Susana Baca 官方频道 · 官方 MV 与现场演出", en: "Susana Baca on YouTube · official videos and live performances", href: 'https://www.youtube.com/@susanabacaoficial' },
     pageLabel: { zh: '秘鲁', en: 'Peru' },
     station: { zh: "Radio Nacional del Perú", en: "Radio Nacional del Perú" },
     listen: [

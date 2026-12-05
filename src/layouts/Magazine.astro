@@ -470,49 +470,6 @@ const GF =
       text-align: right;
     }
 
-    /* ── 行内链接按钮 ───────────────────────────────────────────────────── */
-    /* 电台不再列卡片 —— 四张卡片占地又不说明来历。只留一条通往国家页的链接，
-       YouTube 同理。做成「一枚小按钮」而不是裸文字链接：长文里的裸链接容易被划过去。 */
-    .mag__cta {
-      max-width: calc(var(--mag-measure) + 2 * var(--gutter));
-      margin: 0 auto;
-      padding: 0 var(--gutter);
-    }
-    .mag__more {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.66rem 1.2rem;
-      border: 1px solid var(--mag-rule);
-      border-radius: 2px;
-      background: #fffefb;
-      font-family: var(--f-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.05em;
-      line-height: 1.5;
-      color: var(--mag-ink);
-      text-decoration: none;
-      transition: transform var(--dur-2) var(--ease-out),
-        box-shadow var(--dur-3) var(--ease-out), border-color var(--dur-2) var(--ease-out),
-        background var(--dur-2) var(--ease-out);
-    }
-    .mag__more svg {
-      flex: none;
-      color: var(--mag-gold-deep);
-      transition: transform var(--dur-2) var(--ease-out);
-    }
-    /* hover 只抬 2px：长文页面里跳太高会打断阅读节奏 */
-    .mag__more:hover,
-    .mag__more:focus-visible {
-      transform: translateY(-2px);
-      border-color: rgba(212, 175, 55, 0.65);
-      background: #fff;
-      box-shadow: 0 14px 30px -18px rgba(90, 74, 30, 0.45);
-    }
-    .mag__more:hover svg {
-      transform: translateX(3px);
-    }
-
     /* ── 结尾与页脚 ─────────────────────────────────────────────────────── */
     .mag__outro {
       max-width: calc(var(--mag-measure) + 2 * var(--gutter));
@@ -562,12 +519,10 @@ const GF =
       font-family: var(--f-mono);
       font-size: 0.8em;
     }
-    /* 可以点的条目：下划线只在 hover 出现，静止时看起来仍是一行正文，
-       不会把整块变成一排按钮。箭头比文字小一号，进站内的用 →，出门的用 ↗。 */
+    /* 可以点的条目：静止时是一条极浅的点状下划线（看得出能点，又不至于
+       把整块变成一排按钮），hover 转成金色实线。箭头比文字小一号。 */
     .mag__listen-link {
-      display: inline-flex;
-      align-items: baseline;
-      gap: 0.32rem;
+      display: inline;
       color: var(--mag-ink);
       /* 静止时是一条极浅的下划线：读者得看得出这是能点的，
          但又不该像一排按钮。hover 才换成金色。 */
@@ -577,10 +532,17 @@ const GF =
       text-decoration-color: color-mix(in srgb, var(--mag-ink) 45%, transparent);
       transition: color 0.2s ease, text-decoration-color 0.2s ease;
     }
-    .mag__listen-link svg {
-      flex: none;
+    /* 箭头用行内伪元素，不用 SVG：SVG 在 flex 里是独立子项，
+       句子折行时会被单独留在上一行行末（500px 下「分工」那种断法）。
+       站外 ↗ / 站内 → 用 target 区分，不必再给类名。 */
+    .mag__listen-link::after {
+      content: '→';
+      margin-left: 0.2em;
+      font-size: 0.85em;
       color: var(--mag-gold-deep);
-      transform: translateY(-1px);
+    }
+    .mag__listen-link[target='_blank']::after {
+      content: '↗';
     }
     .mag__listen-link:hover,
     .mag__listen-link:focus-visible {
@@ -588,35 +550,35 @@ const GF =
       text-decoration: underline solid;
       text-decoration-color: var(--mag-gold);
     }
+    .mag__listen-tag {
+      font-family: var(--f-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      color: var(--mag-ink-3);
+      white-space: nowrap;
+    }
     .mag__listen-onair {
       font-family: var(--f-mono);
       font-size: 0.68rem;
       letter-spacing: 0.1em;
       color: var(--mag-ink-3);
     }
-    .mag__listen-more {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-family: var(--f-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--mag-ink-2);
-      text-decoration: none;
-      border-bottom: 1px solid var(--mag-rule-soft);
-      padding-bottom: 0.2rem;
-      transition: color 0.2s ease, border-color 0.2s ease;
+    /* 页脚的「出口清单」：两行、左对齐、标签列对齐。
+       左边这行进站（这个国家的全部台），右边这行出门（延伸资料）。
+       不做左右两端顶边的排法 —— 英文的延伸文案
+       （"Irish Traditional Music Archive · 50,000 field recordings…"）
+       本身比一整行还长，两端对齐必然挤成上下两块、还各自靠左，像排错了。
+       用一根 tag 列钉住起读位置，再长的句子也只在第二列里换行。 */
+    .mag__listen-foot {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      align-items: baseline;
+      column-gap: 0.7rem;
+      row-gap: 0.4rem;
+      margin-top: 1.1rem;
     }
-    .mag__listen-more:hover {
-      color: var(--mag-ink);
-      border-color: var(--mag-gold);
-    }
-    .mag__listen-more svg {
-      transition: transform 0.2s ease;
-    }
-    .mag__listen-more:hover svg {
-      transform: translateX(3px);
+    .mag__listen-ext {
+      display: inline;
     }
 
 
@@ -653,7 +615,7 @@ const GF =
     .mag__sources-list li::marker {
       font-family: var(--f-mono);
       font-size: 0.76em;
-      color: var(--mag-rule);
+      color: color-mix(in srgb, var(--mag-ink) 34%, transparent);
     }
     .mag__sources-list a {
       color: var(--mag-ink-2);
@@ -840,13 +802,9 @@ const GF =
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .mag__more,
-      .mag__more svg,
       .mag__back {
         transition: none;
       }
-      .mag__more:hover,
-      .mag__more:focus-visible,
       .mag__back:hover {
         transform: none;
       }
@@ -902,10 +860,7 @@ const GF =
             {self.listen.map((x) => (
               <li>
                 {x.href ? (
-                  <a class="mag__listen-link" href={x.href} target="_blank" rel="noopener noreferrer">
-                    {lang === 'zh' ? x.zh : x.en}
-                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
-                  </a>
+                  <a class="mag__listen-link" href={x.href} target="_blank" rel="noopener noreferrer">{lang === 'zh' ? x.zh : x.en}</a>
                 ) : (
                   <span>{lang === 'zh' ? x.zh : x.en}</span>
                 )}
@@ -913,21 +868,22 @@ const GF =
             ))}
             {self.station && (
               <li>
-                <span class="mag__listen-onair">{lang === 'zh' ? '本站可听：' : 'On this site: '}</span><a class="mag__listen-link" href={`/countries/${self.slug}/#radio`}>
-                  {lang === 'zh' ? self.station.zh : self.station.en}
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" /></svg>
-                </a>
+                <span class="mag__listen-onair">{lang === 'zh' ? '本站可听：' : 'Playing here: '}</span><a class="mag__listen-link" href={`/countries/${self.slug}/#radio`}>{lang === 'zh' ? self.station.zh : self.station.en}</a>
               </li>
             )}
           </ol>
-          <a class="mag__listen-more" href={`/countries/${self.slug}/`}>
-            {lang === 'zh'
+          <div class="mag__listen-foot">
+            <span class="mag__listen-tag">{lang === 'zh' ? '站内' : 'On site'}</span>
+            <span><a class="mag__listen-link" href={`/countries/${self.slug}/`}>{lang === 'zh'
               ? `去${self.pageLabel?.zh ?? self.region.zh}页听全部电台`
-              : `All stations on the ${self.pageLabel?.en ?? self.region.en} page`}
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h13M12 5l7 7-7 7" />
-            </svg>
-          </a>
+              : `All stations on the ${self.pageLabel?.en ?? self.region.en} page`}</a></span>
+            {self.extend && (
+              <>
+                <span class="mag__listen-tag">{lang === 'zh' ? '延伸' : 'Further'}</span>
+                <span class="mag__listen-ext"><a class="mag__listen-link" href={self.extend.href} target="_blank" rel="noopener noreferrer">{lang === 'zh' ? self.extend.zh : self.extend.en}</a></span>
+              </>
+            )}
+          </div>
         </div>
       </aside>
     ) : null}
