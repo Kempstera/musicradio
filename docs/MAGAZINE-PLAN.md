@@ -1,6 +1,6 @@
 # 双周刊选题计划 · Vol. 01 – Vol. 13
 
-> 这份文件是《大洲巡礼 · 每月之声》十三期的**选题底稿 + 上新操作清单**。
+> 这份文件是《大洲巡礼 · 半月之声》十三期的**选题底稿 + 上新操作清单**。
 >
 > **状态：十三期已全部上线（2026-12-04 一次发完）。** 日期按双周排定，最后一期 2026-12-04，
 > 往前每 14 天一期倒推，全部落在周五 —— 所以表里的日期是「这一期的日期」，
@@ -146,6 +146,10 @@ cd /Users/apple/WorkBuddy/2026-09-29-10-51-58/musicradio
    - `src/lib/issues.ts` 顶端插一条（`ISSUES` 是新→旧）—— 首页焦点卡、目录页、正文页脚都从这里取
    - `scripts/gen-feed.mjs` 的 `ISSUES` 数组 —— node 读不了 TS，只能各写一份
 5. **配图**：三张落到 `public/magazine/`（主图、插图、og-issue-0X.jpg），文件名带上国家/主题。
+   **首图必须和正文的说法对得上**：讲无伴奏，就不能放有乐器的 session；图注里出现的年代
+   也不能晚于这一期的发布日期（Vol.04 就吃过这两次亏）。
+   `public/magazine/ireland-oireachtas-session.jpg`（基拉尼酒馆围坐，Pdeburca / CC BY-SA 4.0，
+   2026-10，4000×1786）目前**留作备用**：将来做「爱尔兰酒馆里的 session」那一期直接用。
 6. **重定向**：`public/_redirects` 补 `/magazine/issue-0X.html` 与 `-en.html` 两条 301。
    不要动 `/magazine/` 那条 —— 它现在是目录页，不再指向当期。
 7. **构建与自检**：`npm run build`（会顺带出 sitemap 与 feed）；

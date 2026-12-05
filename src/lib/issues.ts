@@ -1,5 +1,5 @@
 /**
- * 专栏《大洲巡礼 · 每月之声》的期号清单 —— 全站唯一一份。
+ * 专栏《大洲巡礼 · 半月之声》的期号清单 —— 全站唯一一份。
  *
  * 为什么要有这个文件：上新一期原本要手改四五处（首页焦点卡、旧两期的「最新一期」
  * 入口、`/magazine/` 的 301 目标、`scripts/gen-feed.mjs` 的条目），漏一处就是一条
@@ -195,8 +195,8 @@ export const ISSUES: Issue[] = [
     },
     href: { zh: '/magazine/issue-04/', en: '/magazine/issue-04-en/' },
     date: '2026-07-31',
-    read: { zh: '阅读约 11 分钟', en: '11 min read' },
-    cover: '/magazine/ireland-oireachtas-session.jpg',
+    read: { zh: '阅读约 10 分钟', en: '11 min read' },
+    cover: '/magazine/ireland-emigrants-queenstown.jpg',
   },
   {
     vol: 'Vol. 03',
