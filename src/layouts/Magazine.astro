@@ -48,6 +48,12 @@ const { title, description, lang, altHref, altLabel, kicker, headline, standfirs
 // 认不出就当作没有（比如某期还没登记进 lib/issues.ts），那时页脚会列出全部。
 const self = issueByPath(Astro.url.pathname);
 const pastIssues = ISSUES.filter((it) => it !== self);
+// 页脚只列最近三期，其余收进可展开的「全部往期」。
+// 顺序沿用 ISSUES（新 → 旧），所以 slice(0,3) 永远是系列里最新的三期，
+// 与当前这一期是哪一期无关 —— Vol.01 那页看到的也是 13/12/11。
+const PAST_SHOWN = 3;
+const pastRecent = pastIssues.slice(0, PAST_SHOWN);
+const pastRest = pastIssues.slice(PAST_SHOWN);
 // 页脚落款只要「Vol. 03」这半截，issue 传进来的是「Vol. 03 | 高加索」
 const volOnly = issue.split('|')[0].trim();
 
@@ -728,6 +734,64 @@ const GF =
         transform: translateX(3px);
       }
     }
+
+    /* ── 全部往期（就地展开）────────────────────────────────────────────
+       默认折起的细节用原生 <details>：不依赖 JS，键盘和读屏都认得，
+       关掉脚本也不会变成一个死按钮。三角标记换成自带的 chevron，
+       展开时翻 180°。 */
+    .mag__past-more {
+      margin-top: 0.9rem;
+    }
+    .mag__past-more > summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--f-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.12em;
+      color: rgba(44, 44, 44, 0.5);
+      border-bottom: 1px solid var(--mag-rule);
+      padding-bottom: 0.2rem;
+      cursor: pointer;
+      list-style: none;
+      transition: color var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out);
+    }
+    .mag__past-more > summary::-webkit-details-marker {
+      display: none;
+    }
+    .mag__past-more > summary::marker {
+      content: '';
+    }
+    .mag__past-more-label {
+      color: rgba(44, 44, 44, 0.62);
+    }
+    .mag__past-more-count {
+      color: rgba(44, 44, 44, 0.32);
+    }
+    .mag__past-more > summary svg {
+      flex: none;
+      transition: transform var(--dur-2) var(--ease-out);
+    }
+    .mag__past-more[open] > summary svg {
+      transform: rotate(180deg);
+      color: var(--mag-gold-deep);
+    }
+    @media (hover: hover) {
+      .mag__past-more > summary:hover {
+        color: var(--mag-gold-deep);
+        border-color: var(--mag-gold);
+      }
+    }
+    /* 展开出来的那一段不另起一条分界线：它接在上一行的下边，看得出一条是同一份清单 */
+    .mag__past-list--more {
+      margin-top: 0.35rem;
+    }
+    .mag__past-list--more li + li {
+      border-top: 1px solid var(--mag-rule-soft);
+    }
+    .mag__past-more .mag__past-all {
+      margin-top: 0.7rem;
+    }
     @media (max-width: 520px) {
       /* 手机：期号与地区缩到同一行的两头，标题独占一行 */
       .mag__past-list a {
@@ -907,7 +971,7 @@ const GF =
         <div class="mag__past-inner">
           <p class="mag__past-head">{lang === 'zh' ? '往期' : 'Past issues'}</p>
           <ul class="mag__past-list">
-            {pastIssues.map((it) => (
+            {pastRecent.map((it) => (
               <li>
                 <a href={it.href[lang]}>
                   <span class="mag__past-vol">{it.vol}</span>
@@ -920,12 +984,40 @@ const GF =
               </li>
             ))}
           </ul>
-          <a class="mag__past-all" href="/magazine/">
-            {lang === 'zh' ? '全部往期 · 目录' : 'All issues'}
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h13M12 5l7 7-7 7" />
-            </svg>
-          </a>
+          {/* 只列最近三期：这一栏是「接着读什么」，不是目录 —— 十三期的清单放在
+              /magazine/ 目录页上，那里有封面和每期一句话。三期之后再给一个能就地
+              展开的「全部往期」，剩下的十期不必先跳走再看。 */}
+          {pastRest.length > 0 && (
+            <details class="mag__past-more">
+              <summary>
+                <span class="mag__past-more-label">{lang === 'zh' ? '全部往期' : 'All issues'}</span>
+                <span class="mag__past-more-count">{lang === 'zh' ? `（另 ${pastRest.length} 期）` : `(${pastRest.length} more)`}</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </summary>
+              <ul class="mag__past-list mag__past-list--more">
+                {pastRest.map((it) => (
+                  <li>
+                    <a href={it.href[lang]}>
+                      <span class="mag__past-vol">{it.vol}</span>
+                      <span class="mag__past-region">{it.region[lang]}</span>
+                      <span class="mag__past-title">{it.title[lang]}</span>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h13M12 5l7 7-7 7" />
+                      </svg>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <a class="mag__past-all" href="/magazine/">
+                {lang === 'zh' ? '去目录页看全部封面' : 'The full index, with covers'}
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h13M12 5l7 7-7 7" />
+                </svg>
+              </a>
+            </details>
+          )}
         </div>
       </aside>
     )}
