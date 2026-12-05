@@ -243,7 +243,7 @@ const stationNotesBlobJson = JSON.stringify(stationNotesBlob).replace(/</g, '\\u
         ))}
       </div>
 
-      <h2 class="section__title section__title--sub" data-i18n="radiosSection">{t0.radiosSection}</h2>
+      <h2 class="section__title section__title--sub" id="radio" data-i18n="radiosSection">{t0.radiosSection}</h2>
 
       {allLimited && (
         <p class="radio-limited-note" data-i18n="radioAllBlocked">{t0.radioAllBlocked}</p>

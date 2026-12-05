@@ -138,10 +138,17 @@ UY 33 / AR 53、ID 44、MN 8、JP 35、CU 21、FI 31。十一处国家页都有�
 | 位置 | 内容 | 数据来源 |
 | --- | --- | --- |
 | 标题下方 | 日期 · 阅读时长 · 文 / 编辑部 | `issues.ts` 的 `date` / `read` |
-| 正文之后 | **本期收听**：两条具体录音 + 「去 <国家> 页听全部电台」 | `issues.ts` 的 `listen` / `slug` / `pageLabel` |
+| 正文之后 | **本期收听**：两条具体录音（带链接）+ 一条「本站可听：某台」+「去 <国家> 页听全部电台」 | `issues.ts` 的 `listen` / `station` / `slug` / `pageLabel` |
 | 收听框之后 | **资料来源**：3–4 条专著或机构链接 | `issues.ts` 的 `sources` |
 
 作者的活只剩：Hero → 引文（可选）→ 引言 → 2–4 个小标题的正文 → 插图 → 电台按钮 → 延伸按钮 → outro。
+
+**`listen` 的链接规矩**：每条录音的 `href` 一律给 **YouTube 搜索结果页**
+（`https://www.youtube.com/results?search_query=<艺人+曲名>`），**不给具体视频 ID**——
+视频会被删、会被换区，一个 404 的「代表录音」比没有链接更糟；搜索页永远能打开，而且
+落地就是能听的东西。机构类条目（如 ITMA 的蜡筒）则链到该机构页，不硬凑搜索。
+`station` 只写台名，链接由版式按 `slug` 拼成 `/countries/<slug>/#radio`，站内有 `#radio` 锚点。
+Vol.08 那种「这一期没有代表曲」的情况，两条 `listen` 就不给 `href`，版式会自动退回纯文本。
 
 **`sources` 的规矩**（这一条比别的都容易出错）：只列真的存在、真的对得上的东西。
 专著写「作者 + 书名 + 年份」，机构给**首页**链接（`itma.ie`、`nli.ie`、`ich.unesco.org/en/lists`
@@ -176,10 +183,15 @@ cd /Users/apple/WorkBuddy/2026-09-29-10-51-58/musicradio
 7. **构建与自检**：`npm run build`（会顺带出 sitemap 与 feed）；
    跑一次 320/390/768/1280 的横向溢出实测（用 iframe 量 `scrollWidth == clientWidth`）；
    1280 与 390 各截一次图，肉眼过一遍首屏与页脚。
-8. **上线**：`git commit` → `git push origin main`（Cloudflare Pages 自动构建，约 1–2 分钟）。
+   **截图尺寸不能用 `--window-size=390`**：macOS 上 headless Chrome 的最小窗口宽度约 500px，
+   会按 500 布局再裁到 390，看起来像「右侧全被切掉」，会把人带去做一次没有必要的修 bug。
+8. **改完再核一遍**（2026-12-05 加的一步，起因见下）：新增的每一段、每一个数字，
+   单独拿去核一次来源。`docs/` 里 13 期的 6 处新错误**全部**出在「为了修订而新写的句子」里，
+   没有一处是老句子的残留。修订不是改完就交，是改完再审一次自己改的东西。
+9. **上线**：`git commit` → `git push origin main`（Cloudflare Pages 自动构建，约 1–2 分钟）。
    推送走真实代理：`git -c http.proxy=http://127.0.0.1:9674 -c https.proxy=http://127.0.0.1:9674 push origin main`。
-9. **线上抽检**：`/magazine/issue-0X/`、`-en/`、三张图、`/feed.xml` 首条、`/magazine/` 目录页。
-10. **记账**：`docs/VERSIONS.md` 补一行（版本号顺延，如 V12.0），
+10. **线上抽检**：`/magazine/issue-0X/`、`-en/`、三张图、`/feed.xml` 首条、`/magazine/` 目录页。
+11. **记账**：`docs/VERSIONS.md` 补一行（版本号顺延，如 V12.0），
     并往 `2026-10-28-22-03-36/.workbuddy/memory/<当天>.md` 追加一条。
 
 ## 不做什么

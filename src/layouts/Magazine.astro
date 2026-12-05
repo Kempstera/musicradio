@@ -562,6 +562,38 @@ const GF =
       font-family: var(--f-mono);
       font-size: 0.8em;
     }
+    /* 可以点的条目：下划线只在 hover 出现，静止时看起来仍是一行正文，
+       不会把整块变成一排按钮。箭头比文字小一号，进站内的用 →，出门的用 ↗。 */
+    .mag__listen-link {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.32rem;
+      color: var(--mag-ink);
+      /* 静止时是一条极浅的下划线：读者得看得出这是能点的，
+         但又不该像一排按钮。hover 才换成金色。 */
+      text-decoration: underline dotted;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3.5px;
+      text-decoration-color: color-mix(in srgb, var(--mag-ink) 45%, transparent);
+      transition: color 0.2s ease, text-decoration-color 0.2s ease;
+    }
+    .mag__listen-link svg {
+      flex: none;
+      color: var(--mag-gold-deep);
+      transform: translateY(-1px);
+    }
+    .mag__listen-link:hover,
+    .mag__listen-link:focus-visible {
+      color: var(--mag-gold-deep);
+      text-decoration: underline solid;
+      text-decoration-color: var(--mag-gold);
+    }
+    .mag__listen-onair {
+      font-family: var(--f-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      color: var(--mag-ink-3);
+    }
     .mag__listen-more {
       display: inline-flex;
       align-items: center;
@@ -868,8 +900,25 @@ const GF =
           <p class="mag__listen-head">{lang === 'zh' ? '本期收听' : 'Listen to this issue'}</p>
           <ol class="mag__listen-list">
             {self.listen.map((x) => (
-              <li>{lang === 'zh' ? x.zh : x.en}</li>
+              <li>
+                {x.href ? (
+                  <a class="mag__listen-link" href={x.href} target="_blank" rel="noopener noreferrer">
+                    {lang === 'zh' ? x.zh : x.en}
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
+                  </a>
+                ) : (
+                  <span>{lang === 'zh' ? x.zh : x.en}</span>
+                )}
+              </li>
             ))}
+            {self.station && (
+              <li>
+                <span class="mag__listen-onair">{lang === 'zh' ? '本站可听：' : 'On this site: '}</span><a class="mag__listen-link" href={`/countries/${self.slug}/#radio`}>
+                  {lang === 'zh' ? self.station.zh : self.station.en}
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" /></svg>
+                </a>
+              </li>
+            )}
           </ol>
           <a class="mag__listen-more" href={`/countries/${self.slug}/`}>
             {lang === 'zh'

@@ -47,7 +47,12 @@ export interface Issue {
    * 「本期收听」：两条具体录音/曲目。只写有把握的，年份只在正文已经写死时带上，
    * 免得为了「具体」而造出新的错误。
    */
-  listen: { zh: string; en: string }[];
+  listen: { zh: string; en: string; href?: string }[];
+  /**
+   * 「本站可听」：这一国页面上真能点开的一个台。只写名字，链接由 slug 拼成
+   * （`/countries/<slug>/#radio`），不在这里重复存 URL。
+   */
+  station: { zh: string; en: string };
   /**
    * 文末的资料来源 / 延伸阅读。**只列真的存在、真的对得上的东西**：
    * 专著给作者+书名+年份，机构给首页链接，具体条目查不到稳定 URL 就不给 href。
@@ -85,9 +90,10 @@ export const ISSUES: Issue[] = [
       { text: { zh: "Mari Boine，《Gula Gula》，1989 年", en: "Mari Boine, Gula Gula (1989)" } },
     ],
     slug: 'finland',
+    station: { zh: "Yle Radio 1", en: "Yle Radio 1" },
     listen: [
-      { zh: '《Gula Gula》— Mari Boine，joik 进了录音室', en: 'Gula Gula — Mari Boine, joik entering the studio' },
-      { zh: '《卡勒瓦拉》的有声朗读 — 四音步要在耳朵里跑一遍才成立', en: 'A read-aloud Kalevala — the four-beat metre only works when you hear it' },
+      { zh: '《Gula Gula》— Mari Boine，joik 进了录音室', en: 'Gula Gula — Mari Boine, joik entering the studio' , href: 'https://www.youtube.com/results?search_query=Mari+Boine+Gula+Gula' },
+      { zh: '《卡勒瓦拉》的有声朗读 — 四音步要在耳朵里跑一遍才成立', en: 'A read-aloud Kalevala — the four-beat metre only works when you hear it' , href: 'https://www.youtube.com/results?search_query=Kalevala+read+aloud' },
     ],
   },
   {
@@ -111,9 +117,10 @@ export const ISSUES: Issue[] = [
       { text: { zh: "Buena Vista Social Club（World Circuit，1997 年）", en: "Buena Vista Social Club (World Circuit, 1997)" } },
     ],
     slug: 'cuba',
+    station: { zh: "Radio Musical Nacional", en: "Radio Musical Nacional" },
     listen: [
-      { zh: '《Chan Chan》— Buena Vista Social Club，1997 年', en: '“Chan Chan” — Buena Vista Social Club, 1997' },
-      { zh: 'Arsenio Rodríguez 1940 年代的 conjunto 录音 — 听小号与钢琴怎么分工', en: 'Arsenio Rodríguez’s 1940s conjunto recordings — how trumpets and piano divide the work' },
+      { zh: '《Chan Chan》— Buena Vista Social Club，1997 年', en: '“Chan Chan” — Buena Vista Social Club, 1997' , href: 'https://www.youtube.com/results?search_query=Buena+Vista+Social+Club+Chan+Chan' },
+      { zh: 'Arsenio Rodríguez 1940 年代的 conjunto 录音 — 听小号与钢琴怎么分工', en: 'Arsenio Rodríguez’s 1940s conjunto recordings — how trumpets and piano divide the work' , href: 'https://www.youtube.com/results?search_query=Arsenio+Rodriguez+conjunto' },
     ],
   },
   {
@@ -137,9 +144,10 @@ export const ISSUES: Issue[] = [
       { text: { zh: "高桥竹山（1910–1998）的录音，与吉田兄弟 1990 年代末的唱片——同一件乐器的两端", en: "The recordings of Takahashi Chikuzan (1910–1998) and the Yoshida Brothers in the late 1990s — two ends of the same instrument" } },
     ],
     slug: 'japan',
+    station: { zh: "NHK-FM", en: "NHK-FM" },
     listen: [
-      { zh: '《岩木》— 高桥竹山的代表作，津轻三味线的「作品」从这首算起', en: 'Iwaki — Takahashi Chikuzan’s signature piece' },
-      { zh: '吉田兄弟的录音 — 这门技艺在当代最容易被听见的样子', en: 'The Yoshida Brothers — the most audible contemporary version of the craft' },
+      { zh: '《岩木》— 高桥竹山的代表作，津轻三味线的「作品」从这首算起', en: 'Iwaki — Takahashi Chikuzan’s signature piece' , href: 'https://www.youtube.com/results?search_query=Takahashi+Chikuzan+iwaki+tsugaru' },
+      { zh: '吉田兄弟的录音 — 这门技艺在当代最容易被听见的样子', en: 'The Yoshida Brothers — the most audible contemporary version of the craft' , href: 'https://www.youtube.com/results?search_query=Yoshida+Brothers+shamisen' },
     ],
   },
   {
@@ -159,13 +167,14 @@ export const ISSUES: Issue[] = [
     cover: '/magazine/mongolia-throat.jpg',
     sources: [
       { text: { zh: "Carole Pegg，《Mongolian Music, Dance, and Oral Narrative: Performing Diverse Identities》，2001 年", en: "Carole Pegg, Mongolian Music, Dance, and Oral Narrative: Performing Diverse Identities (2001)" } },
-      { text: { zh: "UNESCO 非物质文化遗产名录：马头琴传统音乐（2003 年列入）", en: "UNESCO Intangible Cultural Heritage list: traditional music of the morin khuur (inscribed 2003)" }, href: 'https://ich.unesco.org/en/lists' },
+      { text: { zh: "UNESCO 非物质文化遗产名录：马头琴传统音乐（2003 年宣布为杰作，2008 年并入代表名录）", en: "UNESCO Intangible Cultural Heritage list: traditional music of the morin khuur (proclaimed 2003, inscribed 2008)" }, href: 'https://ich.unesco.org/en/lists' },
       { text: { zh: "The HU，《The Gereg》，2019 年", en: "The HU, The Gereg (2019)" } },
     ],
     slug: 'mongolia',
+    station: { zh: "MNB 蒙古国家广播", en: "MNB, Mongolian National Broadcaster" },
     listen: [
-      { zh: '《The Gereg》— The HU，呼麦压在重型吉他上', en: 'The Gereg — The HU, khoomei over heavy guitars' },
-      { zh: '蒙古国家马头琴乐团的录音 — 听马头琴替人声唱的那一段', en: 'The Mongolian State Morin Khuur Ensemble — the instrument singing in place of a voice' },
+      { zh: '《The Gereg》— The HU，呼麦压在重型吉他上', en: 'The Gereg — The HU, khoomei over heavy guitars' , href: 'https://www.youtube.com/results?search_query=The+HU+The+Gereg' },
+      { zh: '蒙古国家马头琴乐团的录音 — 听马头琴替人声唱的那一段', en: 'The Mongolian State Morin Khuur Ensemble — the instrument singing in place of a voice' , href: 'https://www.youtube.com/results?search_query=morin+khuur+ensemble' },
     ],
   },
   {
@@ -189,9 +198,10 @@ export const ISSUES: Issue[] = [
       { text: { zh: "Colin McPhee，《A House in Bali》，1946 年", en: "Colin McPhee, A House in Bali (1946)" } },
     ],
     slug: 'indonesia',
+    station: { zh: "RRI Pro 2", en: "RRI Pro 2" },
     listen: [
-      { zh: '德彪西《Pagodes》— 1889 年博览会之后他写出的那类声音', en: 'Debussy, “Pagodes” — the sound he wrote after the 1889 exhibition' },
-      { zh: '任何一支巴厘 gong kebyar 乐团的现场录音 — 听开头那一下突然的强弱', en: 'Any live gong kebyar recording — listen for the sudden shift in volume at the start' },
+      { zh: '德彪西《Pagodes》— 1889 年博览会之后他写出的那类声音', en: 'Debussy, “Pagodes” — the sound he wrote after the 1889 exhibition' , href: 'https://www.youtube.com/results?search_query=Debussy+Pagodes' },
+      { zh: '任何一支巴厘 gong kebyar 乐团的现场录音 — 听开头那一下突然的强弱', en: 'Any live gong kebyar recording — listen for the sudden shift in volume at the start' , href: 'https://www.youtube.com/results?search_query=gong+kebyar+gamelan' },
     ],
   },
   {
@@ -216,6 +226,7 @@ export const ISSUES: Issue[] = [
     ],
     slug: 'uruguay',
     pageLabel: { zh: '乌拉圭', en: 'Uruguay' },
+    station: { zh: "Radio Clásica SODRE", en: "Radio Clásica SODRE" },
     listen: [
       { zh: '这一期没有「代表曲」可推——candombe 靠街，不靠唱片', en: 'There is no signature track to recommend: candombe lives in the street, not on record' },
       { zh: '听任何一段录音时，跟着 piano 那条低音走：它决定整条街的步子', en: 'On any recording, follow the piano drum: it sets the step of the street' },
@@ -242,9 +253,10 @@ export const ISSUES: Issue[] = [
       { text: { zh: "Marcel Cellier 的录音与《Le Mystère des Voix Bulgares》，1975 / 1987 年", en: "The Marcel Cellier recordings and Le Mystère des Voix Bulgares (1975 / 1987)" } },
     ],
     slug: 'bulgaria',
+    station: { zh: "BNR Hristo Botev", en: "BNR Hristo Botev" },
     listen: [
-      { zh: '《Le Mystère des Voix Bulgares》第一集 — 从瑞士电台的磁带变成世界唱片', en: 'Le Mystère des Voix Bulgares, volume one — Swiss radio tapes turned into a world record' },
-      { zh: '《Polegnala e Pšenica》— 那种「贴着唱」的音色最清楚的一次', en: '“Polegnala e Pšenica” — the clearest case of that pressed-together timbre' },
+      { zh: '《Le Mystère des Voix Bulgares》第一集 — 从瑞士电台的磁带变成世界唱片', en: 'Le Mystère des Voix Bulgares, volume one — Swiss radio tapes turned into a world record' , href: 'https://www.youtube.com/results?search_query=Le+Myst%C3%A8re+des+Voix+Bulgares' },
+      { zh: '《Polegnala e Pšenica》— 那种「贴着唱」的音色最清楚的一次', en: '“Polegnala e Pšenica” — the clearest case of that pressed-together timbre' , href: 'https://www.youtube.com/results?search_query=Polegnala+e+Psenica' },
     ],
   },
   {
@@ -268,9 +280,10 @@ export const ISSUES: Issue[] = [
       { text: { zh: "Mariza，《Fado em Mim》，2001 年", en: "Mariza, Fado em Mim (2001)" } },
     ],
     slug: 'portugal',
+    station: { zh: "Rádio Amália", en: "Rádio Amália" },
     listen: [
-      { zh: '《Fado em Mim》— Mariza，2001 年', en: 'Fado em Mim — Mariza, 2001' },
-      { zh: '《Uma Casa Portuguesa》— Amália Rodrigues 唱红的那一首', en: '“Uma Casa Portuguesa” — the one Amália Rodrigues made famous' },
+      { zh: '《Fado em Mim》— Mariza，2001 年', en: 'Fado em Mim — Mariza, 2001' , href: 'https://www.youtube.com/results?search_query=Mariza+Fado+em+Mim' },
+      { zh: '《Uma Casa Portuguesa》— Amália Rodrigues 唱红的那一首', en: '“Uma Casa Portuguesa” — the one Amália Rodrigues made famous' , href: 'https://www.youtube.com/results?search_query=Amalia+Rodrigues+Uma+Casa+Portuguesa' },
     ],
   },
   {
@@ -294,9 +307,10 @@ export const ISSUES: Issue[] = [
       { text: { zh: "Toumani Diabaté，《Kaira》，1988 年——一把科拉琴，没有别的乐器", en: "Toumani Diabaté, Kaira (1988) — one kora, nothing else" } },
     ],
     slug: 'mali',
+    station: { zh: "Radio Woyowayanko 93.0", en: "Radio Woyowayanko 93.0" },
     listen: [
-      { zh: '《Kaira》— Toumani Diabaté，1988 年', en: 'Kaira — Toumani Diabaté, 1988' },
-      { zh: '《New Ancient Strings》— 他与 Ballaké Sissoko 的两把科拉琴，1999 年', en: 'New Ancient Strings — two koras with Ballaké Sissoko, 1999' },
+      { zh: '《Kaira》— Toumani Diabaté，1988 年', en: 'Kaira — Toumani Diabaté, 1988' , href: 'https://www.youtube.com/results?search_query=Toumani+Diabate+Kaira' },
+      { zh: '《New Ancient Strings》— 他与 Ballaké Sissoko 的两把科拉琴，1999 年', en: 'New Ancient Strings — two koras with Ballaké Sissoko, 1999' , href: 'https://www.youtube.com/results?search_query=New+Ancient+Strings+Diabate+Sissoko' },
     ],
   },
   {
@@ -318,12 +332,13 @@ export const ISSUES: Issue[] = [
       { text: { zh: "爱尔兰传统音乐档案馆（ITMA）——Henebry 1905 年的蜡筒、田野录音与乐谱都在这里，网上可听", en: "The Irish Traditional Music Archive (ITMA) — the Henebry cylinders of 1905, field recordings and scores, listenable online" }, href: 'https://www.itma.ie' },
       { text: { zh: "爱尔兰国家图书馆 Lawrence 摄影集：Robert French 摄《Emigrants leaving, Queenstown》，约 1900–1914 年", en: "National Library of Ireland, Lawrence Collection: Robert French, “Emigrants leaving, Queenstown”, c. 1900–1914" }, href: 'https://www.nli.ie' },
       { text: { zh: "Tomás Ó Canainn，《Traditional Music in Ireland》，1978 年", en: "Tomás Ó Canainn, Traditional Music in Ireland (1978)" } },
-      { text: { zh: "Henebry 蜡筒（1905）——现存最早的一批 sean‑nós 声音，比任何记谱都早", en: "The Henebry cylinders (1905) — the earliest surviving sean‑nós sound, older than any notation" } },
+      { text: { zh: "Henebry 蜡筒（1905）——现存最早的一批 sean‑nós 录音", en: "The Henebry cylinders (1905) — the earliest surviving sean‑nós recordings" } },
     ],
     slug: 'ireland',
+    station: { zh: "RTÉ Radio 1", en: "RTÉ Radio 1" },
     listen: [
-      { zh: '《An Raibh Tú ag an gCarraig?》— 最常被唱的 sean‑nós 之一', en: '“An Raibh Tú ag an gCarraig?” — one of the most sung sean‑nós pieces' },
-      { zh: 'ITMA 的 1905 年 Henebry 蜡筒录音 — 在爱尔兰传统音乐档案馆网站上能听到', en: 'the 1905 Henebry wax cylinders at the Irish Traditional Music Archive' },
+      { zh: '《An Raibh Tú ag an gCarraig?》— 最常被唱的 sean‑nós 之一', en: '“An Raibh Tú ag an gCarraig?” — one of the most sung sean‑nós pieces' , href: 'https://www.youtube.com/results?search_query=An+Raibh+T%C3%BA+ag+an+gCarraig+sean-n%C3%B3s' },
+      { zh: 'ITMA 的 1905 年 Henebry 蜡筒录音 — 在爱尔兰传统音乐档案馆网站上能听到', en: 'the 1905 Henebry wax cylinders at the Irish Traditional Music Archive' , href: 'https://www.itma.ie' },
     ],
   },
   {
@@ -348,9 +363,10 @@ export const ISSUES: Issue[] = [
     ],
     slug: 'georgia',
     pageLabel: { zh: '高加索', en: 'Caucasus' },
+    station: { zh: "Radio Chveneburi（ჩვენებური）", en: "Radio Chveneburi" },
     listen: [
-      { zh: '《Chakrulo》— 1957 年格鲁吉亚国家歌舞团的录音，随旅行者号飞出太阳系', en: '“Chakrulo” — the 1957 State Ensemble recording that left the solar system' },
-      { zh: '《Tsintskaro》— Rustavi 合唱团，收在《Mirangula》里', en: '“Tsintskaro” — the Rustavi Ensemble, on Mirangula' },
+      { zh: '《Chakrulo》— 1957 年格鲁吉亚国家歌舞团的录音，随旅行者号飞出太阳系', en: '“Chakrulo” — the 1957 State Ensemble recording that left the solar system' , href: 'https://www.youtube.com/results?search_query=Chakrulo+Georgian+polyphony' },
+      { zh: '《Tsintskaro》— Rustavi 合唱团，收在《Mirangula》里', en: '“Tsintskaro” — the Rustavi Ensemble, on Mirangula' , href: 'https://www.youtube.com/results?search_query=Tsintskaro+Rustavi' },
     ],
   },
   {
@@ -375,9 +391,10 @@ export const ISSUES: Issue[] = [
     ],
     slug: 'ethiopia',
     pageLabel: { zh: '非洲之角', en: 'Horn of Africa' },
+    station: { zh: "Ethio FM 107.8", en: "Ethio FM 107.8" },
     listen: [
-      { zh: '《Yegelle Tezeta》— Mulatu Astatke，后来被用在《破碎之花》里', en: '“Yegelle Tezeta” — Mulatu Astatke, later heard in Broken Flowers' },
-      { zh: '《Mulatu of Ethiopia》— 他在纽约录的那张专辑', en: 'Mulatu of Ethiopia — the album he cut in New York' },
+      { zh: '《Yegelle Tezeta》— Mulatu Astatke，后来被用在《破碎之花》里', en: '“Yegelle Tezeta” — Mulatu Astatke, later heard in Broken Flowers' , href: 'https://www.youtube.com/results?search_query=Mulatu+Astatke+Yegelle+Tezeta' },
+      { zh: '《Mulatu of Ethiopia》— 他在纽约录的那张专辑', en: 'Mulatu of Ethiopia — the album he cut in New York' , href: 'https://www.youtube.com/results?search_query=Mulatu+Astatke+Mulatu+of+Ethiopia' },
     ],
   },
   {
@@ -403,9 +420,10 @@ export const ISSUES: Issue[] = [
     ],
     slug: 'peru',
     pageLabel: { zh: '秘鲁', en: 'Peru' },
+    station: { zh: "Radio Nacional del Perú", en: "Radio Nacional del Perú" },
     listen: [
-      { zh: '《María Landó》— Susana Baca，Chabuca Granda 写的歌', en: '“María Landó” — Susana Baca singing Chabuca Granda' },
-      { zh: '《Lamento Negro》— 她的第一张专辑，1980 年代在利马录', en: 'Lamento Negro — her first album, cut in Lima in the 1980s' },
+      { zh: '《María Landó》— Susana Baca，Chabuca Granda 写的歌', en: '“María Landó” — Susana Baca singing Chabuca Granda' , href: 'https://www.youtube.com/results?search_query=Susana+Baca+Mar%C3%ADa+Land%C3%B3' },
+      { zh: '《Lamento Negro》— 她的第一张专辑，1980 年代在利马录', en: 'Lamento Negro — her first album, cut in Lima in the 1980s' , href: 'https://www.youtube.com/results?search_query=Susana+Baca+Lamento+Negro' },
     ],
     // 竖构图人像：缩略图是横的，得把取景点抬到脸上
     coverPos: '50% 18%',
