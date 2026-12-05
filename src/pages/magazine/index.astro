@@ -1,5 +1,5 @@
 ---
-// 《大洲巡礼 · 每月之声》—— 全部往期（专栏目录）
+// 《大洲巡礼 · 每月之声》—— 往期（专栏目录）
 //
 // 这是专栏的「书架」：从首页、正文页底部的往期列表、页眉导航、旧链接都能落到这里。
 // 之前 `/magazine/` 是 301 到当期的，等于没有目录可翻；期数一多，老人想看第二期
@@ -12,35 +12,26 @@ import Base from '../../layouts/Base.astro';
 import { ISSUES, LATEST_ISSUE } from '../../lib/issues';
 
 const count = ISSUES.length;
-// 覆盖月份区间：从最早一期到最新一期，比写死「2026」耐用，也不会在跨年时出错
-const toMonth = (iso: string) => iso.slice(0, 7).replace('-', '.');
-const firstMonth = toMonth(ISSUES[ISSUES.length - 1].date);
-const lastMonth = toMonth(ISSUES[0].date);
-const span = firstMonth === lastMonth ? firstMonth : `${firstMonth} – ${lastMonth}`;
+// 列表里每条只显示自己的日期；整份清单的时间跨度不再单列一行，
+// 因为 lede 已经把「两周一期」说完，再摆一行「13 期 · 2026.06 – 2026.12」
+// 是重复信息，还会把第一屏的列表往下推。
 const fmt = (iso: string) => iso.replace(/-/g, '.');
 
 const description =
-  `《大洲巡礼 · 每月之声》全部往期：两周一期，一期一片土地的声音。已出 ${count} 期，` +
+  `《大洲巡礼 · 每月之声》往期：两周一期，一期一片土地的声音。已出 ${count} 期，` +
   `从秘鲁的木箱鼓、埃塞俄比亚的五声音阶、格鲁吉亚的三个声部，到爱尔兰一个人的清唱。`;
 ---
 
-<Base title="双周刊 · 全部往期" description={description}>
+<Base title="双周刊 · 往期" description={description}>
   <main class="arch">
     <!-- ── 中文 ──────────────────────────────────────────────────────────── -->
     <section class="arch__lang arch__lang--zh">
       <header class="arch__head">
         <div class="container container--narrow">
           <p class="arch__kicker">音乐文化双周刊</p>
-          <h1 class="arch__title">全部往期</h1>
+          <h1 class="arch__title">往期</h1>
           <p class="arch__lede">
             两周一期，一期一片土地的声音
-          </p>
-          <p class="arch__meta">
-            <span>{count} 期</span>
-            <i aria-hidden="true"></i>
-            <span>{span}</span>
-            <i aria-hidden="true"></i>
-            <span>每两周一期</span>
           </p>
         </div>
       </header>
@@ -103,16 +94,9 @@ const description =
       <header class="arch__head">
         <div class="container container--narrow">
           <p class="arch__kicker">A Music-Culture Fortnightly</p>
-          <h1 class="arch__title">All Issues</h1>
+          <h1 class="arch__title">Past Issues</h1>
           <p class="arch__lede">
             One issue every two weeks, one patch of ground at a time
-          </p>
-          <p class="arch__meta">
-            <span>{count} issues</span>
-            <i aria-hidden="true"></i>
-            <span>{span}</span>
-            <i aria-hidden="true"></i>
-            <span>one every two weeks</span>
           </p>
         </div>
       </header>
@@ -219,26 +203,6 @@ const description =
     font-size: clamp(0.95rem, 1.4vw, 1.02rem);
     line-height: 1.9;
     color: var(--ink-2);
-  }
-
-  .arch__meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 0.8rem;
-    margin: 1.1rem 0 0;
-    font-family: var(--f-mono);
-    font-size: 0.66rem;
-    letter-spacing: 0.14em;
-    color: var(--ink-3);
-  }
-  /* 三个数据项之间用一枚 3px 的点隔开，比分隔符干净 */
-  .arch__meta i {
-    width: 3px;
-    height: 3px;
-    border-radius: 50%;
-    background: currentColor;
-    opacity: 0.6;
   }
 
   .arch__list {

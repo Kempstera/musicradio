@@ -195,8 +195,8 @@ export const ISSUES: Issue[] = [
     },
     href: { zh: '/magazine/issue-04/', en: '/magazine/issue-04-en/' },
     date: '2026-07-31',
-    read: { zh: '阅读约 10 分钟', en: '11 min read' },
-    cover: '/magazine/ireland-iarla.jpg',
+    read: { zh: '阅读约 11 分钟', en: '11 min read' },
+    cover: '/magazine/ireland-oireachtas-session.jpg',
   },
   {
     vol: 'Vol. 03',
