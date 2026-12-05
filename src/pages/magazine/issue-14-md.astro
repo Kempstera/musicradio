@@ -1,0 +1,160 @@
+---
+// 原稿版（对照用）：正文逐句照用户提供的 Markdown，只补了配图与影片，不改字。
+// 不登记进 src/lib/issues.ts —— 它不是一期正式期号，是同一期的另一个版本；
+// 所以日期与 noindex 由 props 直接传给版式（见 Magazine.astro 的 date / noindex）。
+// 正式版在 /magazine/issue-14/，两页的 issueNav 互相指路，比对完记得删掉。
+import Magazine from '../../layouts/Magazine.astro';
+
+const ogImage = '/magazine/og-issue-14.jpg';
+---
+
+<Magazine
+  title="煤尘、礼拜堂与三排弦：重读威尔士的“歌之国度”"
+  description="按原始 Markdown 全文排出的对照版：从诸侯宫廷到乡绅炉火，从每八天一座礼拜堂到 1905 年那场赛前齐唱。特刊 · Vol. 14 威尔士 · 原稿版。"
+  lang="zh"
+  altHref="/magazine/issue-14-md-en/"
+  altLabel="Read in English"
+  kicker="大洲巡礼 · 半月之声 · 圣诞特刊"
+  issue="Vol. 14 | 威尔士 · 原稿版"
+  headline="煤尘、礼拜堂与三排弦：重读威尔士的“歌之国度”"
+  standfirst="从失去王冠的山地小邦，到近七万四千人的无谱和声"
+  readTime="阅读约 15 分钟"
+  date="2026-12-05"
+  noindex
+  issueNav={{ href: '/magazine/issue-14/', label: '对照：改写版' }}
+  ogImage={ogImage}
+>
+  <figure class="mag__hero" style="--fig-pos: 50% 45%">
+      <img src="/magazine/wales-stadium.jpg" alt="卡迪夫公国球场内，红衫球迷坐满三层看台，场边粉色横幅写着 RESPECT THE KICKER 与 PARCHWCH Y CIGIWR" loading="lazy" decoding="async" />
+      <figcaption>
+        公国球场，2025 年 11 月 22 日威尔士对新西兰 · 摄影 <a href="https://commons.wikimedia.org/wiki/File:2025_Autumn_Nations_Series_Wales_vs_New_Zealand_20251122_163741.jpg" target="_blank" rel="noopener noreferrer">Bearas</a> / <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+      </figcaption>
+  </figure>
+
+  <div class="mag__body">
+    <p class="mag__lead">每逢国际橄榄球赛在威尔士首府卡迪夫的国家体育场——公国球场（Principality Stadium，2016 年因商业冠名改称，此前长期称千禧球场）——开哨前，73,931 个席位座无虚席。在可开合的巨型顶棚下，近七万四千名观众同时起立，唱起国歌《我先祖的土地》（<em>Hen Wlad Fy Nhadau</em>）或圣咏《一颗纯洁的心》（<em>Calon Lân</em>）。外地访客最受触动的往往不是分贝之高，而是现场几乎无人看谱，人声转眼便盖过了球场乐队；齐唱声中，高低和声在看台间此起彼伏地自然浮现，硬生生把一座现代体育场唱出了大教堂般的共鸣。</p>
+    <p>一个总人口不过三百余万的山地小邦，凭什么赢得“歌之国度”（<em>Gwlad y Gân</em>）的称号？若归因于某种神秘的民族声带天赋，未免失之轻率；若把一切归结为单一历史事件的线性产物，又显得过于整齐。威尔士的听觉版图，实则是失去政治中心、语言起伏、宗教复兴与煤炭工业几股力量彼此拉锯、层层叠加的结果。</p>
+    <div class="mag__video" data-yt="jxF7GE4tPFQ" data-title="Hen Wlad Fy Nhadau at Principality Stadium">
+      <button class="mag__video-btn" type="button">
+        <span class="mag__video-play" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+        </span>
+        <span class="mag__video-text">
+          <span class="mag__video-kicker">影片 · 先听一遍</span>
+          <span class="mag__video-title">开哨前的《我先祖的土地》：顶棚之下，看台替乐队把旋律接了过去。</span>
+          <span class="mag__video-src">六国赛官方影像 · 点开后从 YouTube 载入</span>
+        </span>
+      </button>
+    </div>
+    <h2>一、从诸侯宫廷到乡绅炉火：诗歌如何扛过失国之痛</h2>
+    <p>在中世纪，尚处于独立公国时代的威尔士，宫廷供养着地位尊崇的“诸侯诗人”（<em>Beirdd y Tywysogion</em>）。他们绝非单纯的乐人，而是兼任王室史官、谱系学家与政治谏臣，精研一套极度严密的古典格律诗学 <em>cynghanedd</em>——讲究辅音头韵、元音呼应与内部韵律的精密咬合，通常由乐手另以竖琴或古老的弓弦琴伴奏诵唱<sup><a href="#zh-ref-1">1</a>,<a href="#zh-ref-7">7</a></sup>。</p>
+    <p>1282 年，英格兰国王爱德华一世征服威尔士，末代亲王卢埃林（Llywelyn ap Gruffudd）在基尔梅里战死<sup><a href="#zh-ref-2">2</a></sup>。不过，威尔士的诗乐传统并未就此戛然而止。恰恰相反，此后两百余年间，失去王室庇护的诗人转由本土乡绅阶层供养，被称为“乡绅诗人”（<em>Beirdd yr Uchelwyr</em>）；14 至 15 世纪反而是 <em>cynghanedd</em> 艺术的黄金盛世，在凯鲁伊斯（Caerwys）更先后于 1523 年（由莫斯廷家族主导组织）与 1567 年（获伊丽莎白一世王室特许、翌年 1568 年正式举行）举办过规范诗人等级的赛诗会<sup><a href="#zh-ref-1">1</a>,<a href="#zh-ref-7">7</a></sup>。</p>
+    <p>真正的文化转折发生在 1535 年与 1542 年。亨利八世先后颁布《威尔士法律法案》（亦称《联合法案》），将威尔士正式并入英格兰的司法与行政体系，规定英语为法庭与公职的唯一合法语言<sup><a href="#zh-ref-2">2</a></sup>。随着本土乡绅阶层在都铎时代逐渐英格兰化，旧式的贵族诗乐庇护网才慢慢瓦解。到 19 世纪中叶，1847 年那份臭名昭著的议会教育调查报告（威尔士史称“蓝皮书叛卖”，<em>Brad y Llyfrau Gleision</em>）进一步加剧了对威尔士语的污名化，而校园里用以体罚讲母语学童的“威尔士牌”（Welsh Not）——尽管其出现早于蓝皮书——也在集体记忆中与这份报告紧紧相连，成为语言压迫的象征<sup><a href="#zh-ref-2">2</a>,<a href="#zh-ref-3">3</a></sup>。失去政治与制度外壳之后，诗歌、歌谣与语言成了一只便携的“精神方舟”，沉入民间，在漫长的拉锯中维系着族群的自我辨认<sup><a href="#zh-ref-3">3</a></sup>。</p>
+    <h2>二、礼拜堂、主日学校与煤尘：声乐河道的形成</h2>
+    <p>真正塑造出今日“威尔士之声”的，是 18 至 19 世纪先后席卷这片土地的两场巨变——<strong>宗教复兴</strong>与<strong>工业革命</strong><sup><a href="#zh-ref-3">3</a>,<a href="#zh-ref-4">4</a></sup>。</p>
+    <p>18 世纪 30 年代，一场声势浩大的循道宗复兴运动（Methodist Revival）在威尔士兴起。豪厄尔·哈里斯（Howell Harris）、丹尼尔·罗兰（Daniel Rowland）与圣诗巨匠威廉·威廉姆斯·潘蒂克林（William Williams Pantycelyn）用炽热地道的威尔士语在旷野与村镇布道<sup><a href="#zh-ref-2">2</a></sup>。这场最初萌发于英国国教（圣公会）内部的革新，历经七十余年酝酿，最终于 1811 年正式独立为加尔文派循道宗<sup><a href="#zh-ref-2">2</a></sup>。此后半个世纪，威尔士掀起了惊人的建堂潮——19 世纪上半叶，平均每八天便有一座新的石砌礼拜堂（<em>capeli</em>）落成；到 1851 年宗教普查时，全境已矗立起约 2,800 座礼拜堂，参加礼拜的威尔士信众中约有八成归属不从国教派（Nonconformists）<sup><a href="#zh-ref-2">2</a>,<a href="#zh-ref-3">3</a></sup>。</p>
+    <figure class="mag__figure" style="--fig-pos: 50% 55%">
+      <img src="/magazine/wales-chapel.jpg" alt="一座威尔士乡村礼拜堂的内部：木质长凳成排，中央是讲坛与管风琴，墙面素净，天窗透进自然光" loading="lazy" decoding="async" />
+      <figcaption>
+        威尔士乡村礼拜堂的内景，Drws-y-Coed · 摄影 <a href="https://commons.wikimedia.org/wiki/File:Capel_Drws-y-Coed_interior.jpg" target="_blank" rel="noopener noreferrer">Phodgkin</a> / <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>
+      </figcaption>
+    </figure>
+    <p>这场宗教转向对音乐生态产生了深远影响。不从国教派领袖对酒馆提琴与民间舞蹈抱有浓厚的清教徒式警惕，极力压制世俗舞乐；但与此同时，他们将精力倾注于<strong>赞美诗联唱大会（<em>cymanfa ganu</em>）</strong>与<strong>主日学校（<em>ysgolion Sul</em>）</strong><sup><a href="#zh-ref-3">3</a>,<a href="#zh-ref-4">4</a></sup>。在主日学校里，成年矿工与农妇借由风靡一时的“首调唱名法”（Tonic Sol-fa）简谱体系，无需识读五线谱，便能迅速掌握四部和声的视唱技巧<sup><a href="#zh-ref-4">4</a></sup>。世俗舞乐的出口大幅收窄后，民间澎湃的音乐能量如同被筑坝拦截的江河，大部涌入了合唱的河道<sup><a href="#zh-ref-3">3</a></sup>。</p>
+    <p>与此同时，工业革命将南威尔士的朗达山谷（Rhondda Valley）变成了供应全球蒸汽煤的“世界煤仓”，北威尔士则兴起了庞大的板岩矿区。成千上万劳工家庭聚居在狭窄的山谷排屋中。井下作业的生死与共、社区紧密的邻里网络，加上礼拜堂的声乐训练，催生了威尔士最具辨识度的音乐组织——<strong>男声合唱团（<em>côr meibion</em>）</strong>与煤矿铜管乐队（brass bands）<sup><a href="#zh-ref-4">4</a>,<a href="#zh-ref-5">5</a></sup>。</p>
+    <figure class="mag__figure" style="--fig-pos: 50% 42%">
+      <img src="/magazine/wales-choir-1925.jpg" alt="1925 年威尔士 Llithfaen 男声合唱团的黑白合影：四、五十位穿深色礼服的男子在教堂门前排成数排" loading="lazy" decoding="async" />
+      <figcaption>
+        Llithfaen 男声合唱团，1925 年全国赛诗会（Pwllheli）一等奖 · 摄影 F. H. May / <a href="https://commons.wikimedia.org/wiki/File:C%C3%B4r_Meibion_Llithfaen,_1925.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> / <a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener noreferrer">Public domain</a>
+      </figcaption>
+    </figure>
+    <p>但这里必须留下一处重要的注脚：威尔士并非铁板一块的“威尔士语礼拜堂社会”。到 20 世纪初，随着英格兰与爱尔兰移民大量涌入，南威尔士工业谷地已日益以英语为主（据 2021 年人口普查，今日威尔士约有 18% 的人口使用威尔士语）<sup><a href="#zh-ref-17">17</a></sup>；而本土圣公会牧师同样留下了像 <em>Rhosymedre</em> 这样传世的圣咏曲调<sup><a href="#zh-ref-16">16</a></sup>。无论是威尔士语还是英语唱出的谷地合唱，都同样属于这片土地的工业与文化记忆。</p>
+    <h2>三、声音的肌理：<em>hwyl</em>、三排弦竖琴与弦歌对位</h2>
+    <p>若将威尔士传统音乐放进音乐学的显微镜下细看，它的肌理远比“雄浑大合唱”四个字来得丰富。</p>
+    <p><strong>首先是布道语境下的 <em>hwyl</em> 与多声部本能。</strong> 在日常威尔士语里，<em>hwyl</em> 不过是“兴致”或“心情”的意思（道别时说一声 <em>hwyl fawr</em>，便是寻常的“再见”）；但在 19 世纪礼拜堂布道与声乐美学中，这个原意指“船帆迎风鼓起”的词，却衍生出一层近乎无法直译的意蕴——指讲道者在情绪高潮时自然抬高音区、半唱半诵的炽热律动，以及合唱中由克制逐步推向排山倒海的集体情感张力<sup><a href="#zh-ref-1">1</a>,<a href="#zh-ref-4">4</a></sup>。这种呼吸感，配合四部和声的柱式推进，构成了威尔士合唱最摄人心魄的底色。</p>
+    <p><strong>其次是颇具反讽意味的三排弦竖琴（<em>telyn deires</em>）与弦歌传统。</strong> 许多人以为三排弦竖琴是纯粹的威尔士土产，实则它 16 世纪起源于意大利，17 世纪末传入威尔士后，经本土琴师改制出高耸的琴颈与更宽阔的共鸣箱，并经由活跃在伦敦的威尔士琴师推广，才在 18 世纪赢得“威尔士竖琴”之名<sup><a href="#zh-ref-1">1</a>,<a href="#zh-ref-6">6</a></sup>。它拥有三排平行琴弦：外侧两排定为自然音阶，夹在中间的一排负责半音，无需踏板即可自由转调<sup><a href="#zh-ref-6">6</a></sup>。更有意思的是，这门古老技艺在 19 世纪清教徒压制世俗乐器的浪潮中之所以未曾绝迹，很大程度上要归功于游走乡间的<strong>威尔士罗姆（Romani）琴师家族</strong>（如著名的 Wood 家族），以及不肯放下琴弦的酒馆民间乐手——20 世纪享有盛誉的女竖琴大师南希·理查兹（Nansi Richards，艺名 <em>Telynores Maldwyn</em>），早年便是向罗姆琴师学艺<sup><a href="#zh-ref-1">1</a>,<a href="#zh-ref-6">6</a></sup>。仅此一例，便足以打破“循道宗彻底清扫器乐”的单一神话。</p>
+    <figure class="mag__figure" style="--fig-pos: 30% 50%">
+      <img src="/magazine/wales-nansi.jpg" alt="黑白照片：南希·理查兹坐在一张椅子上弹奏高大的三排弦竖琴，一排听众坐在右侧聆听" loading="lazy" decoding="async" />
+      <figcaption>
+        南希·理查兹（Telynores Maldwyn）在班戈艺术节上弹三排弦竖琴 · 摄影 <a href="https://commons.wikimedia.org/wiki/File:Nansi_Richards,_Telynores_Maldwyn,_playing_the_triple_harp_at_the_Art_Festival,_Bangor_(1503900).jpg" target="_blank" rel="noopener noreferrer">Geoff Charles</a> / <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+      </figcaption>
+    </figure>
+    <p>围绕竖琴，威尔士孕育出欧洲民谣中罕见的对位声乐形式。较古老、自由的即兴传统称为 <em><strong>canu penillion</strong></em>，而 20 世纪经赛诗会规范化、由歌者预先编配对位声部的竞技形式则多称 <em><strong>cerdd dant</strong></em>（字面意为“弦的艺术”）<sup><a href="#zh-ref-1">1</a>,<a href="#zh-ref-7">7</a></sup>。演出时，竖琴师独自反复弹奏一首传统主干曲调（<em>cainc</em>）；数小节后，歌者切入吟唱格律严谨的威尔士诗歌，唱的却不是竖琴的旋律，而是一条刻意避开竖琴强拍重音的独立副旋律——直到全曲最后一个小节的终止式上，人声与琴声才严丝合缝地同时收束<sup><a href="#zh-ref-1">1</a>,<a href="#zh-ref-7">7</a></sup>。</p>
+    <p><strong>此外还有调式与语音的天然加成。</strong> 威尔士民歌大量采用多利亚调式（Dorian）、混合利底亚调式（Mixolydian）、自然小调与五声音阶，气质沉静内敛<sup><a href="#zh-ref-1">1</a></sup>。加之威尔士语拥有饱满的单元音、清脆的舌尖颤音 r，以及独特的清边擦音 ll（舌尖抵住上齿龈，气流从舌的两侧摩擦而出），使歌词在演唱中兼具流畅的元音线条与清冽的辅音质感。</p>
+    <h2>四、四幅肖像：从酒馆竖琴到老虎湾码头</h2>
+    <p>比起开出一串长长的名人清单，透过四组跨越百年的具体人物与作品，反而更能看清威尔士音乐的真实面貌。</p>
+    <h3>1. 织布工、酒馆琴师与 1905 年的毛利战舞</h3>
+    <p>1856 年 1 月，在南威尔士工业镇庞蒂普里德（Pontypridd），经营朗达河畔毛纺作坊的织布工兼诗人埃文·詹姆斯（Evan James），与平日靠在当地酒馆弹竖琴谋生、兼顾家族生意的儿子詹姆斯·詹姆斯（James James），共同创作了《我先祖的土地》（<em>Hen Wlad Fy Nhadau</em>）<sup><a href="#zh-ref-8">8</a></sup>。关于词曲先后，家族传说称儿子独自沿河散步时旋律浮现，归家后由父亲填词；1912 年版《英国国家人物传记辞典》则记为父亲先于周日夜晚写成三节诗行，再由儿子谱曲<sup><a href="#zh-ref-8">8</a></sup>。</p>
+    <p>半个世纪后的 <strong>1905 年 12 月 16 日</strong>，所向披靡的新西兰“全黑队”橄榄球队造访卡迪夫武器公园球场，赛前跳起极具威慑力的毛利战舞 <em>Haka</em>。在威尔士橄榄球联盟选拔委员汤姆·威廉姆斯（Tom Williams）的提议与《西方邮报》（<em>Western Mail</em>）的造势下，威尔士边锋泰迪·摩根（Teddy Morgan）带头领唱，四万余名（一说四万七千名）观众随之齐声高歌《我先祖的土地》，和声震彻球场<sup><a href="#zh-ref-4">4</a></sup>。威尔士队最终以 3:0 爆冷终结了对手的不败纪录，这一幕也<strong>据信是人类历史上第一次在国际体育赛事赛前演唱国歌</strong><sup><a href="#zh-ref-4">4</a></sup>。（有趣的是，彼时威尔士的官方仪式歌曲仍是《天佑威尔士亲王》，直到 1975 年，威尔士橄榄球界才决定只唱《我先祖的土地》。）</p>
+    <figure class="mag__figure" style="--fig-pos: 50% 50%">
+      <img src="/magazine/wales-1905.jpg" alt="1905 年的新闻照片：卡迪夫武器公园球场的争球，远处是人墙般的观众与城市轮廓" loading="lazy" decoding="async" />
+      <figcaption>
+        1905 年 12 月 16 日，「世纪之战」中场争球 · 摄影 Bowden Brothers / <a href="https://commons.wikimedia.org/wiki/File:Wales_versus_New_Zealand_scrum_1905.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> / <a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener noreferrer">Public domain</a>
+      </figcaption>
+    </figure>
+    <h3>2. 炼铁炉走出的教授，与两首工人圣咏</h3>
+    <p>被称为威尔士“第二国歌”的男声合唱名曲《米凡薇》（<em>Myfanwy</em>，诗人理查德·戴维斯作词），1875 年 5 月 28 日首演于西威尔士海滨大学镇阿伯里斯特威斯（Aberystwyth），由作曲家<strong>约瑟夫·帕里（Joseph Parry，1841–1903）</strong>亲自指挥<sup><a href="#zh-ref-1">1</a>,<a href="#zh-ref-9">9</a></sup>。曲子虽首演于宁静的海滨学府，帕里本人的前半生却浸透了工业煤灰：他生于钢铁重镇梅瑟蒂德菲尔（Merthyr Tydfil）一个炼铁厂工人家庭，<strong>9 岁辍学下煤矿，12 岁进入炼铁厂搅拌炉旁做童工</strong>，随家人移民美国宾夕法尼亚州后仍在丹维尔（Danville）的铁厂劳作<sup><a href="#zh-ref-9">9</a></sup>。他凭借过人天赋在美裔威尔士人的赛诗会上屡夺头奖，由同胞募资送回伦敦皇家音乐学院深造，并于 1874 年成为阿伯里斯特威斯大学学院的首任音乐教授<sup><a href="#zh-ref-9">9</a></sup>。</p>
+    <p>同样出自工业谷地普通劳动者之手的，还有两首传唱全球的圣咏：</p>
+    <ul>
+      <li><strong>《朗达山谷》（<em>Cwm Rhondda</em>）</strong>：庞蒂普里德大西部煤矿（Great Western Colliery）职员约翰·休斯（John Hughes）相传在 1904–1905 年威尔士宗教大复兴余波中已有雏形，确切首演于 <strong>1907 年 11 月 1 日</strong>霍普金斯敦朗达浸信会礼拜堂（Capel Rhondda）的新管风琴落成仪式<sup><a href="#zh-ref-4">4</a></sup>。后来，这支雄浑的曲调与前文提及的 18 世纪圣诗巨匠威廉·威廉姆斯·潘蒂克林名作的英译本《引领我，伟大救赎主》（<em>Guide me, O thou great Redeemer</em>）结成经典搭档，副歌末尾男低音声部铿锵重复的“<em>Bread of Heaven, Bread of Heaven</em>”，不仅响彻威尔士的每座球场，更回荡在 2011 年威廉王子婚礼，以及 1997 年戴安娜王妃与 2002 年王太后葬礼之上<sup><a href="#zh-ref-13">13</a></sup>。</li>
+      <li><strong>《一颗纯洁的心》（<em>Calon Lân</em>）</strong>：曾在莫里斯顿铁厂与兰多镀锡板厂做工的丹尼尔·詹姆斯（Daniel James，诗名 <em>Gwyrosydd</em>），在离开兰多镀锡板厂、辗转煤田谋生期间，于 1890 年代初写下这首拒绝黄金珍珠、只求纯洁之心的质朴诗篇（1892 年结集出版）<sup><a href="#zh-ref-10">10</a></sup>；约 1899 年，由当地另一位同名作曲家约翰·休斯（John Hughes of Landore）应邀谱上今传曲调<sup><a href="#zh-ref-1">1</a></sup>。</li>
+    </ul>
+    <h3>3. 超越男声与礼拜堂：老虎湾码头与世界舞台</h3>
+    <p>如果把威尔士音乐只简化为“礼拜堂里的男矿工”，就会错失这片土地上同样精彩的多元声景。早在 19 世纪末，音乐剧大师艾弗·诺韦洛之母<strong>克拉拉·诺韦洛·戴维斯（Clara Novello Davies）</strong>便凭借“皇家威尔士女子合唱团”蜚声欧美。而在卡迪夫港口区的<strong>老虎湾（Tiger Bay / Butetown）</strong>——威尔士最古老（也是英国最古老之一）的多族裔海港社区——成长起来的<strong>雪莉·贝西（Shirley Bassey）</strong>（007 电影《金手指》原唱），她那近乎摧枯拉朽的灵魂乐嗓音并非礼拜堂的产物，而是码头爵士、蓝调与工人俱乐部孕育出的另一种威尔士声音。</p>
+    <figure class="mag__figure" style="--fig-pos: 50% 50%">
+      <img src="/magazine/wales-tigerbay.jpg" alt="老照片：卡迪夫码头区巴特街的街景，转角是书店与事务所的招牌，街心站着一群戴帽子的男人" loading="lazy" decoding="async" />
+      <figcaption>
+        卡迪夫码头区巴特街（Bute Street），约 1900 年 · <a href="https://commons.wikimedia.org/wiki/File:Bute_St,_Docks,_Cardiff_(4641699).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> / <a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener noreferrer">Public domain</a>
+      </figcaption>
+    </figure>
+    <p>当代舞台上，低男中音<strong>布林·特菲尔（Bryn Terfel）</strong>将威尔士民谣与瓦格纳、莫扎特歌剧并置在世界顶级歌剧院；曾任威尔士亲王官方竖琴师的<strong>卡特琳·芬奇（Catrin Finch）</strong>，更与塞内加尔科拉琴大师塞库·凯塔（Seckou Keita）合作推出《<em>Clychau Dibon</em>》（2013）等佳作，让威尔士竖琴在西非复节奏中焕发新生。</p>
+    <h3>4. 母语、政治与摇滚的回响</h3>
+    <p>在威尔士，歌曲从未远离政治与身份认同。民谣歌手兼前威尔士民族党（Plaid Cymru）主席<strong>达菲德·伊万（Dafydd Iwan）</strong>，于 1981 年写成、1983 年在“马克森巡演”（<em>Macsen</em> Tour）中发表了《我们依然在此》（<em>Yma o Hyd</em>）。歌词回溯公元 383 年罗马统帅马格努斯·马克西穆斯（威尔士传说中的 <em>Macsen Wledig</em>）率军离开不列颠争夺帝位以来的漫长岁月，高唱“历经风雨与强权，我们依然在此”。这首歌在 2020 年 1 月（经威尔士独立运动支持者推动）与 2022 年 6 月（威尔士男足时隔 64 年重返世界杯）<strong>两度登顶英国 iTunes 榜</strong>，成为跨越党派的国民战歌<sup><a href="#zh-ref-14">14</a>,<a href="#zh-ref-15">15</a></sup>。而早在 1978 年，音乐人<strong>杰兰特·贾曼（Geraint Jarman）</strong>便曾效仿吉米·亨德里克斯（Jimi Hendrix）在伍德斯托克弹奏美国国歌的经典桥段，用电吉他失真音色重录《我先祖的土地》，在礼拜堂与摇滚乐之间架起了一座叛逆而机智的桥梁。</p>
+    <h2>五、不列颠的双向奔赴，与跨海相望的凯尔特兄弟</h2>
+    <p>将威尔士放进不列颠与凯尔特世界的坐标系里，它的独特位置便豁然开朗。</p>
+    <h3>1. 威尔士与英格兰：并非非黑即白的镜像</h3>
+    <p>人们常把英格兰合唱简化为“牛津剑桥与大教堂晚祷”，把威尔士归为“草根矿工合唱”。这种二分法其实失之偏颇——英格兰北部同样拥有根基深厚的劳工合唱协会与煤矿铜管乐队，康沃尔郡也以男声合唱闻名<sup><a href="#zh-ref-5">5</a></sup>。更耐人寻味的是两地音乐的<strong>双向滋养</strong>：19 世纪在威尔士礼拜堂风靡一时的首调唱名法，正是由英格兰人萨拉·格洛弗创立、约翰·柯文（John Curwen）推广而来，而亨德尔的《弥赛亚》在威尔士山谷同样备受狂热推崇<sup><a href="#zh-ref-4">4</a></sup>；反过来，1906 年拉尔夫·沃恩·威廉姆斯担任《英格兰圣诗集》（<em>The English Hymnal</em>）音乐主编时，收录了 <em>Aberystwyth</em> 等多首威尔士圣咏曲调<sup><a href="#zh-ref-16">16</a></sup>（1920 年他又以威尔士圣咏写就《三首威尔士圣咏前奏曲》，其中便包括威尔士圣公会牧师所作的 <em>Rhosymedre</em>）；1905 年爱德华·埃尔加创作《弦乐序奏与快板》（<em>Introduction and Allegro</em>）时，全曲最动人的主题之一——著名的“威尔士旋律”——正源于他在卡迪根郡度假时远远听见的威尔士合唱声<sup><a href="#zh-ref-18">18</a></sup>。</p>
+    <p>两者真正显著的制度分野，在于威尔士拥有延续至今的国民竞技盛会——<strong>威尔士全国赛诗会（National Eisteddfod）</strong><sup><a href="#zh-ref-1">1</a></sup>。这一可追溯至 1176 年卡迪根城堡诗会、并于 1861 年确立现代体制的八月盛典，还包含一幕著名的威尔士“传统的发明”：1792 年夏至，浪漫主义古物学者<strong>约洛·摩根努格（Iolo Morganwg）</strong>在伦敦樱草山独自创制了“吟游诗人集会”（<em>Gorsedd</em>）仪式，宣称承袭远古德鲁伊秘传，实则多半出自其天才想象<sup><a href="#zh-ref-11">11</a></sup>。这套仪式于 1819 年正式并入赛诗会，至今主持着每年最重要的两项文学加冕——授予自由格律诗人的“桂冠”（<em>Coron</em>），以及授予严格格律 <em>cynghanedd</em> 诗人的“诗椅”（<em>Cadair</em>），让中世纪的宫廷诗艺以现代形式延续至今<sup><a href="#zh-ref-11">11</a>,<a href="#zh-ref-12">12</a></sup>。仪式虽属发明，却早已沉淀为真实的民族仪典。</p>
+    <h3>2. 凯尔特兄弟的岔路口：布列塔尼的舞步与威尔士的合唱</h3>
+    <p>在语言与文化谱系上，威尔士与<strong>爱尔兰、苏格兰及法国布列塔尼</strong>共同构成欧洲的凯尔特文化圈（威尔士与布列塔尼同属布立吞语支，爱尔兰与苏格兰高地属盖尔语支）。然而，同样深植于凯尔特土壤，几地的音乐面貌却大相径庭：苏格兰高地的加尔文派（长老会）其实同样曾严厉压制过提琴与风笛，因此仅靠“宗教压制”并不足以解释威尔士为何独擅合唱。真正拉大差距的，是<strong>礼拜堂声乐教育、主日学校简谱普及与南威尔士重工业矿镇高度聚居</strong>三者的历史叠加<sup><a href="#zh-ref-4">4</a>,<a href="#zh-ref-5">5</a></sup>。</p>
+    <p>在爱尔兰，天主教传统与民间社交舞（<em>céilí</em>）、小提琴和爱尔兰风笛（<em>uilleann pipes</em>）长期并存；尽管 20 世纪前半叶受移民潮与 1935 年《公共舞厅法案》冲击一度式微，但在乡村厨房与海外侨民社群中顽强存续，并经 20 世纪五六十年代复兴运动（如 Seán Ó Riada 与 The Chieftains）重新风靡世界——就连如今酒馆标配的宝思兰鼓（<em>bodhrán</em>），也是 1960 年代复兴浪潮中才普及开来的新面孔。</p>
+    <p>而隔海相望、与威尔士语言血缘最近的<strong>法国布列塔尼（Brittany）</strong>，则构成了一面格外迷人的镜子。布列塔尼未曾经历清教徒式的禁舞运动，其传统音乐至今紧紧系在舞者的脚踝上。当地最独特的无伴奏人声形式 <em><strong>kan ha diskan</strong></em>（意为“唱与对唱”），由两名或多名歌者轮流领唱，后一位必须在上一句的最后一个音节切入重唱，让歌声像链条般严丝合缝、永不断气，为整夜不歇的集体圈舞提供催眠般的律动。尽管今日热闹的布列塔尼夜间舞会（<em>fest-noz</em>）同样得益于 20 世纪 50 年代的现代复兴（现已列入联合国非物质文化遗产），但那种由高亢尖锐的双簧木管（<em>bombarde</em>）与高音布列塔尼风笛（<em>biniou kozh</em>）交替领奏、数百人手挽手踏步旋转的炽热场面，恰好与威尔士礼拜堂里端坐唱响四部和声的庄严气象，形成了一动一静的跨海对照。</p>
+    <p>耐人寻味的是，正是布列塔尼点燃了威尔士当代器乐民谣的复兴火种：1976 年，威尔士民谣先驱乐队 <strong>Ar Log</strong> 正是为了赴法国布列塔尼参加洛里昂国际凯尔特音乐节（Festival Interceltique de Lorient）而组建；他们与同时期的 <strong>Plethyn</strong>，以及 2006 年成立的当代乐队 <strong>Calan</strong>，共同发掘了尘封在旧手稿中的威尔士传统舞曲、牛角管（<em>pibgorn</em>）与古老弓弦琴（<em>crwth</em>），让威尔士在守住合唱王冠的同时，重新接通了与凯尔特兄弟们共享的器乐舞曲血脉<sup><a href="#zh-ref-1">1</a></sup>。</p>
+    <h2>结语</h2>
+    <p>今天的威尔士并不缺少气派的现代艺术殿堂——2004 年 11 月落成于卡迪夫湾的<strong>威尔士千禧中心（Wales Millennium Centre）</strong>，便以巨大的铜色不锈钢穹顶与双语诗行铭文成为威尔士国家歌剧院的永久驻地，开幕周末的演出阵容便汇集了雪莉·贝西与布林·特菲尔。但比钢梁与板岩更早矗立起来的，是一代代矿工、织布工、罗姆琴师与礼拜堂会众用呼吸搭建的无形纪念碑。当近七万四千人在球场里无需乐谱便唱出滚滚和声时，他们唱的不仅是一支曲调，更是一个小民族穿越千年历史褶皱的生存回响。</p>
+    <figure class="mag__figure" style="--fig-pos: 50% 50%">
+      <img src="/magazine/wales-wmc.jpg" alt="夜间，威尔士千禧中心的立面亮起灯光，巨大的字母组成双语诗句 CREU GWIR FEL GWYDR O FFWRNAIS AWEN / IN THESE STONES HORIZONS SING" loading="lazy" decoding="async" />
+      <figcaption>
+        威尔士千禧中心（2004 年启用）立面上的双语诗句，Gwyneth Lewis 撰 · <a href="https://commons.wikimedia.org/wiki/File:Wales_Millennium_Centre_at_Night_(Welsh).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> / <a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener noreferrer">Public domain</a>
+      </figcaption>
+    </figure>
+    <h2>本期收听指南（Listening Guide）</h2>
+    <ul>
+      <li><strong>经典合唱与圣咏</strong>：Morriston Orpheus Choir 演绎的 <em>Myfanwy</em> 与 <em>Cwm Rhondda</em>；卡迪夫国际橄榄球赛现场版 <em>Hen Wlad Fy Nhadau</em>；Only Men Aloud 演绎的 <em>Calon Lân</em>。</li>
+      <li><strong>竖琴、古典与跨界</strong>：Nansi Richards 历史录音（三排弦竖琴）；Bryn Terfel《<em>We'll Keep a Welcome</em>》；Catrin Finch & Seckou Keita《<em>Clychau Dibon</em>》（2013）；男中音 Sir Geraint Evans 歌剧选段与音乐剧大师 Ivor Novello 作品。</li>
+      <li><strong>流行、摇滚与当代母语之声</strong>：Shirley Bassey《<em>Goldfinger</em>》（1964）；Tom Jones《<em>Green, Green Grass of Home</em>》（1966）；Geraint Jarman（1978 年电吉他版国歌）；Dafydd Iwan《<em>Yma o Hyd</em>》（1983）；民谣先驱 Meic Stevens；90 年代“酷威尔士”代表 Manic Street Preachers、Super Furry Animals 与 Catatonia；当代威尔士语电子迷幻音乐人 Gwenno；当代民谣乐队 Calan《<em>Solomon</em>》（2017）。</li>
+      <li><strong>推荐电台</strong>：BBC Radio Cymru（全威尔士语国家广播电台，涵盖传统 <em>cerdd dant</em>、男声合唱与当代独立音乐）。</li>
+    </ul>
+    <h2>参考文献（References）</h2>
+    <ol class="mag__refs">
+      <li><a id="zh-ref-1"></a>Kinney, P. (2011). <em>Welsh traditional music</em>. University of Wales Press. <a href="https://www.uwp.co.uk/book/welsh-traditional-music/" target="_blank" rel="noopener noreferrer">https://www.uwp.co.uk/book/welsh-traditional-music/</a></li>
+      <li><a id="zh-ref-2"></a>Jenkins, G. H. (2007). <em>A concise history of Wales</em>. Cambridge University Press. <a href="https://books.google.co.uk/books?id=b3dgQgAACAAJ" target="_blank" rel="noopener noreferrer">https://books.google.co.uk/books?id=b3dgQgAACAAJ</a></li>
+      <li><a id="zh-ref-3"></a>Williams, G. A. (1985). <em>When was Wales?: A history of the Welsh</em>. Penguin Books. <a href="https://www.google.fr/books/edition/_/G6AhPQAACAAJ" target="_blank" rel="noopener noreferrer">https://www.google.fr/books/edition/_/G6AhPQAACAAJ</a></li>
+      <li><a id="zh-ref-4"></a>Williams, G. (1998). <em>Valleys of song: Music and society in Wales 1840–1914</em>. University of Wales Press. <a href="https://www.gwasgprifysgolcymru.org/book/valleys-of-song/" target="_blank" rel="noopener noreferrer">https://www.gwasgprifysgolcymru.org/book/valleys-of-song/</a></li>
+      <li><a id="zh-ref-5"></a>Herbert, T. (Ed.). (2000). <em>The British brass band: A musical and social history</em>. Oxford University Press. <a href="https://doi.org/10.1093/oso/9780198166986.001.0001" target="_blank" rel="noopener noreferrer">https://doi.org/10.1093/oso/9780198166986.001.0001</a></li>
+      <li><a id="zh-ref-6"></a>Ellis, O. (1991). <em>The story of the harp in Wales</em>. University of Wales Press. <a href="https://books.google.com/books?id=cuXZAAAAMAAJ" target="_blank" rel="noopener noreferrer">https://books.google.com/books?id=cuXZAAAAMAAJ</a></li>
+      <li><a id="zh-ref-7"></a>Harper, S. (2007). <em>Music in Welsh culture before 1650: A study of the principal sources</em>. Ashgate.</li>
+      <li><a id="zh-ref-8"></a>Price, W. W. (1959). James, Evan (Ieuan ap Iago; 1809–1878), weaver and poet. In <em>Dictionary of Welsh biography</em>. National Library of Wales. <a href="https://biography.wales/article/s-JAME-EVA-1809" target="_blank" rel="noopener noreferrer">https://biography.wales/article/s-JAME-EVA-1809</a></li>
+      <li><a id="zh-ref-9"></a>Ambrose, G. P. (1959). Parry, Joseph (1841–1903), musician. In <em>Dictionary of Welsh biography</em>. National Library of Wales. <a href="https://biography.wales/article/s-PARR-JOS-1841" target="_blank" rel="noopener noreferrer">https://biography.wales/article/s-PARR-JOS-1841</a></li>
+      <li><a id="zh-ref-10"></a>Lloyd, D. M. (1959). James, Daniel (Gwyrosydd; 1847–1920), poet. In <em>Dictionary of Welsh biography</em>. National Library of Wales. <a href="https://biography.wales/article/s-JAME-DAN-1847" target="_blank" rel="noopener noreferrer">https://biography.wales/article/s-JAME-DAN-1847</a></li>
+      <li><a id="zh-ref-11"></a>Morgan, P. (1983). From a death to a view: The hunt for the Welsh past in the Romantic period. In E. Hobsbawm & T. Ranger (Eds.), <em>The invention of tradition</em> (pp. 43–100). Cambridge University Press.</li>
+      <li><a id="zh-ref-12"></a>Löffler, M. (2007). <em>The literary and historical legacy of Iolo Morganwg, 1826–1926</em>. University of Wales Press. <a href="https://www.uwp.co.uk/book/the-literary-and-historical-legacy-of-iolo-morganwg1826-1926" target="_blank" rel="noopener noreferrer">https://www.uwp.co.uk/book/the-literary-and-historical-legacy-of-iolo-morganwg1826-1926</a></li>
+      <li><a id="zh-ref-13"></a>Hyperion Records. (n.d.). <em>Guide me, O thou great redeemer – Cwm Rhondda</em> [Work & programme notes]. <a href="https://www.hyperion-records.co.uk/tw.asp?w=W14857" target="_blank" rel="noopener noreferrer">https://www.hyperion-records.co.uk/tw.asp?w=W14857</a></li>
+      <li><a id="zh-ref-14"></a>UK Parliament. (2020, January 13). <em>Yma o Hyd</em> [Early Day Motion 51, Session 2019–21]. <a href="https://edm.parliament.uk/early-day-motion/53504/yma-o-hyd" target="_blank" rel="noopener noreferrer">https://edm.parliament.uk/early-day-motion/53504/yma-o-hyd</a></li>
+      <li><a id="zh-ref-15"></a>UK Parliament. (2022, June 9). <em>Dafydd Iwan's folk song, Yma O Hyd</em> [Early Day Motion, Session 2022–23]. <a href="https://edm.parliament.uk/early-day-motion/59849" target="_blank" rel="noopener noreferrer">https://edm.parliament.uk/early-day-motion/59849</a></li>
+      <li><a id="zh-ref-16"></a>Dearmer, P., & Vaughan Williams, R. (Eds.). (1906). <em>The English hymnal</em>. Oxford University Press.</li>
+      <li><a id="zh-ref-17"></a>Office for National Statistics. (2022, December 6). <em>Welsh language, Wales: Census 2021</em>. <a href="https://www.ons.gov.uk/peoplepopulationandcommunity/culturalidentity/language/bulletins/welshlanguagewales/census2021" target="_blank" rel="noopener noreferrer">https://www.ons.gov.uk/peoplepopulationandcommunity/culturalidentity/language/bulletins/welshlanguagewales/census2021</a></li>
+      <li><a id="zh-ref-18"></a>The Elgar Society. (n.d.). <em>Introduction and Allegro for Strings, Op. 47</em> [Work notes]. <a href="http://www.elgarsociety.org/wp-content/uploads/2014/04/Introduction-and-Allegro.pdf" target="_blank" rel="noopener noreferrer">http://www.elgarsociety.org/wp-content/uploads/2014/04/Introduction-and-Allegro.pdf</a></li>
+    </ol>
+  </div>
+
+</Magazine>

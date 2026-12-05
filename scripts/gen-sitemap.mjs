@@ -14,7 +14,7 @@
  * - /visits 是站长自用的统计页，不收录。
  * - 语言由前端协商、不是独立路径，所以不需要 hreflang。
  */
-import { readdir, stat, writeFile } from 'node:fs/promises';
+import { readdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { join, relative, sep } from 'node:path';
 
 const SITE = 'https://musicradio.signupeverywhere.cc';
@@ -38,6 +38,10 @@ async function walk(dir, out = []) {
       const rel = relative(DIST, dir).split(sep).filter(Boolean);
       const urlPath = '/' + (rel.length ? rel.join('/') + '/' : '');
       if (SKIP.has(rel[0])) continue;
+      // 带 <meta name="robots" content="noindex"> 的页面（对照稿、站长页）不进 sitemap：
+      // 一边告诉搜索引擎别收、一边把它列进 sitemap 是自相矛盾。
+      const html = await readFile(p, 'utf8');
+      if (html.includes('content="noindex')) continue;
       const st = await stat(p);
       out.push({ urlPath, lastmod: st.mtime.toISOString().slice(0, 10) });
     }

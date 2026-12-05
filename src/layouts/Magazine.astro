@@ -39,6 +39,16 @@ interface Props {
    */
   issueNav?: { href: string; label: string };
   /**
+   * 日期（ISO）。常规期不用传：版式从 `lib/issues.ts` 里认领自己那一期，
+   * 日期就跟着来。对照稿/草稿页不登记期号，`self` 是 undefined，日期只能显式给。
+   */
+  date?: string;
+  /**
+   * 不收录。/magazine/issue-14-md/ 这类「同一期的另一个版本」用它，
+   * 免得对照稿被搜索引擎当成正式内容收进去。
+   */
+  noindex?: boolean;
+  /**
    * 这一期的头图，用作分享卡片的图（站内路径）。
    * 不传就落回全站封面——那对文章页是明显的浪费，见 Base 里 ogImage 的说明。
    */
@@ -46,7 +56,7 @@ interface Props {
 }
 
 const { title, description, lang, altHref, altLabel, kicker, headline, standfirst, dedication, issue, readTime,
-  issueNav, ogImage } =
+  issueNav, ogImage, date, noindex } =
   Astro.props;
 
 // 这一页是哪一期 —— 用它把「自己」从页脚往期列表里排掉。
@@ -66,9 +76,10 @@ const volOnly = issue.split('|')[0].trim();
 // 日期来自 lib/issues.ts 的声明值（不是 git 首次提交日 —— 十三期是一次发完的，
 // 提交日全都一样，见 gen-feed.mjs 里的说明）。
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-const dateLabel = self
+const dated = self?.date ?? date;
+const dateLabel = dated
   ? (() => {
-      const [y, m, d] = self.date.split('-').map(Number);
+      const [y, m, d] = dated.split('-').map(Number);
       return lang === 'zh' ? `${y} 年 ${m} 月 ${d} 日` : `${d} ${MONTHS[m - 1]} ${y}`;
     })()
   : '';
@@ -91,7 +102,7 @@ const GF =
   'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Lora:ital,wght@0,400..600;1,400..600&family=Noto+Serif+SC:wght@300;400;600;700&display=swap';
 ---
 
-<Base title={title} description={description} ogImage={ogImage}>
+<Base title={title} description={description} ogImage={ogImage} noindex={noindex}>
   <link slot="head" rel="alternate" hreflang="zh-CN" href={ZH_URL} />
   <link slot="head" rel="alternate" hreflang="en" href={EN_URL} />
   {/* 语言没匹配上时（比如日语、法语读者）落到中文版：本站的默认语言是中文 */}
@@ -521,6 +532,42 @@ const GF =
     .mag__body h3 + p {
       margin-top: 0;
     }
+
+    /* 列表：目前只有对照稿（原稿版）用得上 —— 参考文献与收听指南。
+       常规期正文没有列表，这几条等于空转。 */
+    .mag__body ul,
+    .mag__body ol {
+      margin: 0 0 1.5rem;
+      padding-left: 1.5rem;
+    }
+    .mag__body li { margin: 0.42rem 0; }
+    .mag__body ol.mag__refs {
+      font-size: 0.86rem;
+      line-height: 1.62;
+      color: var(--mag-ink-2);
+    }
+    .mag__body ol.mag__refs li { margin: 0.62rem 0; overflow-wrap: anywhere; }
+    .mag__body sup { font-size: 0.68em; line-height: 0; }
+    .mag__body sup a { color: var(--mag-gold-deep); text-decoration: none; }
+    .mag__body sup a:hover { text-decoration: underline; }
+
+    /* 列表：目前只有对照稿（原稿版）用得上 —— 参考文献与收听指南。
+       常规期正文没有列表，这几条等于空转。 */
+    .mag__body ul,
+    .mag__body ol {
+      margin: 0 0 1.5rem;
+      padding-left: 1.5rem;
+    }
+    .mag__body li { margin: 0.42rem 0; }
+    .mag__body ol.mag__refs {
+      font-size: 0.86rem;
+      line-height: 1.62;
+      color: var(--mag-ink-2);
+    }
+    .mag__body ol.mag__refs li { margin: 0.62rem 0; overflow-wrap: anywhere; }
+    .mag__body sup { font-size: 0.68em; line-height: 0; }
+    .mag__body sup a { color: var(--mag-gold-deep); text-decoration: none; }
+    .mag__body sup a:hover { text-decoration: underline; }
 
     /* ── 文中影片 ─────────────────────────────────────────────────────────
        不预载 YouTube：先给一条可点的窄栏，点下去才换成 iframe。
