@@ -566,7 +566,7 @@ const GF =
     /* 页脚的「出口清单」：两行、左对齐、标签列对齐。
        左边这行进站（这个国家的全部台），右边这行出门（延伸资料）。
        不做左右两端顶边的排法 —— 英文的延伸文案
-       （"Irish Traditional Music Archive · 50,000 field recordings…"）
+       （"Irish Traditional Music Archive · thousands of digitised items…"）
        本身比一整行还长，两端对齐必然挤成上下两块、还各自靠左，像排错了。
        用一根 tag 列钉住起读位置，再长的句子也只在第二列里换行。 */
     .mag__listen-foot {
@@ -852,26 +852,31 @@ const GF =
 
     <slot />
 
-    {self?.listen?.length ? (
+    {/* 只要还有一条能听的、一个站内台、或一条延伸，这一块就成立。
+        Vol.08 没有代表曲可推（candombe 不在唱片上），listen 是空数组 ——
+        那一期只出「本站可听」+ 两行出口，不留空标题。 */}
+    {(self?.listen?.length || self?.station || self?.extend) ? (
       <aside class="mag__listen" aria-label={lang === 'zh' ? '本期收听' : 'Listen to this issue'}>
         <div class="mag__listen-inner">
           <p class="mag__listen-head">{lang === 'zh' ? '本期收听' : 'Listen to this issue'}</p>
-          <ol class="mag__listen-list">
-            {self.listen.map((x) => (
-              <li>
-                {x.href ? (
-                  <a class="mag__listen-link" href={x.href} target="_blank" rel="noopener noreferrer">{lang === 'zh' ? x.zh : x.en}</a>
-                ) : (
-                  <span>{lang === 'zh' ? x.zh : x.en}</span>
-                )}
-              </li>
-            ))}
-            {self.station && (
-              <li>
-                <span class="mag__listen-onair">{lang === 'zh' ? '本站可听：' : 'Playing here: '}</span><a class="mag__listen-link" href={`/countries/${self.slug}/#radio`}>{lang === 'zh' ? self.station.zh : self.station.en}</a>
-              </li>
-            )}
-          </ol>
+          {(self.listen?.length || self.station) && (
+            <ol class="mag__listen-list">
+              {self.listen?.map((x) => (
+                <li>
+                  {x.href ? (
+                    <a class="mag__listen-link" href={x.href} target="_blank" rel="noopener noreferrer">{lang === 'zh' ? x.zh : x.en}</a>
+                  ) : (
+                    <span>{lang === 'zh' ? x.zh : x.en}</span>
+                  )}
+                </li>
+              ))}
+              {self.station && (
+                <li>
+                  <span class="mag__listen-onair">{lang === 'zh' ? '本站可听：' : 'Playing here: '}</span><a class="mag__listen-link" href={`/countries/${self.slug}/#radio`}>{lang === 'zh' ? self.station.zh : self.station.en}</a>
+                </li>
+              )}
+            </ol>
+          )}
           <div class="mag__listen-foot">
             <span class="mag__listen-tag">{lang === 'zh' ? '站内' : 'On site'}</span>
             <span><a class="mag__listen-link" href={`/countries/${self.slug}/`}>{lang === 'zh'
