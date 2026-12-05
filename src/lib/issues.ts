@@ -51,7 +51,7 @@ export const ISSUES: Issue[] = [
     },
     href: { zh: '/magazine/issue-13/', en: '/magazine/issue-13-en/' },
     date: '2026-12-04',
-    read: { zh: '阅读约 9 分钟', en: '10 min read' },
+    read: { zh: '阅读约 10 分钟', en: '10 min read' },
     cover: '/magazine/finland-joik.jpg',
   },
   {
@@ -83,7 +83,7 @@ export const ISSUES: Issue[] = [
     },
     href: { zh: '/magazine/issue-11/', en: '/magazine/issue-11-en/' },
     date: '2026-11-06',
-    read: { zh: '阅读约 8 分钟', en: '9 min read' },
+    read: { zh: '阅读约 9 分钟', en: '10 min read' },
     cover: '/magazine/japan-tsugaru.jpg',
   },
   {
@@ -131,7 +131,7 @@ export const ISSUES: Issue[] = [
     },
     href: { zh: '/magazine/issue-08/', en: '/magazine/issue-08-en/' },
     date: '2026-09-25',
-    read: { zh: '阅读约 9 分钟', en: '10 min read' },
+    read: { zh: '阅读约 10 分钟', en: '10 min read' },
     cover: '/magazine/uruguay-llamadas.jpg',
   },
   {
@@ -195,7 +195,7 @@ export const ISSUES: Issue[] = [
     },
     href: { zh: '/magazine/issue-04/', en: '/magazine/issue-04-en/' },
     date: '2026-07-31',
-    read: { zh: '阅读约 10 分钟', en: '11 min read' },
+    read: { zh: '阅读约 11 分钟', en: '11 min read' },
     cover: '/magazine/ireland-emigrants-queenstown.jpg',
   },
   {
