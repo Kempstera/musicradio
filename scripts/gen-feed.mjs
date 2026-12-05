@@ -81,8 +81,8 @@ const ISSUES = [
     date: '2026-08-28',
   },
   {
-    zh: { title: '科拉琴的 21 根弦：一个家族守着八百年的曲库', path: '/magazine/issue-05/' },
-    en: { title: 'Twenty-One Strings: A Family That Has Kept the Same Songbook for 800 Years', path: '/magazine/issue-05-en/' },
+    zh: { title: '科拉琴的 21 根弦：一个家族守着七十多代人的曲库', path: '/magazine/issue-05/' },
+    en: { title: 'Twenty-One Strings: A Family That Has Kept the Same Songbook for Seventy Generations', path: '/magazine/issue-05-en/' },
     vol: 'Vol. 05',
     source: 'src/pages/magazine/issue-05.astro',
     date: '2026-08-14',

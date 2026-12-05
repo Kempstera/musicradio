@@ -170,11 +170,11 @@ export const ISSUES: Issue[] = [
     vol: 'Vol. 05',
     region: { zh: '马里', en: 'Mali' },
     title: {
-      zh: '科拉琴的 21 根弦：一个家族守着八百年的曲库',
-      en: 'Twenty-One Strings: A Family That Has Kept the Same Songbook for 800 Years',
+      zh: '科拉琴的 21 根弦：一个家族守着七十多代人的曲库',
+      en: 'Twenty-One Strings: A Family That Has Kept the Same Songbook for Seventy Generations',
     },
     blurb: {
-      zh: '在西非，弹科拉琴的人不是「音乐人」，是史官、外交官和调解人——这个身份是世袭的。从曼丁帝国的史诗到伦敦的电子乐现场，一条线拉了八百年。',
+      zh: '在西非，弹科拉琴的人不是「音乐人」，是史官、外交官和调解人——这个身份是世袭的。从曼丁帝国的史诗到伦敦的电子乐现场，一条线拉了七十多代人。',
       en: 'In West Africa the kora player is not a “musician” but a historian, a diplomat and a mediator — and the job is inherited. From the epic of the Mali Empire to electronic stages in London, one line runs eight centuries.',
     },
     href: { zh: '/magazine/issue-05/', en: '/magazine/issue-05-en/' },
