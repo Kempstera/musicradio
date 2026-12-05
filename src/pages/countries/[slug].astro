@@ -13,6 +13,7 @@ import { noteOf } from '../../data/station-notes';
 import type { StationNote } from '../../data/station-notes';
 import { capitalEn, languageEn } from '../../data/i18n/geo-en';
 import { sortStations, healthOf } from '../../lib/stream-health';
+import { ISSUES } from '../../lib/issues';
 import { t0, DEFAULT_LANG, CONTINENT_LABELS, SUBREGION_LABELS } from '../../lib/i18n';
 import type { Lang } from '../../lib/i18n';
 
@@ -40,6 +41,10 @@ const intro0 = baseContent?.intro || country.intro;
 /** 取默认语言译文数组的第 i 项，缺失则回退中文原文 */
 const pick = (a: string[] | undefined, b: string[], i: number): string =>
   a && i < a.length ? a[i] : b[i];
+
+// 这一国若有一期专刊，英雄区下面给一条直达链接（杂志 → 国家页是具体链接，
+// 这里补上反向的那一半，两边对得上）。
+const magIssue = ISSUES.find((it) => it.slug === country.slug);
 
 const continentLabel = (CONTINENT_LABELS[DEFAULT_LANG] as Record<string, string>)[country.continent] || continent.label;
 const subregionLabel = (SUBREGION_LABELS[DEFAULT_LANG] as Record<string, string>)[country.subregion] || subregion.label;
@@ -201,6 +206,13 @@ const stationNotesBlobJson = JSON.stringify(stationNotesBlob).replace(/</g, '\\u
         <p class="country-hero__intro" data-ct="intro" data-slug={country.slug}>
           {intro0}
         </p>
+        {magIssue && (
+          <a class="country-hero__mag" href={magIssue.href.zh}>
+            <span class="country-hero__mag-vol">{magIssue.vol} · 半月之声</span>
+            <span class="country-hero__mag-zh">{magIssue.region.zh}那一期 — {magIssue.title.zh}</span>
+            <span class="country-hero__mag-en">The {magIssue.pageLabel?.en ?? magIssue.region.en} issue — {magIssue.title.en}</span>
+          </a>
+        )}
       </div>
     </header>
 

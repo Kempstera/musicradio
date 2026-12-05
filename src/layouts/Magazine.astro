@@ -51,6 +51,17 @@ const pastIssues = ISSUES.filter((it) => it !== self);
 // 页脚落款只要「Vol. 03」这半截，issue 传进来的是「Vol. 03 | 高加索」
 const volOnly = issue.split('|')[0].trim();
 
+// 发表日期按各语言习惯写：中文 2026 年 7 月 31 日，英文 31 July 2026。
+// 日期来自 lib/issues.ts 的声明值（不是 git 首次提交日 —— 十三期是一次发完的，
+// 提交日全都一样，见 gen-feed.mjs 里的说明）。
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const dateLabel = self
+  ? (() => {
+      const [y, m, d] = self.date.split('-').map(Number);
+      return lang === 'zh' ? `${y} 年 ${m} 月 ${d} 日` : `${d} ${MONTHS[m - 1]} ${y}`;
+    })()
+  : '';
+
 // hreflang 只在杂志这一块做得起来，原因是结构性的：全站其他板块（首页、195 个国家页）
 // 是中英共用**同一个 URL**、靠 JS 换文案，根本没有第二个地址可以指；杂志是唯一
 // 排出两套真实 URL 的地方（issue-02/ 与 issue-02-en/）。
@@ -514,6 +525,115 @@ const GF =
       color: var(--mag-ink-2);
     }
 
+    /* ── 本期收听 ────────────────────────────────────────────────────────
+       两条具体录音 + 一个站内入口。放在正文之后、往期列表之前：
+       读完了想听点什么，正好在这里；再往下就是「换一期看」。 */
+    .mag__listen {
+      /* 与正文同宽（--mag-measure），左右对齐正文的边：
+         它读起来是正文的收尾，不是一个独立板块。 */
+      max-width: calc(var(--mag-measure) + 2 * var(--gutter));
+      margin: clamp(2.4rem, 5vw, 3.6rem) auto 0;
+      padding: 0 var(--gutter);
+    }
+    .mag__listen-inner {
+      border-top: 2px solid var(--mag-gold);
+      padding-top: 1.1rem;
+    }
+    .mag__listen-head {
+      margin: 0 0 0.9rem;
+      font-family: var(--f-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--mag-ink-3);
+    }
+    .mag__listen-list {
+      margin: 0 0 1rem;
+      padding-left: 1.1rem;
+      font-size: 0.95rem;
+      line-height: 1.85;
+      color: var(--mag-ink-2);
+    }
+    .mag__listen-list li + li {
+      margin-top: 0.35rem;
+    }
+    .mag__listen-list li::marker {
+      color: var(--mag-gold);
+      font-family: var(--f-mono);
+      font-size: 0.8em;
+    }
+    .mag__listen-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--f-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mag-ink-2);
+      text-decoration: none;
+      border-bottom: 1px solid var(--mag-rule-soft);
+      padding-bottom: 0.2rem;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .mag__listen-more:hover {
+      color: var(--mag-ink);
+      border-color: var(--mag-gold);
+    }
+    .mag__listen-more svg {
+      transition: transform 0.2s ease;
+    }
+    .mag__listen-more:hover svg {
+      transform: translateX(3px);
+    }
+
+
+    /* ── 资料来源 ────────────────────────────────────────────────────────
+       比收听框更轻：字号更小、线是一根 hairline。它是附录，
+       不该和正文的收尾抢重量。 */
+    .mag__sources {
+      max-width: calc(var(--mag-measure) + 2 * var(--gutter));
+      margin: clamp(2rem, 4.5vw, 3rem) auto 0;
+      padding: 0 var(--gutter);
+    }
+    .mag__sources-inner {
+      border-top: 1px solid var(--mag-rule-soft);
+      padding-top: 1rem;
+    }
+    .mag__sources-head {
+      margin: 0 0 0.75rem;
+      font-family: var(--f-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--mag-ink-3);
+    }
+    .mag__sources-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 0.82rem;
+      line-height: 1.75;
+      color: var(--mag-ink-3);
+    }
+    .mag__sources-list li + li {
+      margin-top: 0.28rem;
+    }
+    .mag__sources-list li::marker {
+      font-family: var(--f-mono);
+      font-size: 0.76em;
+      color: var(--mag-rule);
+    }
+    .mag__sources-list a {
+      color: var(--mag-ink-2);
+      text-decoration: none;
+      border-bottom: 1px solid var(--mag-rule-soft);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .mag__sources-list a:hover {
+      color: var(--mag-ink);
+      border-color: var(--mag-gold);
+    }
+
     /* ── 页脚：往期目录 ─────────────────────────────────────────────────── */
     /* 读完一篇的人有两种去向：再读一期，或者回目录。这里一次给全，
        不必让读者先回首页再找 —— 那是三期以内才忍得了的路径。 */
@@ -728,13 +848,61 @@ const GF =
       {standfirst && <p class="mag__standfirst">{standfirst}</p>}
 
       <div class="mag__byline">
+        {dateLabel && (
+          <>
+            <span>{dateLabel}</span>
+            <i aria-hidden="true"></i>
+          </>
+        )}
         <span>{readTime}</span>
         <i aria-hidden="true"></i>
-        <span>musicradio</span>
+        <span>{lang === 'zh' ? '文 / 编辑部' : 'By the editorial desk'}</span>
       </div>
     </header>
 
     <slot />
+
+    {self?.listen?.length ? (
+      <aside class="mag__listen" aria-label={lang === 'zh' ? '本期收听' : 'Listen to this issue'}>
+        <div class="mag__listen-inner">
+          <p class="mag__listen-head">{lang === 'zh' ? '本期收听' : 'Listen to this issue'}</p>
+          <ol class="mag__listen-list">
+            {self.listen.map((x) => (
+              <li>{lang === 'zh' ? x.zh : x.en}</li>
+            ))}
+          </ol>
+          <a class="mag__listen-more" href={`/countries/${self.slug}/`}>
+            {lang === 'zh'
+              ? `去${self.pageLabel?.zh ?? self.region.zh}页听全部电台`
+              : `All stations on the ${self.pageLabel?.en ?? self.region.en} page`}
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h13M12 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </aside>
+    ) : null}
+
+    {self?.sources?.length ? (
+      <section class="mag__sources" aria-label={lang === 'zh' ? '资料来源' : 'Sources'}>
+        <div class="mag__sources-inner">
+          <p class="mag__sources-head">{lang === 'zh' ? '资料来源' : 'Sources'}</p>
+          <ol class="mag__sources-list">
+            {self.sources.map((x) => (
+              <li>
+                {x.href ? (
+                  <a href={x.href} target="_blank" rel="noopener noreferrer">
+                    {lang === 'zh' ? x.text.zh : x.text.en}
+                  </a>
+                ) : (
+                  <span>{lang === 'zh' ? x.text.zh : x.text.en}</span>
+                )}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    ) : null}
 
     {pastIssues.length > 0 && (
       <aside class="mag__past" aria-label={lang === 'zh' ? '往期目录' : 'Past issues'}>

@@ -35,6 +35,31 @@ export interface Issue {
    * 不传就是 center。
    */
   coverPos?: string;
+  /** 对应国家页的 slug，用于国家页 → 这一期的反向链接 */
+  slug: string;
+  /**
+   * 国家页在「去 X 页听全部电台」这句里叫什么。不传就按 region 拼——
+   * 但 region 有时不是地名（南美洲之声、非洲之角、高加索），直接拼会出来
+   * 「去南美洲之声页」或者英文两个 the。这种时候在这里给真名。
+   */
+  pageLabel?: { zh: string; en: string };
+  /**
+   * 「本期收听」：两条具体录音/曲目。只写有把握的，年份只在正文已经写死时带上，
+   * 免得为了「具体」而造出新的错误。
+   */
+  listen: { zh: string; en: string }[];
+  /**
+   * 文末的资料来源 / 延伸阅读。**只列真的存在、真的对得上的东西**：
+   * 专著给作者+书名+年份，机构给首页链接，具体条目查不到稳定 URL 就不给 href。
+   * 宁可少一条，也不写一条点开是 404 的「参考文献」。
+   */
+  sources: Source[];
+}
+
+/** 一条来源。href 可选：只有机构首页这类长期稳定的地址才给。 */
+export interface Source {
+  text: { zh: string; en: string };
+  href?: string;
 }
 
 export const ISSUES: Issue[] = [
@@ -53,6 +78,17 @@ export const ISSUES: Issue[] = [
     date: '2026-12-04',
     read: { zh: '阅读约 10 分钟', en: '10 min read' },
     cover: '/magazine/finland-joik.jpg',
+    sources: [
+      { text: { zh: "《卡勒瓦拉》1849 年定本（Elias Lönnrot 编）；芬兰文学协会（SKS）有全文数字版", en: "The 1849 Kalevala, compiled by Elias Lönnrot; the Finnish Literature Society (SKS) publishes the full text online" }, href: 'https://www.finlit.fi' },
+      { text: { zh: "Keith Bosley 英译《The Kalevala》，Oxford World’s Classics，1989 年", en: "The Kalevala, trans. Keith Bosley (Oxford World’s Classics, 1989)" } },
+      { text: { zh: "Veli-Pekka Lehtola，《The Sámi People: Traditions in Transition》，2004 年", en: "Veli-Pekka Lehtola, The Sámi People: Traditions in Transition (2004)" } },
+      { text: { zh: "Mari Boine，《Gula Gula》，1989 年", en: "Mari Boine, Gula Gula (1989)" } },
+    ],
+    slug: 'finland',
+    listen: [
+      { zh: '《Gula Gula》— Mari Boine，joik 进了录音室', en: 'Gula Gula — Mari Boine, joik entering the studio' },
+      { zh: '《卡勒瓦拉》的有声朗读 — 四音步要在耳朵里跑一遍才成立', en: 'A read-aloud Kalevala — the four-beat metre only works when you hear it' },
+    ],
   },
   {
     vol: 'Vol. 12',
@@ -69,6 +105,16 @@ export const ISSUES: Issue[] = [
     date: '2026-11-20',
     read: { zh: '阅读约 10 分钟', en: '10 min read' },
     cover: '/magazine/cuba-trumpet.jpg',
+    sources: [
+      { text: { zh: "Ned Sublette，《Cuba and Its Music: From the First Drums to the Mambo》，2004 年", en: "Ned Sublette, Cuba and Its Music: From the First Drums to the Mambo (2004)" } },
+      { text: { zh: "Robin Moore，《Music and Revolution: Cultural Change in Socialist Cuba》，2006 年", en: "Robin Moore, Music and Revolution: Cultural Change in Socialist Cuba (2006)" } },
+      { text: { zh: "Buena Vista Social Club（World Circuit，1997 年）", en: "Buena Vista Social Club (World Circuit, 1997)" } },
+    ],
+    slug: 'cuba',
+    listen: [
+      { zh: '《Chan Chan》— Buena Vista Social Club，1997 年', en: '“Chan Chan” — Buena Vista Social Club, 1997' },
+      { zh: 'Arsenio Rodríguez 1940 年代的 conjunto 录音 — 听小号与钢琴怎么分工', en: 'Arsenio Rodríguez’s 1940s conjunto recordings — how trumpets and piano divide the work' },
+    ],
   },
   {
     vol: 'Vol. 11',
@@ -85,6 +131,16 @@ export const ISSUES: Issue[] = [
     date: '2026-11-06',
     read: { zh: '阅读约 9 分钟', en: '10 min read' },
     cover: '/magazine/japan-tsugaru.jpg',
+    sources: [
+      { text: { zh: "Gerald Groemer，《The Spirit of Tsugaru: Blind Musicians, Tsugaru-jamisen, and the Folk Music of Northern Japan》，1999 年", en: "Gerald Groemer, The Spirit of Tsugaru: Blind Musicians, Tsugaru-jamisen, and the Folk Music of Northern Japan (1999)" } },
+      { text: { zh: "Henry Johnson，《The Shamisen: Tradition and Diversity》，2010 年", en: "Henry Johnson, The Shamisen: Tradition and Diversity (2010)" } },
+      { text: { zh: "高桥竹山（1910–1998）的录音，与吉田兄弟 1990 年代末的唱片——同一件乐器的两端", en: "The recordings of Takahashi Chikuzan (1910–1998) and the Yoshida Brothers in the late 1990s — two ends of the same instrument" } },
+    ],
+    slug: 'japan',
+    listen: [
+      { zh: '《岩木》— 高桥竹山的代表作，津轻三味线的「作品」从这首算起', en: 'Iwaki — Takahashi Chikuzan’s signature piece' },
+      { zh: '吉田兄弟的录音 — 这门技艺在当代最容易被听见的样子', en: 'The Yoshida Brothers — the most audible contemporary version of the craft' },
+    ],
   },
   {
     vol: 'Vol. 10',
@@ -101,6 +157,16 @@ export const ISSUES: Issue[] = [
     date: '2026-10-23',
     read: { zh: '阅读约 8 分钟', en: '9 min read' },
     cover: '/magazine/mongolia-throat.jpg',
+    sources: [
+      { text: { zh: "Carole Pegg，《Mongolian Music, Dance, and Oral Narrative: Performing Diverse Identities》，2001 年", en: "Carole Pegg, Mongolian Music, Dance, and Oral Narrative: Performing Diverse Identities (2001)" } },
+      { text: { zh: "UNESCO 非物质文化遗产名录：马头琴传统音乐（2003 年列入）", en: "UNESCO Intangible Cultural Heritage list: traditional music of the morin khuur (inscribed 2003)" }, href: 'https://ich.unesco.org/en/lists' },
+      { text: { zh: "The HU，《The Gereg》，2019 年", en: "The HU, The Gereg (2019)" } },
+    ],
+    slug: 'mongolia',
+    listen: [
+      { zh: '《The Gereg》— The HU，呼麦压在重型吉他上', en: 'The Gereg — The HU, khoomei over heavy guitars' },
+      { zh: '蒙古国家马头琴乐团的录音 — 听马头琴替人声唱的那一段', en: 'The Mongolian State Morin Khuur Ensemble — the instrument singing in place of a voice' },
+    ],
   },
   {
     vol: 'Vol. 09',
@@ -117,6 +183,16 @@ export const ISSUES: Issue[] = [
     date: '2026-10-09',
     read: { zh: '阅读约 9 分钟', en: '10 min read' },
     cover: '/magazine/indonesia-gongs.jpg',
+    sources: [
+      { text: { zh: "Sumarsam，《Gamelan: Cultural Interaction and Musical Development in Central Java》，1995 年", en: "Sumarsam, Gamelan: Cultural Interaction and Musical Development in Central Java (1995)" } },
+      { text: { zh: "Benjamin Brinner，《Knowing Music, Making Music》，1995 年——几十个人如何在没有指挥的情况下对齐", en: "Benjamin Brinner, Knowing Music, Making Music (1995) — how dozens of players stay together without a conductor" } },
+      { text: { zh: "Colin McPhee，《A House in Bali》，1946 年", en: "Colin McPhee, A House in Bali (1946)" } },
+    ],
+    slug: 'indonesia',
+    listen: [
+      { zh: '德彪西《Pagodes》— 1889 年博览会之后他写出的那类声音', en: 'Debussy, “Pagodes” — the sound he wrote after the 1889 exhibition' },
+      { zh: '任何一支巴厘 gong kebyar 乐团的现场录音 — 听开头那一下突然的强弱', en: 'Any live gong kebyar recording — listen for the sudden shift in volume at the start' },
+    ],
   },
   {
     vol: 'Vol. 08',
@@ -133,6 +209,17 @@ export const ISSUES: Issue[] = [
     date: '2026-09-25',
     read: { zh: '阅读约 10 分钟', en: '10 min read' },
     cover: '/magazine/uruguay-llamadas.jpg',
+    sources: [
+      { text: { zh: "UNESCO 非物质文化遗产名录：坎东贝及其社会文化空间（2009 年列入）", en: "UNESCO Intangible Cultural Heritage list: candombe and its socio-cultural space (inscribed 2009)" }, href: 'https://ich.unesco.org/en/lists' },
+      { text: { zh: "George Reid Andrews，《Blackness in the White Nation: A History of Afro-Uruguay》，2010 年", en: "George Reid Andrews, Blackness in the White Nation: A History of Afro-Uruguay (2010)" } },
+      { text: { zh: "乌拉圭提交的 candombe 申报文本（2009）——三个街区鼓点的差别写在这份文件里", en: "The Uruguayan nomination file for candombe (2009) — where the differences between the three districts are written down" } },
+    ],
+    slug: 'uruguay',
+    pageLabel: { zh: '乌拉圭', en: 'Uruguay' },
+    listen: [
+      { zh: '这一期没有「代表曲」可推——candombe 靠街，不靠唱片', en: 'There is no signature track to recommend: candombe lives in the street, not on record' },
+      { zh: '听任何一段录音时，跟着 piano 那条低音走：它决定整条街的步子', en: 'On any recording, follow the piano drum: it sets the step of the street' },
+    ],
   },
   {
     vol: 'Vol. 07',
@@ -149,6 +236,16 @@ export const ISSUES: Issue[] = [
     date: '2026-09-11',
     read: { zh: '阅读约 10 分钟', en: '11 min read' },
     cover: '/magazine/bulgaria-choir.jpg',
+    sources: [
+      { text: { zh: "Timothy Rice，《May It Fill Your Soul: Experiencing Bulgarian Music》，1994 年", en: "Timothy Rice, May It Fill Your Soul: Experiencing Bulgarian Music (1994)" } },
+      { text: { zh: "UNESCO 非物质文化遗产名录：Bistritsa Babi（2008 年列入）", en: "UNESCO Intangible Cultural Heritage list: Bistritsa Babi (inscribed 2008)" }, href: 'https://ich.unesco.org/en/lists' },
+      { text: { zh: "Marcel Cellier 的录音与《Le Mystère des Voix Bulgares》，1975 / 1987 年", en: "The Marcel Cellier recordings and Le Mystère des Voix Bulgares (1975 / 1987)" } },
+    ],
+    slug: 'bulgaria',
+    listen: [
+      { zh: '《Le Mystère des Voix Bulgares》第一集 — 从瑞士电台的磁带变成世界唱片', en: 'Le Mystère des Voix Bulgares, volume one — Swiss radio tapes turned into a world record' },
+      { zh: '《Polegnala e Pšenica》— 那种「贴着唱」的音色最清楚的一次', en: '“Polegnala e Pšenica” — the clearest case of that pressed-together timbre' },
+    ],
   },
   {
     vol: 'Vol. 06',
@@ -165,6 +262,16 @@ export const ISSUES: Issue[] = [
     date: '2026-08-28',
     read: { zh: '阅读约 9 分钟', en: '9 min read' },
     cover: '/magazine/portugal-mariza.jpg',
+    sources: [
+      { text: { zh: "UNESCO 非物质文化遗产名录：法多（2011 年列入）", en: "UNESCO Intangible Cultural Heritage list: fado (inscribed 2011)" }, href: 'https://ich.unesco.org/en/lists' },
+      { text: { zh: "Rui Vieira Nery，《Para uma História do Fado》，2004 年", en: "Rui Vieira Nery, Para uma História do Fado (2004)" } },
+      { text: { zh: "Mariza，《Fado em Mim》，2001 年", en: "Mariza, Fado em Mim (2001)" } },
+    ],
+    slug: 'portugal',
+    listen: [
+      { zh: '《Fado em Mim》— Mariza，2001 年', en: 'Fado em Mim — Mariza, 2001' },
+      { zh: '《Uma Casa Portuguesa》— Amália Rodrigues 唱红的那一首', en: '“Uma Casa Portuguesa” — the one Amália Rodrigues made famous' },
+    ],
   },
   {
     vol: 'Vol. 05',
@@ -181,6 +288,16 @@ export const ISSUES: Issue[] = [
     date: '2026-08-14',
     read: { zh: '阅读约 9 分钟', en: '10 min read' },
     cover: '/magazine/mali-toumani.jpg',
+    sources: [
+      { text: { zh: "Eric Charry，《Mande Music: Traditional and Modern Music of the Maninka and Mandinka of Western Africa》，2000 年", en: "Eric Charry, Mande Music: Traditional and Modern Music of the Maninka and Mandinka of Western Africa (2000)" } },
+      { text: { zh: "《Sunjata》史诗英译（David C. Conrad 译），2004 年——科拉琴手背的就是这一部", en: "Sunjata: A West African Epic of the Mande Peoples, trans. David C. Conrad (2004) — the epic the kora players carry" } },
+      { text: { zh: "Toumani Diabaté，《Kaira》，1988 年——一把科拉琴，没有别的乐器", en: "Toumani Diabaté, Kaira (1988) — one kora, nothing else" } },
+    ],
+    slug: 'mali',
+    listen: [
+      { zh: '《Kaira》— Toumani Diabaté，1988 年', en: 'Kaira — Toumani Diabaté, 1988' },
+      { zh: '《New Ancient Strings》— 他与 Ballaké Sissoko 的两把科拉琴，1999 年', en: 'New Ancient Strings — two koras with Ballaké Sissoko, 1999' },
+    ],
   },
   {
     vol: 'Vol. 04',
@@ -197,6 +314,17 @@ export const ISSUES: Issue[] = [
     date: '2026-07-31',
     read: { zh: '阅读约 11 分钟', en: '11 min read' },
     cover: '/magazine/ireland-emigrants-queenstown.jpg',
+    sources: [
+      { text: { zh: "爱尔兰传统音乐档案馆（ITMA）——Henebry 1905 年的蜡筒、田野录音与乐谱都在这里，网上可听", en: "The Irish Traditional Music Archive (ITMA) — the Henebry cylinders of 1905, field recordings and scores, listenable online" }, href: 'https://www.itma.ie' },
+      { text: { zh: "爱尔兰国家图书馆 Lawrence 摄影集：Robert French 摄《Emigrants leaving, Queenstown》，约 1900–1914 年", en: "National Library of Ireland, Lawrence Collection: Robert French, “Emigrants leaving, Queenstown”, c. 1900–1914" }, href: 'https://www.nli.ie' },
+      { text: { zh: "Tomás Ó Canainn，《Traditional Music in Ireland》，1978 年", en: "Tomás Ó Canainn, Traditional Music in Ireland (1978)" } },
+      { text: { zh: "Henebry 蜡筒（1905）——现存最早的一批 sean‑nós 声音，比任何记谱都早", en: "The Henebry cylinders (1905) — the earliest surviving sean‑nós sound, older than any notation" } },
+    ],
+    slug: 'ireland',
+    listen: [
+      { zh: '《An Raibh Tú ag an gCarraig?》— 最常被唱的 sean‑nós 之一', en: '“An Raibh Tú ag an gCarraig?” — one of the most sung sean‑nós pieces' },
+      { zh: 'ITMA 的 1905 年 Henebry 蜡筒录音 — 在爱尔兰传统音乐档案馆网站上能听到', en: 'the 1905 Henebry wax cylinders at the Irish Traditional Music Archive' },
+    ],
   },
   {
     vol: 'Vol. 03',
@@ -213,6 +341,17 @@ export const ISSUES: Issue[] = [
     date: '2026-07-17',
     read: { zh: '阅读约 7 分钟', en: '7 min read' },
     cover: '/magazine/georgia-basiani.jpg',
+    sources: [
+      { text: { zh: "UNESCO 非物质文化遗产名录：格鲁吉亚复调演唱（2001 年列入）", en: "UNESCO Intangible Cultural Heritage list: Georgian polyphonic singing (inscribed 2001)" }, href: 'https://ich.unesco.org/en/lists' },
+      { text: { zh: "旅行者号金唱片曲目表（NASA/JPL）——《Chakrulo》就在这份名单里", en: "The Voyager Golden Record playlist (NASA/JPL) — where “Chakrulo” is listed" }, href: 'https://voyager.jpl.nasa.gov' },
+      { text: { zh: "Rustavi 合唱团的录音——苏联时期把格鲁吉亚复调带到国外的那一批声音", en: "The Rustavi Ensemble recordings — the voices that carried Georgian polyphony abroad in the Soviet years" } },
+    ],
+    slug: 'georgia',
+    pageLabel: { zh: '高加索', en: 'Caucasus' },
+    listen: [
+      { zh: '《Chakrulo》— 1957 年格鲁吉亚国家歌舞团的录音，随旅行者号飞出太阳系', en: '“Chakrulo” — the 1957 State Ensemble recording that left the solar system' },
+      { zh: '《Tsintskaro》— Rustavi 合唱团，收在《Mirangula》里', en: '“Tsintskaro” — the Rustavi Ensemble, on Mirangula' },
+    ],
   },
   {
     vol: 'Vol. 02',
@@ -229,6 +368,17 @@ export const ISSUES: Issue[] = [
     date: '2026-07-03',
     read: { zh: '阅读约 8 分钟', en: '8 min read' },
     cover: '/magazine/ethiopia-mulatu.jpg',
+    sources: [
+      { text: { zh: "《Éthiopiques》系列（Buda Musique，Francis Falceto 编）——1970 年代亚的斯亚贝巴的录音，一卷一卷挖出来的", en: "The Éthiopiques series (Buda Musique, edited by Francis Falceto) — the 1970s Addis recordings, dug out one volume at a time" } },
+      { text: { zh: "Kay Kaufman Shelemay，《A Song of Longing: An Ethiopian Journey》，1991 年", en: "Kay Kaufman Shelemay, A Song of Longing: An Ethiopian Journey (1991)" } },
+      { text: { zh: "Mulatu Astatke，《Mulatu of Ethiopia》，1972 年——他在纽约录的那一张", en: "Mulatu Astatke, Mulatu of Ethiopia (1972) — the one he cut in New York" } },
+    ],
+    slug: 'ethiopia',
+    pageLabel: { zh: '非洲之角', en: 'Horn of Africa' },
+    listen: [
+      { zh: '《Yegelle Tezeta》— Mulatu Astatke，后来被用在《破碎之花》里', en: '“Yegelle Tezeta” — Mulatu Astatke, later heard in Broken Flowers' },
+      { zh: '《Mulatu of Ethiopia》— 他在纽约录的那张专辑', en: 'Mulatu of Ethiopia — the album he cut in New York' },
+    ],
   },
   {
     vol: 'Vol. 01',
@@ -243,8 +393,20 @@ export const ISSUES: Issue[] = [
     },
     href: { zh: '/magazine/issue-01/', en: '/magazine/issue-01-en/' },
     date: '2026-06-19',
-    read: { zh: '阅读约 7 分钟', en: '7 min read' },
+    read: { zh: '阅读约 7 分钟', en: '10 min read' },
     cover: '/magazine/susana-baca.jpg',
+    sources: [
+      { text: { zh: "Heidi Feldman，《Black Rhythms of Peru: Reviving African Musical Heritage in the Black Pacific》，2006 年", en: "Heidi Feldman, Black Rhythms of Peru: Reviving African Musical Heritage in the Black Pacific (2006)" } },
+      { text: { zh: "《Afro-Peruvian Classics: The Soul of Black Peru》，Luaka Bop，1995 年——这批歌第一次成体系地被介绍给英语听众", en: "Afro-Peruvian Classics: The Soul of Black Peru (Luaka Bop, 1995) — the first systematic introduction of this repertoire to an English-speaking audience" } },
+      { text: { zh: "Nicomedes Santa Cruz 的 décima 与《Cumanana》录音——1950 年代之后，这些歌才开始被写成文字", en: "The décimas of Nicomedes Santa Cruz and the Cumanana recordings — the first attempt to put this repertoire into print" } },
+      { text: { zh: "Chabuca Granda《María Landó》——一位克里奥尔作曲家写给黑人女性的歌，后来成了这个曲库的门", en: "Chabuca Granda, “María Landó” — a criolla songwriter writing about a Black woman, and the song became the door to the whole repertoire" } },
+    ],
+    slug: 'peru',
+    pageLabel: { zh: '秘鲁', en: 'Peru' },
+    listen: [
+      { zh: '《María Landó》— Susana Baca，Chabuca Granda 写的歌', en: '“María Landó” — Susana Baca singing Chabuca Granda' },
+      { zh: '《Lamento Negro》— 她的第一张专辑，1980 年代在利马录', en: 'Lamento Negro — her first album, cut in Lima in the 1980s' },
+    ],
     // 竖构图人像：缩略图是横的，得把取景点抬到脸上
     coverPos: '50% 18%',
   },

@@ -1610,6 +1610,76 @@ html[lang='zh-TW'] .hero__title {
   color: var(--ink-2) !important;
 }
 
+/* 国家页 → 那一期杂志（反向链接）。中英两行靠 html[lang] 显隐，
+   和首页焦点卡同一套做法：静态 HTML 里两套都在，不靠 JS。 */
+.country-hero__mag {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.7rem;
+  margin-top: clamp(1.2rem, 2.2vw, 1.8rem);
+  padding: 0.55rem 0.95rem 0.6rem;
+  border: 1px solid var(--ai-line, rgba(0,0,0,.12));
+  border-radius: 2px;
+  text-decoration: none;
+  color: var(--ink-2);
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+.country-hero__mag:hover {
+  border-color: var(--region, currentColor);
+  color: var(--ink);
+}
+.country-hero__mag-vol {
+  font-family: var(--f-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.country-hero__mag-zh,
+.country-hero__mag-en {
+  font-family: var(--f-serif);
+  font-size: 0.92rem;
+}
+.country-hero__mag-en { display: none; }
+html:not([lang^='zh']) .country-hero__mag-zh { display: none; }
+html:not([lang^='zh']) .country-hero__mag-en { display: inline; }
+
+/* 国家页 → 那一期杂志（反向链接）。中英两行靠 html[lang] 显隐，
+   和首页焦点卡同一套做法：静态 HTML 里两套都在，不靠 JS。 */
+.country-hero__mag {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.7rem;
+  margin-top: clamp(1.2rem, 2.2vw, 1.8rem);
+  padding: 0.55rem 0.95rem 0.6rem;
+  border: 1px solid var(--ai-line, rgba(0,0,0,.12));
+  border-radius: 2px;
+  text-decoration: none;
+  color: var(--ink-2);
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+.country-hero__mag:hover {
+  border-color: var(--region, currentColor);
+  color: var(--ink);
+}
+.country-hero__mag-vol {
+  font-family: var(--f-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.country-hero__mag-zh,
+.country-hero__mag-en {
+  font-family: var(--f-serif);
+  font-size: 0.92rem;
+}
+.country-hero__mag-en { display: none; }
+html:not([lang^='zh']) .country-hero__mag-zh { display: none; }
+html:not([lang^='zh']) .country-hero__mag-en { display: inline; }
+
 .breadcrumb {
   font-size: var(--t--2);
   color: var(--ink-3);
