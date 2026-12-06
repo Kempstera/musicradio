@@ -118,9 +118,14 @@ export const ISSUES: Issue[] = [
     pageLabel: { zh: '俄罗斯', en: 'Russia' },
     extend: { zh: "IMSLP · 鲍罗丁的总谱与分谱，全部进入公共领域", en: "IMSLP · Borodin's scores and parts, all in the public domain", href: 'https://imslp.org/wiki/Category:Borodin,_Aleksandr' },
     station: { zh: 'Radio Orfey（奥尔菲）', en: 'Radio Orfey' },
-    // 正文里四首作品各挂一条「▶ 听」，这里不再重复那四条 ——
-    // 这一栏放的是「同曲异版」：全剧，和另一个指挥的同一段舞曲。
+    // 2026-12-06：原稿正文末尾有一节「延伸聆听与文献索引」，其中「推荐曲目」
+    // 四条并到这一栏（全站统一只留一个「本期收听」），参考文献五条并到 sources。
+    // 前四条是正文提到的那四部作品，后两条是同曲异版：全剧，和另一个指挥的舞曲。
     listen: [
+      { zh: '波罗维茨舞曲（《伊戈尔王》选段）— 捷杰耶夫指挥马林斯基剧院', en: 'Polovtsian Dances from Prince Igor — Gergiev and the Mariinsky', href: 'https://www.bilibili.com/video/BV1fN411g7vz' },
+      { zh: '《在中亚细亚的草原上》— 交响音画，七八分钟', en: 'In the Steppes of Central Asia — a symphonic poem of seven or eight minutes', href: 'https://www.bilibili.com/video/BV1uCjRz8E9n' },
+      { zh: 'D 大调第二弦乐四重奏，第三乐章〈夜曲〉— 大提琴改编版', en: 'String Quartet No. 2 in D major, III. Notturno — cello arrangement', href: 'https://www.bilibili.com/video/BV14FaSzEEZ3' },
+      { zh: 'b 小调第二交响曲（「勇士」）— 康德拉申／阿姆斯特丹皇家音乐厅管弦乐团', en: 'Symphony No. 2 in B minor (“Heroic”) — Kondrashin and the Royal Concertgebouw Orchestra', href: 'https://www.bilibili.com/video/BV1u1SgBTEG1' },
       { zh: '《伊戈尔王》全剧 — 1998 年捷杰耶夫指挥马林斯基，中文字幕，两小时四十分', en: 'Prince Igor in full — Gergiev and the Mariinsky, 1998, with Chinese subtitles', href: 'https://www.bilibili.com/video/BV1fw411N7Rx' },
       { zh: '卡拉扬／柏林爱乐：波罗维茨舞曲（同场还有《天方夜谭》）', en: 'Karajan and the Berlin Philharmonic: the Polovtsian Dances', href: 'https://www.bilibili.com/video/BV1oi4y1s7Wz' },
     ],
