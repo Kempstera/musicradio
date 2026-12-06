@@ -5,12 +5,11 @@
 // 好处是① 切换语言时立刻跟着变，不需要任何事件② 脚本挂掉也不会变成空白。
 // 非中文一律给英文版（专栏目前只有中英两版），所以判据写成「不是 zh 就是英文」。
 //
-// 主图是 2025 年 11 月 22 日公国球场威尔士对新西兰的赛前（Wikimedia Commons，
-// CC BY-SA 4.0，Bearas 摄，署名压在卡片右上角）。这张和正文首图是同一张：
-// 三层红衫看台压满画面、场边双语横幅可读，缩到卡片尺寸仍然认得出来。
+// 主图是列宾 1888 年的鲍罗丁肖像（俄罗斯国家博物馆，公有领域），署名压在卡片右上角。
+// 这张和正文首图是同一张：画中人靠着白柱子、眼睛不看观众 —— 一个心思还在化验台上的人，
+// 正好是这一期的题。原画是竖幅，这里按 2.13:1 裁过，卡片 16:9 靠 object-fit 微裁两侧。
 // 自托管在 public/magazine/：Commons 原站在部分网络下会间歇性超时，首屏主图不能赌它。
-// 宽构图按 2.13:1 裁过，卡片是 16:9，靠 object-fit 微裁两侧。
-const hero = '/magazine/wales-stadium.jpg';
+const hero = '/magazine/borodin-hero.jpg';
 ---
 
 <section class="spot" aria-label="Featured spotlight">
@@ -18,16 +17,16 @@ const hero = '/magazine/wales-stadium.jpg';
     <a class="spot__card spot__card--zh" href="/magazine/issue-14/">
       <img class="spot__img" src={hero} alt="" loading="lazy" decoding="async" />
       <span class="spot__veil" aria-hidden="true"></span>
-      <span class="spot__credit">Bearas · CC BY-SA 4.0</span>
+      <span class="spot__credit">列宾 · 1888</span>
       <span class="spot__content">
         <span class="spot__tag">
           <span class="spot__badge">最新一期</span>
           <span class="spot__series">音乐文化双周刊</span>
-          <span class="spot__vol">特刊 Vol. 14 | 威尔士</span>
+          <span class="spot__vol">Vol. 14 | 俄罗斯 · 圣彼得堡</span>
         </span>
-        <span class="spot__title">煤尘、礼拜堂与三排弦：重读威尔士的「歌之国度」</span>
+        <span class="spot__title">左手烧瓶，右手总谱：「星期天作曲家」鲍罗丁</span>
         <span class="spot__desc">
-          一个丢掉王冠的山地小邦，把声音寄存在礼拜堂的长凳、矿区的排屋，和一只三排弦竖琴里。
+          他在军医学院教化学，靠发烧请假才写得完交响曲；旋律一半来自高加索的血，一半来自中亚的草原。
         </span>
         <span class="spot__foot">
           <span class="spot__cta">
@@ -36,7 +35,7 @@ const hero = '/magazine/wales-stadium.jpg';
               <path d="M5 12h13M12 5l7 7-7 7" />
             </svg>
           </span>
-          <span class="spot__meta">圣诞特刊 · 系列逢双周更新</span>
+          <span class="spot__meta">系列逢双周更新</span>
         </span>
       </span>
     </a>
@@ -44,17 +43,17 @@ const hero = '/magazine/wales-stadium.jpg';
     <a class="spot__card spot__card--en" href="/magazine/issue-14-en/">
       <img class="spot__img" src={hero} alt="" loading="lazy" decoding="async" />
       <span class="spot__veil" aria-hidden="true"></span>
-      <span class="spot__credit">Bearas · CC BY-SA 4.0</span>
+      <span class="spot__credit">列宾 · 1888</span>
       <span class="spot__content">
         <span class="spot__tag">
           <span class="spot__badge">Latest issue</span>
           <span class="spot__series">A Music-Culture Fortnightly</span>
-          <span class="spot__vol">Special issue · Vol. 14 | Wales</span>
+          <span class="spot__vol">Vol. 14 | Russia · Saint Petersburg</span>
         </span>
-        <span class="spot__title">Coal Dust, Chapels and Three Rows of Strings</span>
+        <span class="spot__title">Flask in One Hand, Score in the Other</span>
         <span class="spot__desc">
-          A hill country that lost its crown kept its voice
-          in chapel pews and a triple harp.
+          He taught chemistry, and finished symphonies
+          only when he was ill.
         </span>
         <span class="spot__foot">
           <span class="spot__cta">
@@ -63,7 +62,7 @@ const hero = '/magazine/wales-stadium.jpg';
               <path d="M5 12h13M12 5l7 7-7 7" />
             </svg>
           </span>
-          <span class="spot__meta">Christmas special · series fortnightly</span>
+          <span class="spot__meta">Fortnightly series</span>
         </span>
       </span>
     </a>

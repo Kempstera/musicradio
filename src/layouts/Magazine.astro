@@ -533,8 +533,7 @@ const GF =
       margin-top: 0;
     }
 
-    /* 列表：目前只有对照稿（原稿版）用得上 —— 参考文献与收听指南。
-       常规期正文没有列表，这几条等于空转。 */
+    /* 列表：目前只有对照稿（原稿版）与 Vol.14（鲍罗丁作品清单）用得上。 */
     .mag__body ul,
     .mag__body ol {
       margin: 0 0 1.5rem;
@@ -551,26 +550,98 @@ const GF =
     .mag__body sup a { color: var(--mag-gold-deep); text-decoration: none; }
     .mag__body sup a:hover { text-decoration: underline; }
 
-    /* 列表：目前只有对照稿（原稿版）用得上 —— 参考文献与收听指南。
-       常规期正文没有列表，这几条等于空转。 */
-    .mag__body ul,
-    .mag__body ol {
-      margin: 0 0 1.5rem;
-      padding-left: 1.5rem;
+    /* ── 表格 ─────────────────────────────────────────────────────────────
+       只在 Vol.14「一小撮，但已经强有力」那一节用：五个人、三列，
+       每格都是一句半的话。600px 的正文栏里「沙皇近卫军军官 / 小公务员」
+       会被折成三行，所以表格跟插图一样破栏到 1000px；
+       窄屏不再硬挤，改成横向滚动（外面那层 div 负责，表格自己不动）。 */
+    .mag__tablewrap {
+      margin: clamp(1.4rem, 3.4vw, 2rem) 0 1.6rem;
+      overflow-x: auto;
     }
-    .mag__body li { margin: 0.42rem 0; }
-    .mag__body ol.mag__refs {
-      font-size: 0.86rem;
-      line-height: 1.62;
+    @media (min-width: 900px) {
+      .mag__tablewrap {
+        width: min(1000px, calc(100vw - 2 * var(--gutter)));
+        margin-left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+    .mag__body table {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      line-height: 1.68;
+    }
+    .mag__body th {
+      padding: 0 0.9rem 0.5rem 0;
+      border-bottom: 1px solid var(--mag-rule);
+      font-family: var(--f-mono);
+      font-size: 0.64rem;
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      text-align: left;
+      color: var(--mag-ink-3);
+      white-space: nowrap;
+    }
+    .mag__body td {
+      padding: 0.7rem 0.9rem 0.7rem 0;
+      border-bottom: 1px solid var(--mag-rule-soft);
+      vertical-align: top;
       color: var(--mag-ink-2);
     }
-    .mag__body ol.mag__refs li { margin: 0.62rem 0; overflow-wrap: anywhere; }
-    .mag__body sup { font-size: 0.68em; line-height: 0; }
-    .mag__body sup a { color: var(--mag-gold-deep); text-decoration: none; }
-    .mag__body sup a:hover { text-decoration: underline; }
+    .mag__body td:first-child {
+      color: var(--mag-ink);
+      white-space: nowrap;
+    }
+    .mag__body tr:last-child td { border-bottom: 0; }
 
+    /* ── 文内「▶ 听」─────────────────────────────────────────────────────
+       每首作品后面挂一条，点开就是那首曲子的演奏。做成一条细栏而不是
+       一个按钮：它读起来是这段文字的注，不该在版面上有「操作」的重量。
+       三角和出站箭头都用伪元素 —— 真 SVG 在 flex 里会独立成项，
+       句子折行时会被单独留在上一行行末。 */
+    .mag__cue-row {
+      margin: -0.55rem 0 1.7rem;
+    }
+    .mag__cue {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      max-width: 100%;
+      padding: 0.34rem 0.8rem 0.36rem 0.62rem;
+      border: 1px solid var(--mag-rule);
+      border-left: 2px solid var(--mag-gold);
+      border-radius: 2px;
+      background: #fffefb;
+      font-size: 0.87rem;
+      line-height: 1.6;
+      color: var(--mag-ink-2);
+      text-decoration: none;
+      transition: color var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out),
+        box-shadow var(--dur-3) var(--ease-out);
+    }
+    .mag__cue::before {
+      content: '▶';
+      flex: none;
+      font-size: 0.6em;
+      color: var(--mag-gold-deep);
+      transform: translateY(-0.1em);
+    }
+    .mag__cue::after {
+      content: '↗';
+      flex: none;
+      font-size: 0.8em;
+      color: var(--mag-gold-deep);
+    }
+    .mag__cue:hover {
+      color: var(--mag-gold-deep);
+      border-color: rgba(212, 175, 55, 0.65);
+      border-left-color: var(--mag-gold-deep);
+      box-shadow: 0 12px 26px -22px rgba(90, 74, 30, 0.5);
+    }
     /* ── 文中影片 ─────────────────────────────────────────────────────────
-       不预载 YouTube：先给一条可点的窄栏，点下去才换成 iframe。
+       不预载播放器：先给一条可点的窄栏，点下去才换成 iframe（YouTube 或 B 站）。
        理由是三条：① 文章页不为一支片子背 300KB 的播放器；② 不点就不发
        第三方 cookie；③ 片子将来被下架，坏掉的只是这一条栏，不是整页。 */
     .mag__video {
@@ -1307,20 +1378,30 @@ const GF =
     </div>
   </article>
 
-  {/* 文中影片：只有 .mag__video 存在时才动作，其余 26 页空跑一条 querySelectorAll。
-      点开才插 iframe（youtube-nocookie），页面本身不发第三方请求。 */}
+  {/* 文中影片：只有 .mag__video 存在时才动作，其余页空跑一条 querySelectorAll。
+      点开才插 iframe，页面本身不发第三方请求。
+      两个来源：Vol.15（威尔士）用 YouTube 的 nocookie 域，data-yt 给视频 id；
+      Vol.14（鲍罗丁）用 B 站，data-bv 给 BV 号 —— 国内读者点开就能看，不必翻墙。
+      同一支栏只认一个属性，先看 data-bv。 */}
   <script>
     document.querySelectorAll('.mag__video').forEach((box) => {
       const btn = box.querySelector('button');
       if (!btn) return;
       btn.addEventListener('click', () => {
-        const id = box.getAttribute('data-yt');
-        if (!id) return;
+        const bv = box.getAttribute('data-bv');
+        const yt = box.getAttribute('data-yt');
+        let src = '';
+        if (bv) {
+          src = 'https://player.bilibili.com/player.html?bvid=' + bv + '&autoplay=1&high_quality=1&danmaku=0';
+        } else if (yt) {
+          src = 'https://www.youtube-nocookie.com/embed/' + yt + '?autoplay=1&rel=0';
+        }
+        if (!src) return;
         const frame = document.createElement('iframe');
-        frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
-        frame.title = box.getAttribute('data-title') || 'YouTube';
+        frame.src = src;
+        frame.title = box.getAttribute('data-title') || 'Video';
         frame.allow =
-          'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+          'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
         frame.allowFullscreen = true;
         frame.loading = 'lazy';
         frame.referrerPolicy = 'strict-origin-when-cross-origin';

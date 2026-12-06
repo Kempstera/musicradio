@@ -85,10 +85,53 @@ export interface Source {
 
 export const ISSUES: Issue[] = [
   {
+    // Vol.14 鲍罗丁。系列一直以「国家 / 地区」为对象，这一期把对象换成了一个人 ——
+    // 但框架没换：仍旧从土地写起（涅瓦河、军医学院、彼得堡那间紧挨实验室的公寓），
+    // 连作品里的「异域」也是地理给的（中亚草原、波罗维茨营地）。
+    //
+    // 这是常规期：station / slug 都给，文末照旧有「本站可听」；没有题献行、没有歌词块。
+    vol: 'Vol. 14',
+    region: { zh: '俄罗斯 · 圣彼得堡', en: 'Russia · Saint Petersburg' },
+    title: {
+      zh: '左手烧瓶，右手总谱：「星期天作曲家」鲍罗丁',
+      en: 'Flask in One Hand, Score in the Other: Borodin, the Sunday Composer',
+    },
+    blurb: {
+      zh: '他在军医学院教化学，靠发烧请假才写得完交响曲；写下的旋律，一半来自高加索的血，一半来自中亚的草原。',
+      en: 'He taught chemistry, finished symphonies only when he was ill, and wrote melodies half from the Caucasus in his blood and half from the Central Asian steppe.',
+    },
+    href: { zh: '/magazine/issue-14/', en: '/magazine/issue-14-en/' },
+    date: '2026-12-18',
+    read: { zh: '阅读约 16 分钟', en: '16 min read' },
+    cover: '/magazine/borodin-hero.jpg',
+    coverPos: '50% 36%',
+    sources: [
+      { text: { zh: "Serge Dianin，《Borodin》，Robert Lord 英译，牛津大学出版社，1963 年 —— 作者是鲍罗丁实验室助手与养女之子，家里的事与实验室的事都在里面", en: "Serge Dianin, Borodin, trans. Robert Lord (Oxford University Press, 1963) — written by the son of Borodin's laboratory assistant and adopted daughter" }, href: 'https://search.worldcat.org/search?q=ti%3ABorodin%20au%3ADianin' },
+      { text: { zh: "Robert William Oldani，“Borodin, Aleksandr Porfir'yevich”，《Grove Music Online》，牛津大学出版社", en: "Robert William Oldani, “Borodin, Aleksandr Porfir'yevich”, Grove Music Online (Oxford University Press)" }, href: 'https://www.oxfordmusiconline.com' },
+      { text: { zh: "Vladimir Stasov，《Selected Essays on Music》，Florence Jonas 英译，Barrie & Rockliff，1968 年 —— 1867 年那篇造出「强力集团」一词的乐评收在这里", en: "Vladimir Stasov, Selected Essays on Music, trans. Florence Jonas (Barrie & Rockliff, 1968) — includes the 1867 review that coined Moguchaya Kuchka" }, href: 'https://search.worldcat.org/search?q=ti%3ASelected%20Essays%20on%20Music%20au%3AStasov' },
+      { text: { zh: "Richard Taruskin，《Defining Russia Musically》，普林斯顿大学出版社，1997 年", en: "Richard Taruskin, Defining Russia Musically (Princeton University Press, 1997)" }, href: 'https://search.worldcat.org/search?q=ti%3ADefining%20Russia%20Musically' },
+      { text: { zh: "A. Borodin，“Ueber einen neuen Abkömmling des Valerols”，《Berichte der deutschen chemischen Gesellschaft》，1872 年 —— 羟醛缩合的原始报告之一", en: "A. Borodin, “Ueber einen neuen Abkömmling des Valerols”, Berichte der deutschen chemischen Gesellschaft, 1872 — one of the original aldol papers" } },
+      { text: { zh: "俄罗斯国家博物馆 · 列宾《鲍罗丁肖像》（1888）藏品页", en: "The State Russian Museum · Repin's portrait of Borodin (1888)" }, href: 'https://rusmuseum.ru' },
+    ],
+    slug: 'russia',
+    pageLabel: { zh: '俄罗斯', en: 'Russia' },
+    extend: { zh: "IMSLP · 鲍罗丁的总谱与分谱，全部进入公共领域", en: "IMSLP · Borodin's scores and parts, all in the public domain", href: 'https://imslp.org/wiki/Category:Borodin,_Aleksandr' },
+    station: { zh: 'Radio Orfey（奥尔菲）', en: 'Radio Orfey' },
+    // 正文里四首作品各挂一条「▶ 听」，这里不再重复那四条 ——
+    // 这一栏放的是「同曲异版」：全剧，和另一个指挥的同一段舞曲。
+    listen: [
+      { zh: '《伊戈尔王》全剧 — 1998 年捷杰耶夫指挥马林斯基，中文字幕，两小时四十分', en: 'Prince Igor in full — Gergiev and the Mariinsky, 1998, with Chinese subtitles', href: 'https://www.bilibili.com/video/BV1fw411N7Rx' },
+      { zh: '卡拉扬／柏林爱乐：波罗维茨舞曲（同场还有《天方夜谭》）', en: 'Karajan and the Berlin Philharmonic: the Polovtsian Dances', href: 'https://www.bilibili.com/video/BV1oi4y1s7Wz' },
+    ],
+  },
+  {
     // 特刊。这一期以「地区」为题（威尔士），不是国家；版面上多了题献行、文中影片、
     // 双语歌词对照，也去掉了往期每期文末的「现在去挑一个台」。station / slug 都不给，
     // 收听框里就只剩「延伸」那一行出口。
-    vol: 'Vol. 14',
+    //
+    // 日期排在鲍罗丁之后：Vol.14 定在 2026-12-18，这一期顺延到 2027-01-01。
+    // 它还没上线，只是登记在册 —— ISSUES 的顺序按「要发的先后」排，不按日期字符串排。
+    vol: 'Vol. 15',
     region: { zh: '威尔士 · 特刊', en: 'Wales · Special issue' },
     title: {
       zh: '煤尘、礼拜堂与三排弦：重读威尔士的「歌之国度」',
@@ -98,8 +141,8 @@ export const ISSUES: Issue[] = [
       zh: '一个丢掉王冠的山地小邦，把声音寄存在三处：礼拜堂的长凳、矿区的排屋，和一只十六世纪从意大利来的三排弦竖琴。',
       en: 'A hill country that lost its crown kept its voice in chapel pews, valley terraces and a triple harp.',
     },
-    href: { zh: '/magazine/issue-14/', en: '/magazine/issue-14-en/' },
-    date: '2026-12-18',
+    href: { zh: '/magazine/issue-15/', en: '/magazine/issue-15-en/' },
+    date: '2027-01-01',
     read: { zh: '阅读约 15 分钟', en: '15 min read' },
     cover: '/magazine/wales-stadium.jpg',
     coverPos: '50% 45%',
