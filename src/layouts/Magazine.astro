@@ -31,11 +31,6 @@ interface Props {
   issue: string;
   readTime: string;
   /**
-   * 署名。常规期不传，落回「文 / 编辑部」；原稿对照页传原作者自己的署名
-   * （如「文 / Jeff」），因为那一页的正文就是他交来的字，不挂编辑部署名。
-   */
-  byline?: string;
-  /**
    * 与本篇相邻的另一期。放在页眉右上角、语言切换旁边。
    *
    * 为什么要显式传：页眉右上角只有一格位置，放「上一期」还是「最新一期」
@@ -61,7 +56,7 @@ interface Props {
 }
 
 const { title, description, lang, altHref, altLabel, kicker, headline, standfirst, dedication, issue, readTime,
-  issueNav, ogImage, date, noindex, byline } =
+  issueNav, ogImage, date, noindex } =
   Astro.props;
 
 // 这一页是哪一期 —— 用它把「自己」从页脚往期列表里排掉。
@@ -1295,7 +1290,7 @@ const GF =
         )}
         <span>{readTime}</span>
         <i aria-hidden="true"></i>
-        <span>{byline ?? (lang === 'zh' ? '文 / 编辑部' : 'By the editorial desk')}</span>
+        <span>{lang === 'zh' ? '文 / 编辑部' : 'By the editorial desk'}</span>
       </div>
     </header>
 
