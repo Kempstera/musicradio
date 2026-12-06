@@ -2,26 +2,26 @@
 // 原稿版（对照用）：正文逐句照用户提供的 Markdown，只补了配图与影片，不改字。
 // 不登记进 src/lib/issues.ts —— 它不是一期正式期号，是同一期的另一个版本；
 // 所以日期与 noindex 由 props 直接传给版式（见 Magazine.astro 的 date / noindex）。
-// 正式版在 /magazine/issue-15/，两页的 issueNav 互相指路，比对完记得删掉。
+// 正式版（改写版）在 /magazine/issue-14/ —— 这一页只作版本留档，noindex、不进目录、不在页脚出现。
 import Magazine from '../../layouts/Magazine.astro';
 
-const ogImage = '/magazine/og-issue-15.jpg';
+const ogImage = '/magazine/og-issue-14.jpg';
 ---
 
 <Magazine
   title="煤尘、礼拜堂与三排弦：重读威尔士的“歌之国度”"
-  description="按原始 Markdown 全文排出的对照版：从诸侯宫廷到乡绅炉火，从每八天一座礼拜堂到 1905 年那场赛前齐唱。特刊 · Vol. 15 威尔士 · 原稿版。"
+  description="从诸侯宫廷到乡绅炉火，从每八天一座礼拜堂到 1905 年那场赛前齐唱。特刊 · Vol. 14 威尔士 · 原稿留档。"
   lang="zh"
-  altHref="/magazine/issue-15-md-en/"
+  altHref="/magazine/issue-14-alt-en/"
   altLabel="Read in English"
-  kicker="大洲巡礼 · 半月之声 · 圣诞特刊"
-  issue="Vol. 15 | 威尔士 · 原稿版"
+  kicker="大洲巡礼 · 半月之声 · 特刊"
+  issue="Vol. 14 | 威尔士 · 特刊 · 原稿留档"
   headline="煤尘、礼拜堂与三排弦：重读威尔士的“歌之国度”"
   standfirst="从失去王冠的山地小邦，到近七万四千人的无谱和声"
   readTime="阅读约 15 分钟"
-  date="2026-12-05"
+  date="2026-11-22"
   noindex
-  issueNav={{ href: '/magazine/issue-15/', label: '对照：改写版' }}
+  issueNav={{ href: '/magazine/issue-14/', label: '正式版' }}
   ogImage={ogImage}
 >
   <figure class="mag__hero" style="--fig-pos: 50% 45%">

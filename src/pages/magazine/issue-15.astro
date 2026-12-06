@@ -1,190 +1,120 @@
 ---
-// 文案页：版式全部由 layouts/Magazine.astro 承担。期号清单在 src/lib/issues.ts，加一期只改那一处。
-// 页脚（往期列表、落款）由版式自动生成，这里不要写 .mag__endmatter。
-//
-// 特刊（Vol.15 威尔士）：比常规期多三样东西 —— 题献行、文中影片、双语歌词对照。
-// 三块的样式与脚本都在版式里；不传 dedication、页面里没有 .mag__video，其余 26 页不受影响。
-//
-// 版面：全文只用一个 .mag__body，插图 / 影片 / 歌词块都镶在里面（版式对「嵌在正文里」
-// 的那两种块做了收窄处理）。分成多个 .mag__body 的话，每段都会再叠一次 padding-top，
-// 六张图之间会拉开 7rem 的空档。
+// Vol.15 鲍罗丁 —— 正式页。正文是作者交来的原稿（另补了配图、影片与试听链接），
+// 期号、日期、页脚往期都由 src/lib/issues.ts 认领，这里不再传 date / noindex。
+// 改写版留在 /magazine/issue-15-alt/（不登记、不互链），只作版本留档。
 import Magazine from '../../layouts/Magazine.astro';
 
-const hero = '/magazine/wales-stadium.jpg';
-const chapel = '/magazine/wales-chapel.jpg';
-const choir = '/magazine/wales-choir-1925.jpg';
-const nansi = '/magazine/wales-nansi.jpg';
-const match = '/magazine/wales-1905.jpg';
-const tigerbay = '/magazine/wales-tigerbay.jpg';
-const wmc = '/magazine/wales-wmc.jpg';
+const hero = '/magazine/borodin-hero.jpg';
 const ogImage = '/magazine/og-issue-15.jpg';
 ---
 
 <Magazine
-  title="煤尘、礼拜堂与三排弦：重读威尔士的「歌之国度」"
-  description="一个失去王冠的山地小邦，如何在礼拜堂的长凳、矿区的排屋与一只三排弦竖琴里，留下自己的声音。圣诞特刊 · Vol. 15 威尔士。"
+  title="左手烧瓶，右手总谱：“星期天作曲家”鲍罗丁"
+  description="从格鲁吉亚王公的私生子，到军医学院的化学教授，再到〈波罗维茨舞曲〉与「强力集团」：鲍罗丁左手烧瓶、右手总谱的一生。Vol. 15 · 俄罗斯 · 圣彼得堡。"
   lang="zh"
   altHref="/magazine/issue-15-en/"
   altLabel="Read in English"
-  kicker="大洲巡礼 · 半月之声 · 圣诞特刊"
-  issue="Vol. 15 | 威尔士 · 特刊"
-  headline="煤尘、礼拜堂与三排弦"
-  standfirst="从失去王冠的山地小邦，到近七万四千人的无谱和声。"
-  dedication="Nadolig Llawen —— 这一期写给威尔士的朋友们。"
-  readTime="阅读约 15 分钟"
+  kicker="大洲巡礼 · 半月之声"
+  issue="Vol. 15 | 俄罗斯 · 圣彼得堡"
+  headline="左手烧瓶，右手总谱"
+  standfirst="“星期天作曲家”鲍罗丁"
+  readTime="阅读约 12 分钟"
+  byline="文 / Jeff"
   issueNav={{ href: '/magazine/issue-14/', label: '上一期 · Vol. 14' }}
   ogImage={ogImage}
 >
-  <figure class="mag__hero" style="--hero-pos: 50% 45%">
-    <img src={hero} alt="卡迪夫公国球场内，红衫球迷坐满三层看台，场边粉色横幅写着 RESPECT THE KICKER 与 PARCHWCH Y CIGIWR" fetchpriority="high" decoding="async" />
+  <figure class="mag__hero" style="--hero-pos: 50% 40%">
+    <img src={hero} alt="列宾画的鲍罗丁：灰白头发、浓密八字胡，黑色长外套，靠在白色柱子前，目光避开观者" fetchpriority="high" decoding="async" />
     <figcaption>
-      公国球场，2025 年 11 月 22 日威尔士对新西兰 · 摄影 <a href="https://commons.wikimedia.org/wiki/File:2025_Autumn_Nations_Series_Wales_vs_New_Zealand_20251122_163741.jpg" target="_blank" rel="noopener noreferrer">Bearas</a> / <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+      列宾《亚历山大·鲍罗丁肖像》，1888 年，俄罗斯国家博物馆 · 摄影 <a href="https://commons.wikimedia.org/wiki/File:Alexander_Borodin_by_Repin_(1888,_GRM)_03.jpg" target="_blank" rel="noopener noreferrer">shakko</a> / <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
     </figcaption>
   </figure>
-
-  <blockquote>
-    <p>Gwlad, gwlad, pleidiol wyf i'm gwlad.</p>
-    <cite>《我先祖的土地》副歌 · 1856</cite>
-  </blockquote>
-
   <div class="mag__body">
-    <p class="mag__lead">每逢国际橄榄球赛在卡迪夫开哨之前，公国球场（Principality Stadium，2016 年因商业冠名改称，此前十七年一直叫千禧球场）的 73,931 个席位几乎从不空着。在可开合的顶棚下，近七万四千人同时起立，唱国歌《我先祖的土地》（Hen Wlad Fy Nhadau）或圣咏《一颗纯洁的心》（Calon Lân）。外地访客最受触动的往往不是分贝，而是秩序：现场几乎无人看谱，人声转眼便盖过球场乐队；齐唱之中，高低声部在看台之间自然浮现，硬生生把一座现代体育场唱出了大教堂的共鸣。</p>
-    <p>一个总人口三百余万的山地小邦，凭什么赢得「歌之国度」（Gwlad y Gân）这个称号？归因于某种民族声带天赋，未免轻率；把一切推给单一历史事件，又太整齐。威尔士的听觉版图，其实是失去政治中心、语言起落、宗教复兴与煤炭工业几股力量彼此拉锯、层层叠加的结果——每一层都能在声音里找到留下的痕迹。</p>
-
-    <div class="mag__video" data-yt="jxF7GE4tPFQ" data-title="Hen Wlad Fy Nhadau at Principality Stadium">
+    <p class="mag__lead">在古典音乐史上，亚历山大·鲍罗丁（Alexander Borodin，1833–1887）大概是最传奇的“业余玩家”。他写曲子全凭兴致，真正安身立命的主业，是货真价实的顶尖有机化学教授。</p>
+    <h2>一、 离奇的身世与硬核的主业</h2>
+    <p>鲍罗丁的身世颇具传奇色彩。他其实是格鲁吉亚一位老王公的私生子，出生后为了掩人耳目，被登记在王公家一位姓鲍罗丁的农奴名下。高加索皇室的血统赋予了他深邃的五官，也仿佛在他骨子里埋下了对东方异域旋律的天然直觉。</p>
+    <p>不过，年轻时的鲍罗丁并没有打算靠音乐吃饭。他在科学上展现出了惊人的天赋：25 岁拿到医学博士学位，不到 30 岁便成为圣彼得堡军医科学院的化学教授。他在有机化学史上是留过名的人物——1872 年，他与法国化学家武尔茨（Charles-Adolphe Wurtz）几乎同时独立发现了著名的<strong>羟醛缩合反应</strong>（Aldol reaction），还深入研究过醛类聚合。</p>
+    <p>更难得的是，在 19 世纪那个保守的年代，他还是俄国最早大力推动女性接受高等医学教育的先驱之一，在女学生中间极受爱戴。每天泡在烧瓶、试剂和讲台之间，才是他生活的绝对主旋律。</p>
+    <figure class="mag__figure" style="--fig-pos: 50% 50%">
+      <img src="/magazine/borodin-academy.jpg" alt="红砖砌的军医学院主楼，米黄色壁柱与窗框，楼前几棵秋天变黄的树" loading="lazy" decoding="async" />
+      <figcaption>
+        圣彼得堡临床街 5 号，帝国军医学院（今基洛夫军事医学院）· 摄影 <a href="https://commons.wikimedia.org/wiki/File:St._Petersburg._Clinical_Street_5._Imperial_Academy_of_Medical_and_Surgical_(Military_Medical_Kirov)._Clinic_throat,_nose_and_ear_diseases.JPG" target="_blank" rel="noopener noreferrer">Александров</a> / <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>
+      </figcaption>
+    </figure>
+    <h2>二、 “祝你早点感冒！”</h2>
+    <p>既然主业如此繁忙，音乐自然只能见缝插针。鲍罗丁常自嘲自己是“星期天作曲家”——只有周末、放假，或者<strong>生病发烧卧床</strong>时，他才终于能从实验室脱身，安安静静地写几页总谱。</p>
+    <p>这就催生了古典乐坛一段极其可爱的佳话：每次和圈内好友见面，别人寒暄都是祝他“身体健康”，唯独他的音乐朋友们一见到他就笑着说：“祝你早点感冒！”——因为只有发烧请假在家，这位大教授才肯老老实实把写了一半的交响曲给补完。</p>
+    <p>如果说他的工作已经够忙了，那他的私生活更是堪称一团温暖的混乱。鲍罗丁和妻子叶卡捷琳娜感情极好，但夫妻俩都是毫无边界感的大好人。他家就紧挨着化学实验室，常年住满了来借宿的远房亲戚、囊中羞涩的穷学生，外加一大群他们收养的流浪猫。据说客人去他家做客，第一件事往往不是寒暄，而是得先从椅子上把猫抱开，才能找到地方坐下。</p>
+    <p>他人生的谢幕也充满了戏剧性。1887 年，53 岁的鲍罗丁在学院举办的一场化装舞会上，穿着鲜艳的俄国民族服装，正兴高采烈地和大家跳舞聊天，突然毫无征兆地倒地，因主动脉瘤破裂当场去世——把最后一份热情留在了欢声笑语之中。</p>
+    <h2>三、 辽阔、异域与极致的抒情</h2>
+    <p>尽管一生只把作曲当“副业”，产量也寥寥无几，但鲍罗丁的作品几乎首首都是传世精品。他最迷人的本事，是将<strong>俄国史诗的雄浑粗犷</strong>与<strong>中亚东方的异域柔情</strong>水乳交融地揉在了一起。</p>
+    <figure class="mag__figure" style="--fig-pos: 50% 50%">
+      <img src="/magazine/borodin-polovtsian.jpg" alt="罗瑞克为《伊戈尔王》所作的波罗维茨营地布景：橙金色天幕下，一排圆顶帐篷与旗杆" loading="lazy" decoding="async" />
+      <figcaption>
+        尼古拉·罗瑞克，《伊戈尔王》波罗维茨营地布景设计，1913 年，公有领域
+      </figcaption>
+    </figure>
+    <ul>
+      <li><strong>《伊戈尔王》与〈波罗维茨舞曲〉（<em>Polovtsian Dances</em>）</strong>：这部宏大的歌剧他断断续续写了整整 18 年，直到去世也没能写完，最后由挚友里姆斯基-科萨科夫和格拉祖诺夫凭着草稿和记忆帮他补全了配器。剧中的〈波罗维茨舞曲〉堪称古典乐里最抓耳的旋律之一——前半段柔美如梦，后半段野性奔放。几十年后，百老汇音乐剧《命运》（<em>Kismet</em>）直接把这段旋律填词改成了传唱度极高的金曲〈天堂里的陌生人〉（<em>Stranger in Paradise</em>）。 <span class="mag__cue-line"><a class="mag__cue-inline" href="https://www.bilibili.com/video/BV1fN411g7vz" target="_blank" rel="noopener noreferrer" title="捷杰耶夫指挥马林斯基剧院">试听</a></span></li>
+      <li><strong>《在中亚细亚的草原上》（<em>In the Steppes of Central Asia</em>）</strong>：一首只有七八分钟的交响音画，画面感却强到像在看电影。在辽阔无垠的草原背景音中，先是俄罗斯骑兵的号角，接着是东方商队由远及近的驼铃声，两条旋律在乐曲中段奇妙地交织在一起，最后商队又渐渐消失在远方的地平线上。 <span class="mag__cue-line"><a class="mag__cue-inline" href="https://www.bilibili.com/video/BV1uCjRz8E9n" target="_blank" rel="noopener noreferrer" title="交响音画">试听</a></span></li>
+      <li><strong>《D大调第二弦乐四重奏》</strong>：这是鲍罗丁送给妻子结婚二十周年的纪念礼物。其中的第三乐章〈夜曲〉（<em>Nocturne</em>），大提琴一响起来就温柔得让人瞬间融化，至今仍是全球各大古典音乐电台最爱循环播放的经典曲目之一。 <span class="mag__cue-line"><a class="mag__cue-inline" href="https://www.bilibili.com/video/BV14FaSzEEZ3" target="_blank" rel="noopener noreferrer" title="〈夜曲〉大提琴改编">试听</a></span></li>
+      <li><strong>《b小调第二交响曲》（“勇士”交响曲）</strong>：开篇那句极具威慑力的低音齐奏，像极了古代罗斯武士披甲上阵的画面，气势磅礴，也是他交响曲创作的巅峰。 <span class="mag__cue-line"><a class="mag__cue-inline" href="https://www.bilibili.com/video/BV1u1SgBTEG1" target="_blank" rel="noopener noreferrer" title="康德拉申／阿姆斯特丹皇家音乐厅管弦乐团">试听</a></span></li>
+    </ul>
+        <div class="mag__video" data-bv="BV1fN411g7vz" data-title="Polovtsian Dances — Gergiev, Mariinsky Theatre">
       <button class="mag__video-btn" type="button">
         <span class="mag__video-play" aria-hidden="true">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
         </span>
         <span class="mag__video-text">
           <span class="mag__video-kicker">影片 · 先听一遍</span>
-          <span class="mag__video-title">开哨前的《我先祖的土地》：顶棚之下，看台替乐队把旋律接了过去。</span>
-          <span class="mag__video-src">六国赛官方影像 · 点开后从 YouTube 载入</span>
+          <span class="mag__video-title">〈波罗维茨舞曲〉：捷杰耶夫指挥马林斯基剧院。</span>
+          <span class="mag__video-src">哔哩哔哩 · 点开后从 B 站载入</span>
         </span>
       </button>
     </div>
-
-    <h2>一、从诸侯宫廷到乡绅炉火</h2>
-    <p>中世纪尚处独立公国时代的威尔士，宫廷供养着地位尊崇的「诸侯诗人」（Beirdd y Tywysogion）。他们不是单纯的乐人，而是兼任王室史官、谱系学家与政治谏臣，精研一套极度严密的古典格律诗学 cynghanedd——辅音头韵、元音呼应与内部韵律必须精密咬合，通常由乐手另以竖琴或古老的弓弦琴 crwth 伴奏诵唱。</p>
-    <p>1282 年，爱德华一世征服威尔士，末代亲王卢埃林（Llywelyn ap Gruffudd）在基尔梅里战死。诗乐传统却没有随之戛然而止：此后两百余年，失去王室庇护的诗人转由本土乡绅供养，被称为「乡绅诗人」（Beirdd yr Uchelwyr），十四、十五世纪反倒是 cynghanedd 的黄金时代。在凯鲁伊斯（Caerwys），还先后于 1523 年（莫斯廷家族主导）与 1567 年（获伊丽莎白一世特许，翌年 1568 年举行）办过两场为诗人评级、发执照的赛诗会——那是「持证上岗」的吟游诗人。</p>
-    <p>真正的转折在 1535 年与 1542 年。亨利八世先后颁布《威尔士法律法案》，把威尔士并入英格兰的司法与行政体系，规定英语是法庭与公职的唯一合法语言。随着乡绅阶层在都铎时代逐渐英格兰化，旧式的贵族诗乐庇护网慢慢瓦解。到 19 世纪中叶，1847 年那份议会教育调查报告（威尔士史称「蓝皮书叛卖」，Brad y Llyfrau Gleision）进一步把威尔士语说成进步的障碍，而校园里惩罚讲母语学童的木牌「威尔士牌」（Welsh Not）——它出现得比蓝皮书更早——也在集体记忆里与这份报告紧紧绑在一起。</p>
-    <p>失去政治与制度外壳之后，诗歌、歌谣与语言就成了一只便于携带的「精神方舟」：沉进民间，在漫长的拉锯里维系族群的自我辨认。这一层很关键——后面所有的合唱，唱的其实都是这只方舟里的东西。</p>
-
-    <h2>二、礼拜堂、主日学校与煤尘</h2>
-    <p>今天被全世界认作「威尔士之声」的合唱，成形要晚得多，靠的是 18 至 19 世纪先后席卷这片土地的两场巨变：宗教复兴与工业革命。</p>
-    <p>18 世纪 30 年代，循道宗复兴运动（Methodist Revival）在威尔士兴起。豪厄尔·哈里斯（Howell Harris）、丹尼尔·罗兰（Daniel Rowland）与圣诗作者威廉·威廉姆斯·潘蒂克林（William Williams Pantycelyn）用炽热而地道的威尔士语在旷野与村镇布道。这场最初萌发于圣公会内部的革新，历经七十余年酝酿，最终于 1811 年正式独立为加尔文派循道宗。此后半个世纪，威尔士掀起了惊人的建堂潮——19 世纪上半叶，平均每八天就有一座新礼拜堂开门；到 1905 年，仍在使用的礼拜堂有 4,280 座（威尔士古代与历史古迹皇家委员会的普查）。1851 年那次英国唯一一次宗教普查则显示：当天在威尔士做礼拜的人里，约八成属于不从国教派（Nonconformists）。</p>
-
-    <figure class="mag__figure" style="--fig-pos: 50% 55%">
-      <img src={chapel} alt="一座威尔士乡村礼拜堂的内部：木质长凳成排，中央是讲坛与管风琴，墙面素净，天窗透进自然光" loading="lazy" decoding="async" />
+    <h2>外一章：何谓“强力集团”？</h2>
+    <figure class="mag__figure" style="--fig-pos: 50% 32%">
+      <img src="/magazine/borodin-five.jpg" alt="五张黑白肖像横向拼在一起：巴拉基列夫、鲍罗丁、穆索尔斯基、里姆斯基-科萨科夫、居伊" loading="lazy" decoding="async" />
       <figcaption>
-        威尔士乡村礼拜堂的内景，Drws-y-Coed · 摄影 <a href="https://commons.wikimedia.org/wiki/File:Capel_Drws-y-Coed_interior.jpg" target="_blank" rel="noopener noreferrer">Phodgkin</a> / <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>
+        五人团：巴拉基列夫、鲍罗丁、穆索尔斯基、里姆斯基-科萨科夫、居伊 · 肖像均为公有领域，拼接为本刊制作
       </figcaption>
     </figure>
+    <p>聊到鲍罗丁，就绕不开 19 世纪 60 年代活跃在圣彼得堡的那个传奇小圈子——<strong>“强力集团”</strong>（又称“五人团”或“俄罗斯五人组”）。</p>
+    <p>这个听起来像超级英雄组织的名字，其实源自一位乐评家的激情点赞。1867 年，俄国著名的艺术与音乐评论家弗拉基米尔·斯塔索夫（Vladimir Stasov）在听完他们的一场音乐会后，激动地在报刊上写下一句寄语：</p>
+  </div>
 
-    <p>这里要留一个注脚：那个「八成」是在做礼拜的人当中算的，而不从国教派习惯一天赶两三场、圣公会只去一场，所以这个数字很可能高估了非国教派的实际分量。历史学家也提醒，1851 年的威尔士恐怕远没有后世记忆里那样虔诚。但记忆本身也是事实的一部分——对二十世纪的威尔士人来说，礼拜堂就是世界的中心。</p>
-    <p>这场宗教转向对音乐生态的影响是决定性的。不从国教派领袖对酒馆提琴与民间舞蹈抱有清教徒式的警惕，极力压制世俗舞乐；与此同时，他们把精力倾注于赞美诗联唱大会（cymanfa ganu）与主日学校（ysgolion Sul）。在主日学校里，成年矿工与农妇借着风靡一时的「首调唱名法」（Tonic Sol-fa）简谱体系，无需识读五线谱，就能迅速掌握四部和声的视唱。世俗舞乐的出口被收窄之后，民间那股澎湃的音乐能量像被筑坝拦下的河水，大半涌进了合唱的河道。</p>
-    <p>与此同时，工业革命把南威尔士的朗达山谷（Rhondda）变成供应全球蒸汽煤的「世界煤仓」，北威尔士则兴起庞大的板岩矿区。成千上万的劳工家庭挤在狭窄的山谷排屋里。井下作业的生死与共、社区紧密的邻里网络，加上礼拜堂的声乐训练，催生了威尔士最具辨识度的音乐组织——男声合唱团（côr meibion）与煤矿铜管乐队（brass bands）。它们后来成了这个国家的名片，但起点非常具体：一个班组、一条街、一座 chapel。</p>
+  <blockquote>
+    <p>“愿上帝保佑，让我们的斯拉夫客人们永远记住今天，记住这<strong>一小撮、但已然强有力的</strong>（俄语：<em>маленькая, но уже могучая кучка</em>）俄国音乐家身上，蕴藏着何等的诗意、情感、才华与技艺。”</p>
+  </blockquote>
 
-    <figure class="mag__figure" style="--fig-pos: 50% 42%">
-      <img src={choir} alt="1925 年威尔士 Llithfaen 男声合唱团的黑白合影：四、五十位穿深色礼服的男子在教堂门前排成数排" loading="lazy" decoding="async" />
-      <figcaption>
-        Llithfaen 男声合唱团，1925 年全国赛诗会（Pwllheli）一等奖 · 摄影 F. H. May / <a href="https://commons.wikimedia.org/wiki/File:C%C3%B4r_Meibion_Llithfaen,_1925.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> / <a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener noreferrer">Public domain</a>
-      </figcaption>
-    </figure>
-
-    <p>不过，把威尔士想成一块铁板似的「威尔士语礼拜堂社会」也是错的。到 20 世纪初，英格兰与爱尔兰移民大量涌入，南威尔士工业谷地已日益以英语为主；据 2021 年人口普查，今天威尔士有 17.8% 的人能说威尔士语——这是历次普查记录到的最低比例。而本土圣公会牧师同样留下了像 Rhosymedre 这样传世的圣咏曲调。威尔士语唱出的谷地合唱与英语唱出的谷地合唱，同属这片土地的工业与文化记忆。</p>
-
-    <h2>三、声音的肌理</h2>
-    <p>把威尔士传统音乐放到音乐学的显微镜下看，它的纹理比「雄浑大合唱」四个字丰富得多。</p>
-    <p><strong>其一是布道语境里的 hwyl。</strong>在日常威尔士语里，hwyl 不过是「兴致」「心情」（道别说一声 hwyl fawr，就是寻常的「再见」）；但在 19 世纪礼拜堂的布道与声乐美学里，这个原意指「船帆迎风鼓起」的词，衍生出一层几乎无法直译的意味：讲道者在情绪高潮时自然抬高音区、半唱半诵的那种炽热律动，以及合唱中从克制逐步推向排山倒海的集体张力。这种呼吸感，配合四部和声的柱式推进，构成了威尔士合唱最摄人的底色。</p>
-    <p><strong>其二是颇具反讽意味的三排弦竖琴（telyn deires）。</strong>许多人以为它是纯粹的威尔士土产，其实它 16 世纪起源于意大利，17 世纪末才传入威尔士；本地琴师把琴颈改高、共鸣箱加大，又经活跃于伦敦的威尔士琴师推广，18 世纪才赢得「威尔士竖琴」之名。它有三排平行琴弦：外侧两排是自然音阶，中间一排负责半音，无需踏板即可转调。更有意思的是，这门技艺在 19 世纪清教徒压制世俗乐器的浪潮中没有断绝，很大程度上要归功于游走乡间的威尔士罗姆（Romani）琴师家族，以及不肯放下琴弦的酒馆乐手——20 世纪最负盛名的女竖琴家南希·理查兹（Nansi Richards，艺名 Telynores Maldwyn），早年正是向巴拉（Bala）一带的罗姆琴师学的艺。仅此一例，就足以打破「循道宗彻底清扫器乐」的神话。</p>
-
-    <figure class="mag__figure" style="--fig-pos: 30% 50%">
-      <img src={nansi} alt="黑白照片：南希·理查兹坐在一张椅子上弹奏高大的三排弦竖琴，一排听众坐在右侧聆听" loading="lazy" decoding="async" />
-      <figcaption>
-        南希·理查兹（Telynores Maldwyn）在班戈艺术节上弹三排弦竖琴 · 摄影 <a href="https://commons.wikimedia.org/wiki/File:Nansi_Richards,_Telynores_Maldwyn,_playing_the_triple_harp_at_the_Art_Festival,_Bangor_(1503900).jpg" target="_blank" rel="noopener noreferrer">Geoff Charles</a> / <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
-      </figcaption>
-    </figure>
-
-    <p><strong>其三是围绕竖琴长出来的对位声乐。</strong>这在欧洲民谣里相当罕见。较古老、自由的即兴传统叫 canu penillion；20 世纪经赛诗会规范化、由歌者预先编配对位声部的竞技形式则多称 cerdd dant（字面意思是「弦的艺术」）。演出时，竖琴师独自反复弹一首传统主干曲调（cainc）；数小节之后，歌者切入，唱格律严谨的威尔士诗歌——唱的却不是竖琴的旋律，而是一条刻意避开竖琴强拍的独立副旋律；直到全曲最后一个小节，人声与琴声才严丝合缝地同时收束。换句话说，这不是「伴奏」，是两条各自成立、最后才对上的线。</p>
-    <p><strong>其四是调式与语音的加成。</strong>威尔士民歌大量使用多利亚调式、混合利底亚调式、自然小调与五声音阶，气质沉静内敛。威尔士语本身也厚待歌者：饱满的单元音、清脆的舌尖颤音 r，以及那个独特的清边擦音 ll（舌尖抵住上齿龈，气流从舌两侧摩擦而出）——歌词因此兼有流畅的元音线条与清冽的辅音质感。你听到的「威尔士味」，一半在旋律，一半在辅音。</p>
-
-    <h2>四、四幅肖像</h2>
-    <p>与其开一串名人清单，不如透过四组跨越百年的人物与作品，看威尔士音乐的真实面貌。</p>
-
-    <h3>1. 织布工、酒馆琴师，与 1905 年的毛利战舞</h3>
-    <p>1856 年 1 月，南威尔士工业镇庞蒂普里德（Pontypridd），经营朗达河畔毛纺作坊的织布工兼诗人埃文·詹姆斯（Evan James），与平日靠在酒馆弹竖琴谋生、兼顾家族生意的儿子詹姆斯·詹姆斯（James James），一起写出了《我先祖的土地》。词曲先后至今说法不一：家族传说称儿子沿河散步时旋律浮现，回家请父亲填词；1912 年版《英国国家人物传记辞典》则记为父亲先在某个周日夜晚写成三节诗，再由儿子谱曲。唯一的硬证据是一份 1849–1863 年的手稿，上面这首歌清清楚楚标着 1856 年 1 月。一周后，十六岁的 Elizabeth John 在 Maesteg 的 Tabor 教堂前厅第一次把它唱给外人听；当时它叫《朗达河畔》（Glan Rhondda）。</p>
-
-    <div class="mag__lyric">
-      <div class="mag__lyric-inner">
-        <p class="mag__lyric-cy">
-          <span class="mag__lyric-head">威尔士语 · 第一节</span>
-          Mae hen wlad fy nhadau yn annwyl i mi,<br />
-          Gwlad beirdd a chantorion, enwogion o fri;<br />
-          Ei gwrol ryfelwyr, gwladgarwyr tra mâd,<br />
-          Dros ryddid collasant eu gwaed.
-        </p>
-        <p class="mag__lyric-tr">
-          <span class="mag__lyric-head">直译</span>
-          我先祖的古老土地于我何等亲切，<br />
-          诗人和歌者的国度，声名远播的人；<br />
-          它勇敢的战士，它纯良的爱国者，<br />
-          为了自由，他们洒尽了血。
-        </p>
-      </div>
+  <div class="mag__body">
+    <p>其中“<em>могучая кучка</em>”直译过来是“强有力的一小撮”（英文常译作 <em>The Mighty Handful</em>），后来中文世界把它意译成了气势更足的“强力集团”。这个名字妙就妙在反差感上：他们人数很少，而且几乎全是“业余票友”，却爆发出足以撼动欧洲乐坛的惊人能量。</p>
+    <p>他们的目标非常纯粹：<strong>摆脱西欧（尤其是德奥和意大利）古典音乐的模仿与束缚，用俄国民歌、历史传说和东正教圣咏，建立真正属于俄罗斯自己的民族乐派。</strong></p>
+    <p>更不可思议的是，这“一小撮”人里，除了发起人之外，另外四位全是正儿八经有本职工作的“斜杠青年”：</p>
+    <div class="mag__tablewrap">
+      <table>
+        <thead><tr><th>成员</th><th>本职身份</th><th>角色定位与音乐代表作</th></tr></thead>
+        <tbody><tr><td><strong>米利·巴拉基列夫</strong>（Balakirev）</td><td>职业音乐家（唯一科班出身）</td><td>团队灵魂与导师，负责上课、改曲与指引方向；代表作《伊斯拉美》</td></tr><tr><td><strong>亚历山大·鲍罗丁</strong>（Borodin）</td><td>有机化学教授</td><td>五人中旋律天赋最高者；代表作《伊戈尔王》《在中亚细亚的草原上》</td></tr><tr><td><strong>莫杰斯特·穆索尔斯基</strong>（Mussorgsky）</td><td>沙皇近卫军军官 / 小公务员</td><td>性格最狂野、最具天才灵气；代表作《图画展览会》《荒山之夜》</td></tr><tr><td><strong>尼古拉·里姆斯基-科萨科夫</strong>（Rimsky-Korsakov）</td><td>海军军官</td><td>随军舰环球航行时自学作曲，后成配器大师；代表作《天方夜谭》《野蜂飞舞》</td></tr><tr><td><strong>策扎尔·居伊</strong>（Cui）</td><td>陆军工程兵中将、筑城学专家</td><td>团队“嘴替”，专写犀利乐评在报纸上与学院派论战</td></tr></tbody>
+      </table>
     </div>
-
-    <p>半个世纪后的 1905 年 12 月 16 日，所向披靡的新西兰「全黑队」造访卡迪夫武器公园球场，赛前跳起毛利战舞 Haka。在威尔士橄榄球联盟选拔委员汤姆·威廉姆斯（Tom Williams）的提议与《西方邮报》的造势下，威尔士边锋泰迪·摩根（Teddy Morgan）带头领唱，四万七千名观众随之齐声高歌。威尔士队最终以 3:0 爆冷终结了对手的不败纪录——那支「全黑队」整趟巡演只输了这一场。这一幕被广泛视为国际体育赛事赛前奏唱国歌的首例。（有趣的是，彼时威尔士的仪式歌曲仍是《天佑威尔士亲王》，直到 1975 年，威尔士橄榄球界才决定只唱《我先祖的土地》。）1899 年 3 月，歌手 Madge Breese 在伦敦为留声机公司录下这首歌，一分十七秒，是已知最早的威尔士语录音。</p>
-
-    <figure class="mag__figure" style="--fig-pos: 50% 50%">
-      <img src={match} alt="1905 年的新闻照片：卡迪夫武器公园球场的争球，远处是人墙般的观众与城市轮廓" loading="lazy" decoding="async" />
-      <figcaption>
-        1905 年 12 月 16 日，「世纪之战」中场争球 · 摄影 Bowden Brothers / <a href="https://commons.wikimedia.org/wiki/File:Wales_versus_New_Zealand_scrum_1905.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> / <a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener noreferrer">Public domain</a>
-      </figcaption>
-    </figure>
-
-    <h3>2. 炼铁炉走出的教授，与两首工人圣咏</h3>
-    <p>被称为威尔士「第二国歌」的男声合唱名曲《米凡薇》（Myfanwy，诗人理查德·戴维斯作词），1875 年 5 月 28 日首演于西海岸的大学镇阿伯里斯特威斯——不是矿区，而是阿伯里斯特威斯与大学音乐协会的首场音乐会，由作曲家约瑟夫·帕里（Joseph Parry，1841–1903）亲自指挥。曲子首演于宁静的海滨学府，帕里本人的前半生却浸透煤灰：他生于钢铁重镇梅瑟蒂德菲尔一个炼铁工人家，九岁离校下煤矿，十二岁进赛法斯法炼铁厂的搅拌炉，全家 1854 年移民宾夕法尼亚后，他仍在丹维尔（Danville）的铁厂劳作。他靠美裔威尔士人的赛诗会屡夺头奖，由同胞募资送回伦敦皇家音乐学院，1874 年成为阿伯里斯特威斯大学学院的首任音乐教授。</p>
-    <p>同样出自普通劳动者之手的，还有两首传唱全球的圣咏。</p>
-    <p><strong>《朗达山谷》（Cwm Rhondda）。</strong>作者约翰·休斯（1873–1932）是庞蒂普里德大西部煤矿的职员，在矿上做了四十多年。曲调 1905 年先为庞蒂普里德的圣咏大会写成（当时叫《朗达》），现在这个版本完成于 1907 年；1907 年 11 月 1 日，霍普金斯敦的朗德礼拜堂（Capel Rhondda）新管风琴落成，休斯亲自弹琴，这首曲子第一次被唱出来——因为当地英格兰移民工人太多，那天唱的是英文词。后来它配上潘蒂克林 18 世纪圣诗的英译本《引领我，伟大救赎主》，副歌末尾男低音声部铿锵重复的「Bread of Heaven, Bread of Heaven」，不只响彻威尔士的每座球场，也回荡在 2011 年威廉王子的婚礼，以及 1997 年戴安娜王妃与 2002 年王太后的葬礼上。</p>
-    <p><strong>《一颗纯洁的心》（Calon Lân）。</strong>曾在莫里斯顿铁厂与兰多镀锡板厂做工的丹尼尔·詹姆斯（诗名 Gwyrosydd，1847–1920），在离开镀锡板厂、辗转煤田谋生期间，于 1890 年代初写下这首拒绝黄金珍珠、只求纯洁之心的质朴诗篇，1892 年收进他的诗集。曲调出自另一位同名的约翰·休斯——兰多（Landore）的那位，生于 1872 年，从 Dyffryn 钢铁厂的办公室小工一路做到市场经理，自学了六种语言。他应詹姆斯之请谱曲，1899 年前后词曲一同流传开来。两个约翰·休斯，一个写了威尔士最雄壮的圣咏，一个写了最朴素的那首，生前都在钢铁与煤炭的账本之间讨生活。</p>
-
-    <h3>3. 老虎湾与世界舞台</h3>
-    <p>如果把威尔士音乐简化成「礼拜堂里的男矿工」，就错过了这片土地上同样精彩的另一半声景。早在 19 世纪末，音乐剧大师艾弗·诺韦洛的母亲克拉拉·诺韦洛·戴维斯（Clara Novello Davies）就凭她 1883 年创办的「皇家威尔士女子合唱团」蜚声欧美——1893 年芝加哥世博会拿头奖，1900 年又唱到巴黎世博会。而在卡迪夫港区的老虎湾（Tiger Bay / Butetown）——威尔士最古老、也是英国最古老的多族裔海港社区之一——长大的雪莉·贝西（Shirley Bassey，007 电影《金手指》原唱），那把摧枯拉朽的嗓子并非礼拜堂的产物，而是码头爵士、蓝调与工人俱乐部养出来的另一种威尔士声音。</p>
-
-    <figure class="mag__figure" style="--fig-pos: 50% 50%">
-      <img src={tigerbay} alt="老照片：卡迪夫码头区巴特街的街景，转角是书店与事务所的招牌，街心站着一群戴帽子的男人" loading="lazy" decoding="async" />
-      <figcaption>
-        卡迪夫码头区巴特街（Bute Street），约 1900 年 · <a href="https://commons.wikimedia.org/wiki/File:Bute_St,_Docks,_Cardiff_(4641699).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> / <a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener noreferrer">Public domain</a>
-      </figcaption>
-    </figure>
-
-    <p>当代舞台上，低男中音布林·特菲尔（Bryn Terfel）把威尔士民谣与瓦格纳、莫扎特并置在世界顶级歌剧院；曾任威尔士亲王官方竖琴师的卡特琳·芬奇（Catrin Finch），则与塞内加尔科拉琴大师塞库·凯塔（Seckou Keita）合作《Clychau Dibon》（2013），让威尔士竖琴在西非复节奏里重新长出手脚。</p>
-
-    <h3>4. 母语、政治与电吉他</h3>
-    <p>在威尔士，歌很少安分地待在政治之外。民谣歌手、前威尔士民族党（Plaid Cymru）主席达菲德·伊万（Dafydd Iwan）1981 年写成《我们依然在此》（Yma o Hyd），1983 年随「马克森巡演」（Macsen Tour）发行。歌词把威尔士人的存续上溯到公元 383 年罗马统帅马格努斯·马克西穆斯（威尔士传说中的 Macsen Wledig）率军离开不列颠争夺帝位之时，高唱「历经风雨与强权，我们依然在此」。2020 年 1 月，经威尔士独立运动支持者推动，它首次登上英国 iTunes 榜首；2022 年 6 月，威尔士男足时隔 64 年重返世界杯，它又登顶一次，成了跨越党派的国民战歌。</p>
-    <p>更早的 1978 年，杰兰特·贾曼（Geraint Jarman）的乐队出了一张同名专辑《Hen Wlad Fy Nhadau》，里面的国歌用电吉他失真演奏，蓝本是亨德里克斯在伍德斯托克弹《星条旗》。真正按下琴弦的是吉他手蒂奇·格威利姆（Tich Gwilym）——这个细节常被漏掉。一版失真的国歌，在礼拜堂的庄重与摇滚的叛逆之间，架起了一座既顽皮又聪明的桥。</p>
-
-    <h2>五、不列颠的双向奔赴，与跨海相望的凯尔特兄弟</h2>
-    <h3>1. 威尔士与英格兰：不是非黑即白的镜像</h3>
-    <p>人们常把英格兰合唱简化为「牛津剑桥与大教堂晚祷」，把威尔士归为「草根矿工合唱」。这种二分法失之偏颇：英格兰北部同样有根基深厚的劳工合唱协会与煤矿铜管乐队，康沃尔也以男声合唱闻名。更耐人寻味的是双向滋养——19 世纪在威尔士礼拜堂风靡的首调唱名法，是英格兰人萨拉·格洛弗创立、约翰·柯文（John Curwen）推广的；亨德尔的《弥赛亚》在威尔士山谷同样被狂热推崇。反方向，1906 年拉尔夫·沃恩·威廉姆斯主编《英格兰圣诗集》时，收录了 Aberystwyth 等多首威尔士圣咏曲调；1920 年他又以威尔士圣咏写了《三首威尔士圣咏前奏曲》，其中一首的主题 Rhosymedre 出自威尔士圣公会牧师约翰·大卫·爱德华兹之手。1905 年爱德华·埃尔加写《弦乐序奏与快板》，全曲最动人的主题之一——由中提琴独奏的那支「威尔士旋律」——来自他几年前在卡迪根郡海岸散步时，远远听见的合唱声。</p>
-    <p>两者真正显著的制度分野，是威尔士拥有延续至今的国民竞技盛会：威尔士全国赛诗会（National Eisteddfod）。它可上溯到 1176 年卡迪根城堡的诗会，现代体制则确立于 1861 年（首届在阿伯代尔），每年八月换一个地方搭起整座场子。它内部还藏着一次著名的「传统的发明」：1792 年夏至，浪漫主义古物学者约洛·摩根努格（Iolo Morganwg）在伦敦樱草山独自创制了「吟游诗人集会」（Gorsedd）仪式，宣称承袭远古德鲁伊秘传，实则多半出自他的天才想象。这套仪式 1819 年正式并入赛诗会，至今主持每年最重要的两项文学加冕：授予自由格律诗人的「桂冠」（Coron），与授予严格格律 cynghanedd 诗人的「诗椅」（Cadair）——中世纪的宫廷诗艺，就这样以现代形式活到了今天。仪式是发明的，但它早已沉淀成真实的民族仪典。</p>
-
-    <h3>2. 凯尔特兄弟的岔路口：布列塔尼的舞步</h3>
-    <p>在语言与文化谱系上，威尔士与爱尔兰、苏格兰及法国布列塔尼同属凯尔特文化圈（威尔士与布列塔尼同属布立吞语支，爱尔兰与苏格兰高地属盖尔语支）。然而同样深植凯尔特土壤，音乐面貌却大相径庭。苏格兰高地的加尔文派其实同样严厉压制过提琴与风笛，所以单靠「宗教压制」解释不了威尔士为何独擅合唱——真正拉大差距的，是礼拜堂声乐教育、主日学校简谱普及，与南威尔士重工业矿镇高度聚居三者的历史叠加。</p>
-    <p>在爱尔兰，天主教传统与民间社交舞（céilí）、小提琴和爱尔兰风笛（uilleann pipes）长期并存；20 世纪前半叶受移民潮与 1935 年《公共舞厅法案》冲击一度式微，却在乡村厨房与海外侨民社群里顽强存续，并经五六十年代的复兴（Seán Ó Riada、The Chieftains）重新风靡世界——连如今酒馆标配的宝思兰鼓（bodhrán），也是那波复兴里才普及开来的新面孔。</p>
-    <p>隔海相望、与威尔士语言血缘最近的布列塔尼，则是一面格外迷人的镜子。那里没有经历清教徒式的禁舞，传统音乐至今紧紧系在舞者的脚踝上。当地最独特的无伴奏人声形式 kan ha diskan（「唱与对唱」），由两名或多名歌者轮流领唱，后一位必须在上一句最后一个音节切入，让歌声像链条般严丝合缝、永不断气，为整夜不歇的集体圈舞提供催眠般的律动。今日热闹的夜间舞会（fest-noz，已列入联合国非物质文化遗产）同样得益于 1950 年代的复兴，但那种由高亢的双簧木管（bombarde）与高音布列塔尼风笛（biniou kozh）交替领奏、数百人手挽手踏步旋转的场面，恰与威尔士礼拜堂里端坐唱四部和声的庄严气象，构成一动一静的跨海对照。</p>
-    <p>耐人寻味的是，正是布列塔尼点着了威尔士当代器乐民谣的火种：1976 年，威尔士民谣先驱乐队 Ar Log 正是为了赴法国参加洛里昂国际凯尔特音乐节（Festival Interceltique de Lorient）才组建的（乐队名意为「出租」，因为组队时他们确实是被雇去演出的）。他们与同时期的 Plethyn、以及 2006 年成立的当代乐队 Calan 一起，把尘封在旧手稿里的威尔士舞曲、牛角管（pibgorn）与古老弓弦琴（crwth）重新挖出来，让威尔士在守住合唱王冠的同时，接回了与凯尔特兄弟们共享的器乐血脉。</p>
-
-    <h2>结语</h2>
-    <p>今天的威尔士并不缺少气派的现代殿堂：2004 年 11 月 26 日至 28 日启用的威尔士千禧中心（Wales Millennium Centre），以巨大的铜色不锈钢穹顶与双语诗行成为威尔士国家歌剧院的永久驻地，开幕演出里既有雪莉·贝西，也有布林·特菲尔。但比钢梁与板岩更早矗立起来的，是一代代矿工、织布工、罗姆琴师与礼拜堂会众用呼吸搭成的无形纪念碑。当近七万四千人在球场里无需乐谱便唱出滚滚和声时，他们唱的不仅是一支曲调，更是一个小民族穿过千年历史褶皱的生存回响。</p>
-
-    <figure class="mag__figure" style="--fig-pos: 50% 50%">
-      <img src={wmc} alt="夜间，威尔士千禧中心的立面亮起灯光，巨大的字母组成双语诗句 CREU GWIR FEL GWYDR O FFWRNAIS AWEN / IN THESE STONES HORIZONS SING" loading="lazy" decoding="async" />
-      <figcaption>
-        威尔士千禧中心（2004 年启用）立面上的双语诗句，Gwyneth Lewis 撰 · <a href="https://commons.wikimedia.org/wiki/File:Wales_Millennium_Centre_at_Night_(Welsh).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> / <a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener noreferrer">Public domain</a>
-      </figcaption>
-    </figure>
+    <p>当时的俄国乐坛分为泾渭分明的两派：一派是以安东·鲁宾斯坦和柴可夫斯基为代表的“学院派”，主张建立音乐学院、走西欧专业化路线；另一派就是“强力集团”。五人团一度非常瞧不起音乐学院，觉得那些条条框框会把俄国音乐的野性和灵魂给规训没了。</p>
+    <p>也正因如此，这群由化学家、军官和公务员凑起来的“业余玩家”，才写出了那么多色彩浓烈、生猛鲜活、完全不按套路出牌的不朽杰作。</p>
+    <h2>延伸聆听与文献索引</h2>
+    <h3>推荐曲目</h3>
+    <ul>
+      <li><em>Polovtsian Dances</em> from <em>Prince Igor</em>（《伊戈尔王》选段〈波罗维茨舞曲〉） <span class="mag__cue-line"><a class="mag__cue-inline" href="https://www.bilibili.com/video/BV1fN411g7vz" target="_blank" rel="noopener noreferrer" title="捷杰耶夫指挥马林斯基剧院">试听</a></span></li>
+      <li><em>In the Steppes of Central Asia</em>（《在中亚细亚的草原上》） <span class="mag__cue-line"><a class="mag__cue-inline" href="https://www.bilibili.com/video/BV1uCjRz8E9n" target="_blank" rel="noopener noreferrer" title="交响音画">试听</a></span></li>
+      <li>String Quartet No. 2 in D major — III. <em>Notturno</em>（《D大调第二弦乐四重奏》第三乐章〈夜曲〉） <span class="mag__cue-line"><a class="mag__cue-inline" href="https://www.bilibili.com/video/BV14FaSzEEZ3" target="_blank" rel="noopener noreferrer" title="〈夜曲〉大提琴改编">试听</a></span></li>
+      <li>Symphony No. 2 in B minor（《b小调第二交响曲》） <span class="mag__cue-line"><a class="mag__cue-inline" href="https://www.bilibili.com/video/BV1u1SgBTEG1" target="_blank" rel="noopener noreferrer" title="康德拉申／阿姆斯特丹皇家音乐厅管弦乐团">试听</a></span></li>
+    </ul>
+    <h3>参考文献</h3>
+    <ol class="mag__refs">
+      <li><strong>Serge Dianin</strong>, <em>Borodin</em>, trans. Robert Lord (London: Oxford University Press, 1963). ——鲍罗丁最权威的传记之一，作者正是鲍罗丁化学实验室助手兼养女之子，保留了大量珍贵的家庭与实验室轶事。</li>
+      <li><strong>Robert William Oldani</strong>, "Borodin, Aleksandr Porfir'yevich," in <em>Grove Music Online</em> (Oxford University Press).</li>
+      <li><strong>Vladimir Stasov</strong>, <em>Selected Essays on Music</em>, trans. Florence Jonas (London: Barrie & Rockliff, 1968). ——收录了 1867 年首次提出“强力集团”（<em>Moguchaya Kuchka</em>）一词的经典乐评。</li>
+      <li><strong>Richard Taruskin</strong>, <em>Defining Russia Musically: Historical and Hermeneutical Essays</em> (Princeton: Princeton University Press, 1997). ——深入剖析“强力集团”与俄国学院派之争的音乐史名著。</li>
+      <li><strong>A. Borodin</strong>, "Ueber einen neuen Abkömmling des Valerals" & reports on aldehyde condensation (<em>Berichte der deutschen chemischen Gesellschaft</em>, 1872–1873). ——鲍罗丁关于醛类缩合反应（羟醛缩合）的原始化学文献记录。</li>
+    </ol>
   </div>
 
 </Magazine>

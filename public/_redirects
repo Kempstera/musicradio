@@ -36,3 +36,11 @@
 
 # /magazine/ 本身是**目录页**（src/pages/magazine/index.astro），不要再 301 到当期：
 # 那是「没有目录可翻」的权宜之计，期数一多，读者就找不到旧内容了。
+
+# 2026-12-06：两期同时上线并换了号（威尔士 = Vol.14，鲍罗丁 = Vol.15）。
+# 之前做对照的 /magazine/issue-14-md/、/magazine/issue-15-md/ 四个地址不再生成，
+# 直接指到对应的正式页 —— 这两条只是给当时打开过的链接一个着落，不是对外地址。
+/magazine/issue-14-md/     /magazine/issue-15/     302
+/magazine/issue-14-md-en/  /magazine/issue-15-en/  302
+/magazine/issue-15-md/     /magazine/issue-14/     302
+/magazine/issue-15-md-en/  /magazine/issue-14-en/  302

@@ -11,9 +11,10 @@
  *
  * 顺序：**新 → 旧**。第一项就是当期。日期用 ISO，页面上再由页面自己决定怎么显示。
  *
- * 第一批十三期是一次排定、一次上线的（2026-12 一次发完）。日期从最后一期
- * 2026-12-04 往前按双周倒推，全部落在周五。所以这里的 date 是「这一期的日期」，
- * 不全是「那天真的发了」——真实提交时间看 git log。
+ * 日期规则（2026-12-06 修订）：以**今天这一期**为锚，往前按双周（14 天）逐期倒推。
+ * 现在最新是 Vol.15 = 2026-12-06，于是 Vol.01 = 2026-05-24，全部落在周日。
+ * 这里的 date 是「这一期的日期」，不全是「那天真的发了」——真实提交时间看 git log。
+ * 改锚点的时候，Vol.01–13 的日期要跟着一起重排，不要只改最新那一期。
  */
 export interface Issue {
   /** 期号简写，用作 key 与「Vol. 03」这类显示 */
@@ -85,12 +86,12 @@ export interface Source {
 
 export const ISSUES: Issue[] = [
   {
-    // Vol.14 鲍罗丁。系列一直以「国家 / 地区」为对象，这一期把对象换成了一个人 ——
+    // Vol.15 鲍罗丁（最新一期）。系列一直以「国家 / 地区」为对象，这一期把对象换成了一个人 ——
     // 但框架没换：仍旧从土地写起（涅瓦河、军医学院、彼得堡那间紧挨实验室的公寓），
     // 连作品里的「异域」也是地理给的（中亚草原、波罗维茨营地）。
     //
     // 这是常规期：station / slug 都给，文末照旧有「本站可听」；没有题献行、没有歌词块。
-    vol: 'Vol. 14',
+    vol: 'Vol. 15',
     region: { zh: '俄罗斯 · 圣彼得堡', en: 'Russia · Saint Petersburg' },
     title: {
       zh: '左手烧瓶，右手总谱：「星期天作曲家」鲍罗丁',
@@ -100,9 +101,9 @@ export const ISSUES: Issue[] = [
       zh: '他的本职是有机化学教授，交响曲多在假期与病中写成；高加索与中亚的旋律于他不是装饰，而是出身的一部分。',
       en: 'His post was a professorship in chemistry; the symphonies were written in holidays and convalescence, and the Caucasus and the steppe were part of his formation rather than decoration.',
     },
-    href: { zh: '/magazine/issue-14/', en: '/magazine/issue-14-en/' },
-    date: '2026-12-18',
-    read: { zh: '阅读约 16 分钟', en: '16 min read' },
+    href: { zh: '/magazine/issue-15/', en: '/magazine/issue-15-en/' },
+    date: '2026-12-06',
+    read: { zh: '阅读约 12 分钟', en: '12 min read' },
     cover: '/magazine/borodin-hero.jpg',
     coverPos: '50% 36%',
     sources: [
@@ -129,9 +130,9 @@ export const ISSUES: Issue[] = [
     // 双语歌词对照，也去掉了往期每期文末的「现在去挑一个台」。station / slug 都不给，
     // 收听框里就只剩「延伸」那一行出口。
     //
-    // 日期排在鲍罗丁之后：Vol.14 定在 2026-12-18，这一期顺延到 2027-01-01。
-    // 它还没上线，只是登记在册 —— ISSUES 的顺序按「要发的先后」排，不按日期字符串排。
-    vol: 'Vol. 15',
+    // 2026-12-06 两期一起上线：这一期是 Vol.14（日期 2026-11-22），
+    // 鲍罗丁是 Vol.15（2026-12-06）。ISSUES 顺序按「要发的先后」排，不按日期字符串排。
+    vol: 'Vol. 14',
     region: { zh: '威尔士 · 特刊', en: 'Wales · Special issue' },
     title: {
       zh: '煤尘、礼拜堂与三排弦：重读威尔士的「歌之国度」',
@@ -141,8 +142,8 @@ export const ISSUES: Issue[] = [
       zh: '一个丢掉王冠的山地小邦，把声音寄存在三处：礼拜堂的长凳、矿区的排屋，和一只十六世纪从意大利来的三排弦竖琴。',
       en: 'A hill country that lost its crown kept its voice in chapel pews, valley terraces and a triple harp.',
     },
-    href: { zh: '/magazine/issue-15/', en: '/magazine/issue-15-en/' },
-    date: '2027-01-01',
+    href: { zh: '/magazine/issue-14/', en: '/magazine/issue-14-en/' },
+    date: '2026-11-22',
     read: { zh: '阅读约 15 分钟', en: '15 min read' },
     cover: '/magazine/wales-stadium.jpg',
     coverPos: '50% 45%',
@@ -173,7 +174,7 @@ export const ISSUES: Issue[] = [
       en: 'One is an old man singing an epic in four beats. The other is a Sámi song addressed to a person, a wolf, or a lake. Neither uses harmony, because neither ever needed a second voice.',
     },
     href: { zh: '/magazine/issue-13/', en: '/magazine/issue-13-en/' },
-    date: '2026-12-04',
+    date: '2026-11-08',
     read: { zh: '阅读约 10 分钟', en: '10 min read' },
     cover: '/magazine/finland-joik.jpg',
     sources: [
@@ -202,7 +203,7 @@ export const ISSUES: Issue[] = [
       en: 'A century before Buena Vista, people in eastern Cuba were already turning news, love letters and complaints into songs with a small guitar, two drums and a clay jar. The style was son, and it became the country’s sound.',
     },
     href: { zh: '/magazine/issue-12/', en: '/magazine/issue-12-en/' },
-    date: '2026-11-20',
+    date: '2026-10-25',
     read: { zh: '阅读约 10 分钟', en: '10 min read' },
     cover: '/magazine/cuba-trumpet.jpg',
     sources: [
@@ -230,7 +231,7 @@ export const ISSUES: Issue[] = [
       en: 'A despised instrument, a technique that treats melody as percussion, and blind musicians who played door to door in the snow country. In a century, the Tsugaru shamisen walked from the doorstep to the arena.',
     },
     href: { zh: '/magazine/issue-11/', en: '/magazine/issue-11-en/' },
-    date: '2026-11-06',
+    date: '2026-10-11',
     read: { zh: '阅读约 9 分钟', en: '10 min read' },
     cover: '/magazine/japan-tsugaru.jpg',
     sources: [
@@ -258,7 +259,7 @@ export const ISSUES: Issue[] = [
       en: 'One person, one throat, two pitches at once. The other singing of the steppe is slower still — a song of a few lines that can last three minutes. Both are about the same thing: making a sound travel.',
     },
     href: { zh: '/magazine/issue-10/', en: '/magazine/issue-10-en/' },
-    date: '2026-10-23',
+    date: '2026-09-27',
     read: { zh: '阅读约 8 分钟', en: '9 min read' },
     cover: '/magazine/mongolia-throat.jpg',
     sources: [
@@ -285,7 +286,7 @@ export const ISSUES: Issue[] = [
       en: 'Dozens of players, no conductor, no soloist — and it moves like a single body. The secret of gamelan is not the musicians but the instruments: cast as one set of pitches, they cannot be mixed with another.',
     },
     href: { zh: '/magazine/issue-09/', en: '/magazine/issue-09-en/' },
-    date: '2026-10-09',
+    date: '2026-09-13',
     read: { zh: '阅读约 9 分钟', en: '10 min read' },
     cover: '/magazine/indonesia-gongs.jpg',
     sources: [
@@ -313,7 +314,7 @@ export const ISSUES: Issue[] = [
       en: 'Three neighbourhoods in Montevideo talk with three drums. The largest is called the piano, and each district plays it differently — so the drums gather people in and announce who they are at the same time.',
     },
     href: { zh: '/magazine/issue-08/', en: '/magazine/issue-08-en/' },
-    date: '2026-09-25',
+    date: '2026-08-30',
     read: { zh: '阅读约 10 分钟', en: '10 min read' },
     cover: '/magazine/uruguay-llamadas.jpg',
     sources: [
@@ -339,7 +340,7 @@ export const ISSUES: Issue[] = [
       en: 'A style its own country once dismissed as backward was recorded by a Swiss producer, sold to the West, and won a Grammy. The story of Bulgarian women’s singing is really about who gets to define what sounds good.',
     },
     href: { zh: '/magazine/issue-07/', en: '/magazine/issue-07-en/' },
-    date: '2026-09-11',
+    date: '2026-08-16',
     read: { zh: '阅读约 10 分钟', en: '11 min read' },
     cover: '/magazine/bulgaria-choir.jpg',
     sources: [
@@ -367,7 +368,7 @@ export const ISSUES: Issue[] = [
       en: 'Portuguese has a word no other language can carry: saudade. It is not missing someone — it is the shape of the absence itself. Fado turned that into something you can hear.',
     },
     href: { zh: '/magazine/issue-06/', en: '/magazine/issue-06-en/' },
-    date: '2026-08-28',
+    date: '2026-08-02',
     read: { zh: '阅读约 9 分钟', en: '9 min read' },
     cover: '/magazine/portugal-mariza.jpg',
     sources: [
@@ -395,7 +396,7 @@ export const ISSUES: Issue[] = [
       en: 'In West Africa the kora player is not a “musician” but a historian, a diplomat and a mediator — and the job is inherited. From the epic of the Mali Empire to electronic stages in London, one line runs eight centuries.',
     },
     href: { zh: '/magazine/issue-05/', en: '/magazine/issue-05-en/' },
-    date: '2026-08-14',
+    date: '2026-07-19',
     read: { zh: '阅读约 9 分钟', en: '10 min read' },
     cover: '/magazine/mali-toumani.jpg',
     sources: [
@@ -423,7 +424,7 @@ export const ISSUES: Issue[] = [
       en: 'On Ireland’s western seaboard there is a way of singing with no instrument and no harmony — one person, start to finish. It is called sean‑nós: the old way.',
     },
     href: { zh: '/magazine/issue-04/', en: '/magazine/issue-04-en/' },
-    date: '2026-07-31',
+    date: '2026-07-05',
     read: { zh: '阅读约 11 分钟', en: '11 min read' },
     cover: '/magazine/ireland-emigrants-queenstown.jpg',
     sources: [
@@ -452,7 +453,7 @@ export const ISSUES: Issue[] = [
       en: 'In 1977 Voyager 2 left Earth carrying a Georgian drinking song. Three voices, one table, a country of 3.7 million.',
     },
     href: { zh: '/magazine/issue-03/', en: '/magazine/issue-03-en/' },
-    date: '2026-07-17',
+    date: '2026-06-21',
     read: { zh: '阅读约 7 分钟', en: '7 min read' },
     cover: '/magazine/georgia-basiani.jpg',
     sources: [
@@ -481,7 +482,7 @@ export const ISSUES: Issue[] = [
       en: 'Beyond the images of 1984, Ethiopia had a jazz age of its own. Mulatu Astatke folded Latin rhythm and bebop into five notes and called it Ethio-jazz.',
     },
     href: { zh: '/magazine/issue-02/', en: '/magazine/issue-02-en/' },
-    date: '2026-07-03',
+    date: '2026-06-07',
     read: { zh: '阅读约 8 分钟', en: '8 min read' },
     cover: '/magazine/ethiopia-mulatu.jpg',
     sources: [
@@ -510,7 +511,7 @@ export const ISSUES: Issue[] = [
       en: 'When the drums were taken away, the rhythm moved into a wooden box. Start there, and hear Susana Baca sing a forgotten Afro-Peruvian history.',
     },
     href: { zh: '/magazine/issue-01/', en: '/magazine/issue-01-en/' },
-    date: '2026-06-19',
+    date: '2026-05-24',
     read: { zh: '阅读约 7 分钟', en: '10 min read' },
     cover: '/magazine/susana-baca.jpg',
     sources: [

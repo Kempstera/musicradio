@@ -1,0 +1,211 @@
+---
+// 文案页：版式全部由 layouts/Magazine.astro 承担。期号清单在 src/lib/issues.ts，加一期只改那一处。
+// 页脚（往期列表、落款）由版式自动生成，这里不要写 .mag__endmatter。
+//
+// Vol.14 鲍罗丁 —— 系列第一次把对象从「国家 / 地区」换成一个人。框架不动：
+// 仍从土地写起（涅瓦河右岸、临床街、那间挨着实验室的公寓），作品里的「异域」
+// 也仍当地理读（中亚草原、波罗维茨营地）。
+//
+// 语体：按严肃音乐评论的写法 —— 陈述句为主，判断克制，不写熟人腔，不替人物
+// 补写内心与对白；年份、机构、文献优先。凡「据说」一律落到出处（Dianin 传记、
+// 斯塔索夫转述）或明确标为传闻。
+//
+// 版面上的三样东西都在正文里用，不改版式：
+//   ① .mag__video 用 data-bv 嵌 B 站；② .mag__cue 是文内「▶ 听」；
+//   ③ .mag__tablewrap 包住五人表格。
+import Magazine from '../../layouts/Magazine.astro';
+
+const hero = '/magazine/borodin-hero.jpg';
+const academy = '/magazine/borodin-academy.jpg';
+const polovtsian = '/magazine/borodin-polovtsian.jpg';
+const five = '/magazine/borodin-five.jpg';
+const grave = '/magazine/borodin-grave.jpg';
+const ogImage = '/magazine/og-issue-15.jpg';
+---
+
+<Magazine
+  title="左手烧瓶，右手总谱：「星期天作曲家」鲍罗丁"
+  description="他的本职是有机化学教授，作曲只占周末、假日与病中的日子。四部作品、一个五人团体，和一座以乐谱为纹的墓碑。Vol. 15 · 俄罗斯 · 圣彼得堡 · 改写留档。"
+  lang="zh"
+  altHref="/magazine/issue-15-alt-en/"
+  altLabel="Read in English"
+  kicker="大洲巡礼 · 半月之声"
+  issue="Vol. 15 | 俄罗斯 · 圣彼得堡 · 改写留档"
+  headline="左手烧瓶，右手总谱"
+  standfirst="一位在军医学院任教二十五年的化学教授，写下了俄国音乐中中亚色彩最鲜明的几页。"
+  noindex
+  date="2026-12-06"
+  readTime="阅读约 16 分钟"
+  issueNav={{ href: '/magazine/issue-15/', label: '正式版' }}
+  ogImage={ogImage}
+>
+  <figure class="mag__hero" style="--hero-pos: 50% 40%">
+    <img src={hero} alt="列宾画的鲍罗丁：灰白头发、浓密八字胡，黑色长外套，靠在白色柱子前，目光避开观者" fetchpriority="high" decoding="async" />
+    <figcaption>
+      列宾《亚历山大·鲍罗丁肖像》，1888 年，俄罗斯国家博物馆 · 摄影 <a href="https://commons.wikimedia.org/wiki/File:Alexander_Borodin_by_Repin_(1888,_GRM)_03.jpg" target="_blank" rel="noopener noreferrer">shakko</a> / <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+    </figcaption>
+  </figure>
+
+  <div class="mag__body">
+    <p class="mag__lead">1887 年 2 月，圣彼得堡军医学院举行化装舞会。一位身着俄国民族服装的教授在舞厅中倒地，抢救未能成功。死因为主动脉瘤破裂，时年五十三岁。书桌上留着一部未完成的歌剧。</p>
+    <p class="mag__lead">亚历山大·波尔菲里耶维奇·鲍罗丁的本职，是这所学院的有机化学教授。作曲于他并非职业，只占周末、假日，以及因病居家无法授课的日子。</p>
+
+    <h2>一、土地：涅瓦河右岸，一间挨着实验室的公寓</h2>
+    <p>圣彼得堡建在涅瓦河口的沼泽上，河道把城市切成数块。右岸的维堡侧自十九世纪起是军营、医院与学院的区域，街道规整，与冬宫、剧院所在的左岸隔水相望。</p>
+    <p>帝国军医学院位于临床街 5 号。鲍罗丁 1850 年入学，此后四十年基本没有离开这一带：求学、取得学位、出国进修、回校任教、从事实验，最后在学院的舞会上去世。</p>
+    <p>1862 年，彼得堡有两所音乐机构相继成立：安东·鲁宾斯坦创办音乐学院，巴拉基列夫与几位年轻音乐家开办无偿音乐学校。鲍罗丁不属于其中任何一方。他的住所与化学实验室相连，这一格局规定了他此后二十余年的工作条件：作曲只能安排在授课与实验的间隙。</p>
+
+    <h2>二、身世：一个登记在农奴名下的孩子</h2>
+    <p>1833 年 11 月，他生于圣彼得堡。父亲是格鲁吉亚王公卢卡·格迪亚诺夫，时年六十二岁；母亲是二十五岁的阿芙多季娅·安东诺娃。这层关系无法公开，孩子出生后登记为王公府中农奴波尔菲里·鲍罗丁之子。他的姓氏与父称均由此而来，与血缘无关。</p>
+    <p>格迪亚诺夫 1843 年去世，生前给予孩子自由与一笔款项。此后他由母亲抚养，习法语、德语、意大利语与钢琴；家中并未打算让他以音乐为业。1850 年入军医学院——一所提供住宿与津贴、贫寒子弟得以就读的学校。</p>
+    <p>他的才能在自然科学一侧先行显现。1858 年获医学博士学位，论文题为《砷酸与磷酸的相似性》，题目已属化学而非医学；1859 至 1862 年赴海德堡、巴黎、比萨进修；归国后留校任教，1864 年升任正教授，时年三十岁出头。1872 年，他与法国化学家武尔茨几乎同时报告了后来称为羟醛缩合的反应；关于醛类聚合的研究亦见于教科书。</p>
+    <p>另有一事不为音乐史常提：1872 年学院开设女子医学课程，他是推动者之一，并亲自授课。此举在当时引起的争议，远过于他任何一部作品。</p>
+
+    <figure class="mag__figure" style="--fig-pos: 50% 50%">
+      <img src={academy} alt="红砖砌的军医学院主楼，米黄色壁柱与窗框，楼前几棵秋天变黄的树" loading="lazy" decoding="async" />
+      <figcaption>
+        圣彼得堡临床街 5 号，帝国军医学院（今基洛夫军事医学院）· 摄影 <a href="https://commons.wikimedia.org/wiki/File:St._Petersburg._Clinical_Street_5._Imperial_Academy_of_Medical_and_Surgical_(Military_Medical_Kirov)._Clinic_throat,_nose_and_ear_diseases.JPG" target="_blank" rel="noopener noreferrer">Александров</a> / <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>
+      </figcaption>
+    </figure>
+
+    <h2>三、「祝你早点感冒」</h2>
+    <p>「星期天作曲家」是他自己的说法，并不夸张。学期之内，授课、实验、论文与会议占据大部分时间；作曲只能安排在周末与假期。</p>
+    <p>由此留下一则流传至今的轶事：朋友见面多以健康相祝，而他的音乐界友人则以「希望你早点感冒」相赠。措辞不一，所指相同——唯有卧病在家，他才有整块时间续写未完成的交响曲。</p>
+    <p>巴拉基列夫确曾一再催促。据记载，他到过鲍罗丁家中，抱怨实验室的气味，并当面提醒：你首先是一个音乐家。</p>
+    <p>居所与实验室相邻。据 Dianin 的传记，公寓长期住着投亲的远亲、无力支付房租的学生，以及若干收养的猫；客人入座前须先移开椅上的猫。Dianin 是鲍罗丁实验室助手与养女之子，所记多为家中见闻。</p>
+    <p>妻子叶卡捷琳娜是钢琴家，二人 1863 年结婚。她患肺结核，长年在外地疗养，婚姻的大部分时间以书信维持。这段关系持续二十四年，至他去世为止。</p>
+
+    <h2>四、四部作品</h2>
+    <p>作品目录很短：歌剧一部、交响曲三首（完成两首）、弦乐四重奏两部、交响音画一部、歌曲十余首，另有若干室内乐。以十九世纪作曲家的产量衡量，这个数字近乎异常。以下四部是其中最常上演的。</p>
+
+    <figure class="mag__figure" style="--fig-pos: 50% 50%">
+      <img src={polovtsian} alt="罗瑞克为《伊戈尔王》所作的波罗维茨营地布景：橙金色天幕下，一排圆顶帐篷与旗杆" loading="lazy" decoding="async" />
+      <figcaption>
+        尼古拉·罗瑞克，《伊戈尔王》波罗维茨营地布景设计，1913 年，公有领域
+      </figcaption>
+    </figure>
+
+    <h3>01 · 《伊戈尔王》与〈波罗维茨舞曲〉</h3>
+    <p>1869 年，巴拉基列夫把《伊戈尔远征记》的题材交给他。这部十二世纪末的史诗，叙述伊戈尔公爵出征失利、为草原民族所擒。鲍罗丁自 1869 年动笔，断续写了十八年，生前未能完成；里姆斯基-科萨科夫与格拉祖诺夫据其草稿续成，1890 年在彼得堡首演。据传序曲由格拉祖诺夫凭记忆重写——他听过鲍罗丁弹奏。</p>
+    <p>第二幕的场景设在波罗维茨营地。可汗康恰克为笼络被俘的伊戈尔，命人歌舞，此即〈波罗维茨舞曲〉。乐曲自女声合唱的一段滑音起，速度渐增，终以急板收束；东方主题与俄罗斯主题在中段正面相遇。</p>
+    <p>这段旋律此后进入更广的流通。1953 年，百老汇音乐剧《天命》（Kismet）取其主题填词为〈天堂里的陌生人〉（Stranger in Paradise）；再往后，体育场、电影预告与广告亦反复引用。</p>
+
+    <div class="mag__video" data-bv="BV1fN411g7vz" data-title="Polovtsian Dances — Gergiev, Mariinsky Theatre">
+      <button class="mag__video-btn" type="button">
+        <span class="mag__video-play" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+        </span>
+        <span class="mag__video-text">
+          <span class="mag__video-kicker">影片 · 先听一遍</span>
+          <span class="mag__video-title">〈波罗维茨舞曲〉：捷杰耶夫指挥马林斯基剧院。</span>
+          <span class="mag__video-src">哔哩哔哩 · 点开后从 B 站载入</span>
+        </span>
+      </button>
+    </div>
+
+    <p class="mag__cue-row"><a class="mag__cue" href="https://www.bilibili.com/video/BV1fw411N7Rx" target="_blank" rel="noopener noreferrer">全剧：1998 年捷杰耶夫版，中文字幕，两小时四十分</a></p>
+
+    <h3>02 · 《在中亚细亚的草原上》</h3>
+    <p>1880 年，亚历山大二世登基二十五周年，彼得堡筹办「俄国历史活画」展，以静止画面配乐。鲍罗丁分得中亚草原一题：一支商队在俄军护送下穿越沙漠。</p>
+    <p>成曲仅七八分钟，却是他配器最经意的一页。英国管先奏商队的东方主题，圆号应以一支俄罗斯民歌；两条旋律在中段以对位叠合，随后商队远去，只余草原。全曲不设高潮，结构依赖距离——由远及近，复由近及远。</p>
+    <p class="mag__cue-row"><a class="mag__cue" href="https://www.bilibili.com/video/BV1uCjRz8E9n" target="_blank" rel="noopener noreferrer">听：交响音画《在中亚细亚的草原上》</a></p>
+
+    <h3>03 · 《D 大调第二弦乐四重奏》第三乐章〈夜曲〉</h3>
+    <p>1881 年，他写这部四重奏赠予妻子。是年距二人结婚十八年，距他在海德堡首次向她表明心意二十年。乐谱题「献给我挚爱的卡特琳娜」。</p>
+    <p>第三乐章〈夜曲〉是其中流传最广的一段。它未按惯例交由第一小提琴，而由大提琴在高音区奏出主题：低音乐器被置于女高音的音域，音色明亮而紧张。第一小提琴随后接应，两件乐器交替，其余声部退居背景。</p>
+    <p>这段旋律亦被移植：1946 年有爵士改编〈Spring Magic〉，1953 年成为《天命》中的〈这是我的爱人〉。</p>
+    <p class="mag__cue-row"><a class="mag__cue" href="https://www.bilibili.com/video/BV14FaSzEEZ3" target="_blank" rel="noopener noreferrer">听：〈夜曲〉，大提琴与乐队改编版</a></p>
+
+    <h3>04 · 《b 小调第二交响曲》（「勇士」）</h3>
+    <p>与《伊戈尔王》几乎同时动笔，1869 年开始，1876 年完成，1877 年首演。开篇为低音弦乐的齐奏，粗砺、不加铺垫，主题直接确立。斯塔索夫转述鲍罗丁本人的说明：第一乐章写罗斯武士的聚议，末乐章是古斯里琴声中的宴饮。</p>
+    <p>它的争议亦在于此：主题少经「发展」，多为重复、更换配器与推进音量。对熟悉德奥交响曲的听众，其结构显得松弛。这种松弛是有意的——史诗不依奏鸣曲式的论证逻辑，而以段落并置推进。</p>
+    <p class="mag__cue-row"><a class="mag__cue" href="https://www.bilibili.com/video/BV1u1SgBTEG1" target="_blank" rel="noopener noreferrer">听：康德拉申指挥阿姆斯特丹皇家音乐厅管弦乐团</a></p>
+
+    <p>四部作品有一处共同之处：旋律先立，和声与配器随后，而非相反。听众通常记得旋律，而未必留意其配器。</p>
+
+    <h2>五、声音的肌理：旋律、调式与配器</h2>
+    <p>将鲍罗丁与同时代的俄国作曲家并置，最先分辨出的不是「东方」，而是旋律的形状。他的主题短、方整、易记，一经呈示便少变形：重复多于发展，每次重复更换乐器、调性或伴奏织体。《在中亚细亚的草原上》全曲即两条旋律交替，八分钟由配器变化支撑。</p>
+    <p>其次是调式的处理。他写东方不依赖装饰音，而改动音阶本身：低音持续音不动，旋律在半音与增二度间游移，下声部多用平行五度与八度。这种空阔、非功能性的和声后来被称作「俄罗斯音色」；在他笔下，它更接近一种空间感。</p>
+    <p>第三是配器的取舍。他很少让全奏同时发声。木管成对陈述主题，竖琴与铃鼓点染节奏，弦乐只在需要重量时整块进入。〈波罗维茨舞曲〉最激烈的一段，实际发声的乐器并不多，推进靠节奏与重音。</p>
+    <p>第四是训练之外的部分。他未受音乐学院训练，展开部不依教科书法则，乐句常为五小节或七小节，转调亦少过渡。这些在专业标准下是瑕疵，在听觉上却构成特征。</p>
+    <p>代价同样具体：《伊戈尔王》终未完成。草稿零散，部分段落仅存旋律与低音，其余由友人逐段补写。训练之外既带来风格，也留下缺口。</p>
+
+    <h2>六、一小撮，但已经强有力</h2>
+    <p>论及鲍罗丁，无法回避那个圈子：十九世纪六十年代聚集于圣彼得堡的几位年轻人，后世称「强力集团」或「五人团」。</p>
+    <p>名称出自一篇乐评。1867 年，评论家斯塔索夫在听完他们的音乐会后写道：</p>
+  </div>
+
+  <blockquote>
+    <p>愿上帝保佑，让我们的斯拉夫客人永远记住今天，记住这<strong>一小撮、但已经强有力</strong>的俄国音乐家身上，藏着多少诗意、情感、才华与技艺。</p>
+    <cite>斯塔索夫，1867 年（俄语：маленькая, но уже могучая кучка）</cite>
+  </blockquote>
+
+  <div class="mag__body">
+    <p>「могучая кучка」直译为「强有力的一小撮」，英文常作 The Mighty Handful。中文译作「强力集团」，气势更足，却略去了原文的自谦：人数既少，且几乎没有以音乐为业者。</p>
+    <p>他们的目标明确：不再依德奥与意大利的样式写作，而以民歌、历史传说与东正教圣咏建立本民族的乐派。为此，他们与彼得堡音乐学院一方长期对立：鲁宾斯坦主张先完成技术训练，五人团则认为训练会削平野性。</p>
+    <p>柴可夫斯基的位置较为复杂。他是音乐学院首届毕业生，与巴拉基列夫、鲍罗丁均有往来，对两方的主张各有取舍。这场争论未有胜负，却决定了此后百年「俄国音乐」的内涵。</p>
+
+    <figure class="mag__figure" style="--fig-pos: 50% 32%">
+      <img src={five} alt="五张黑白肖像横向拼在一起：巴拉基列夫、鲍罗丁、穆索尔斯基、里姆斯基-科萨科夫、居伊" loading="lazy" decoding="async" />
+      <figcaption>
+        五人团：巴拉基列夫、鲍罗丁、穆索尔斯基、里姆斯基-科萨科夫、居伊 · 肖像均为公有领域，拼接为本刊制作
+      </figcaption>
+    </figure>
+
+    <div class="mag__tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th>成员</th>
+            <th>本职</th>
+            <th>在这个圈子里的位置</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>巴拉基列夫</td>
+            <td>职业音乐家，五人中唯一科班出身</td>
+            <td>发起人、教师、改稿者；《伊斯拉美》</td>
+          </tr>
+          <tr>
+            <td>鲍罗丁</td>
+            <td>有机化学教授</td>
+            <td>五人中旋律天赋最著；《伊戈尔王》《在中亚细亚的草原上》</td>
+          </tr>
+          <tr>
+            <td>穆索尔斯基</td>
+            <td>近卫军军官，后任文职</td>
+            <td>最不循规蹈矩的一位；《图画展览会》《荒山之夜》</td>
+          </tr>
+          <tr>
+            <td>里姆斯基-科萨科夫</td>
+            <td>海军军官</td>
+            <td>随舰远航期间自学作曲，后以配器著称；《天方夜谭》《野蜂飞舞》</td>
+          </tr>
+          <tr>
+            <td>居伊</td>
+            <td>军事工程学院筑城学教授，官至工程兵将军</td>
+            <td>团体的发言人，在报刊上与学院派论战</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>五人之中，鲍罗丁最少论战色彩。他不写批评文章，亦少参与争执，作品罕有火药气。他的「东方」既非被征服之地，也非舞台布景：父亲是格鲁吉亚人，他本人亦曾在梯弗里斯居住，高加索的旋律于他不是异域装饰，而是出身的一部分。</p>
+
+    <h2>七、今天：一座以乐谱为纹的墓碑</h2>
+    <p>他葬于圣彼得堡季赫温墓地，在亚历山大·涅夫斯基修道院之后。同一园内尚有穆索尔斯基、里姆斯基-科萨科夫、巴拉基列夫与柴可夫斯基——十九世纪俄国音乐的大部分，集中于数百米之内。</p>
+    <p>墓碑为半身铜像，其后一整面金底马赛克以乐谱为纹：谱表、音符、休止符逐行排列，近于手稿。碑上别无铭文。</p>
+
+    <figure class="mag__figure" style="--fig-pos: 50% 40%">
+      <img src={grave} alt="鲍罗丁墓：半身铜像，背后是一整面金底马赛克，以五线谱与音符为纹" loading="lazy" decoding="async" />
+      <figcaption>
+        季赫温墓地，鲍罗丁墓 · 摄影 <a href="https://commons.wikimedia.org/wiki/File:Alexander_Borodin_tomb_full_view,_Tikhvin_Cemetery_St._Peter.jpg" target="_blank" rel="noopener noreferrer">Dolly442</a> / <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>
+      </figcaption>
+    </figure>
+
+    <p>作品仍在流通。1945 年成立的鲍罗丁四重奏团以他命名，第二四重奏是其多次录制的曲目；〈波罗维茨舞曲〉在音乐厅、体育场与百老汇各有其形态；《在中亚细亚的草原上》常作巡演开场，八分钟，无独奏，无需解说。</p>
+    <p>作品不多，却持续上演；未完成者由友人续成；一百三十余年之后，墓碑背面仍是一段乐谱。</p>
+  </div>
+
+</Magazine>
