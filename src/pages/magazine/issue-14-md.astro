@@ -1,0 +1,123 @@
+---
+// 原稿版（对照用）：正文逐句照用户提供的 Markdown，只补了配图与影片，不改字。
+// 不登记进 src/lib/issues.ts —— 它不是一期正式期号，是同一期的另一个版本；
+// 日期与 noindex 由 props 直接传给版式。正式版在 /magazine/issue-14/，
+// 两页的 issueNav 互相指路，比对完可以删掉。
+import Magazine from '../../layouts/Magazine.astro';
+
+const hero = '/magazine/borodin-hero.jpg';
+const ogImage = '/magazine/og-issue-14.jpg';
+---
+
+<Magazine
+  title="左手烧瓶，右手总谱：“星期天作曲家”鲍罗丁"
+  description="按原始 Markdown 全文排出的对照版：从格鲁吉亚王公的私生子，到军医学院的化学教授，再到〈波罗维茨舞曲〉与「强力集团」。Vol. 14 鲍罗丁 · 原稿版。"
+  lang="zh"
+  altHref="/magazine/issue-14-md-en/"
+  altLabel="Read in English"
+  kicker="大洲巡礼 · 半月之声"
+  issue="Vol. 14 | 俄罗斯 · 圣彼得堡 · 原稿版"
+  headline="左手烧瓶，右手总谱：“星期天作曲家”鲍罗丁"
+  standfirst="按原始 Markdown 全文排，只补配图与音视频"
+  readTime="阅读约 12 分钟"
+  byline="文 / Jeff"
+  date="2026-12-18"
+  noindex
+  issueNav={{ href: '/magazine/issue-14/', label: '对照：改写版' }}
+  ogImage={ogImage}
+>
+  <figure class="mag__hero" style="--hero-pos: 50% 40%">
+    <img src={hero} alt="列宾画的鲍罗丁：灰白头发、浓密八字胡，黑色长外套，靠在白色柱子前，目光避开观者" fetchpriority="high" decoding="async" />
+    <figcaption>
+      列宾《亚历山大·鲍罗丁肖像》，1888 年，俄罗斯国家博物馆 · 摄影 <a href="https://commons.wikimedia.org/wiki/File:Alexander_Borodin_by_Repin_(1888,_GRM)_03.jpg" target="_blank" rel="noopener noreferrer">shakko</a> / <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+    </figcaption>
+  </figure>
+  <div class="mag__body">
+    <p class="mag__lead">在古典音乐史上，亚历山大·鲍罗丁（Alexander Borodin，1833–1887）大概是最传奇的“业余玩家”。他写曲子全凭兴致，真正安身立命的主业，是货真价实的顶尖有机化学教授。</p>
+    <h2>一、 离奇的身世与硬核的主业</h2>
+    <p>鲍罗丁的身世颇具传奇色彩。他其实是格鲁吉亚一位老王公的私生子，出生后为了掩人耳目，被登记在王公家一位姓鲍罗丁的农奴名下。高加索皇室的血统赋予了他深邃的五官，也仿佛在他骨子里埋下了对东方异域旋律的天然直觉。</p>
+    <p>不过，年轻时的鲍罗丁并没有打算靠音乐吃饭。他在科学上展现出了惊人的天赋：25 岁拿到医学博士学位，不到 30 岁便成为圣彼得堡军医科学院的化学教授。他在有机化学史上是留过名的人物——1872 年，他与法国化学家武尔茨（Charles-Adolphe Wurtz）几乎同时独立发现了著名的<strong>羟醛缩合反应</strong>（Aldol reaction），还深入研究过醛类聚合。</p>
+    <p>更难得的是，在 19 世纪那个保守的年代，他还是俄国最早大力推动女性接受高等医学教育的先驱之一，在女学生中间极受爱戴。每天泡在烧瓶、试剂和讲台之间，才是他生活的绝对主旋律。</p>
+    <figure class="mag__figure" style="--fig-pos: 50% 50%">
+      <img src="/magazine/borodin-academy.jpg" alt="红砖砌的军医学院主楼，米黄色壁柱与窗框，楼前几棵秋天变黄的树" loading="lazy" decoding="async" />
+      <figcaption>
+        圣彼得堡临床街 5 号，帝国军医学院（今基洛夫军事医学院）· 摄影 <a href="https://commons.wikimedia.org/wiki/File:St._Petersburg._Clinical_Street_5._Imperial_Academy_of_Medical_and_Surgical_(Military_Medical_Kirov)._Clinic_throat,_nose_and_ear_diseases.JPG" target="_blank" rel="noopener noreferrer">Александров</a> / <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>
+      </figcaption>
+    </figure>
+    <h2>二、 “祝你早点感冒！”</h2>
+    <p>既然主业如此繁忙，音乐自然只能见缝插针。鲍罗丁常自嘲自己是“星期天作曲家”——只有周末、放假，或者<strong>生病发烧卧床</strong>时，他才终于能从实验室脱身，安安静静地写几页总谱。</p>
+    <p>这就催生了古典乐坛一段极其可爱的佳话：每次和圈内好友见面，别人寒暄都是祝他“身体健康”，唯独他的音乐朋友们一见到他就笑着说：“祝你早点感冒！”——因为只有发烧请假在家，这位大教授才肯老老实实把写了一半的交响曲给补完。</p>
+    <p>如果说他的工作已经够忙了，那他的私生活更是堪称一团温暖的混乱。鲍罗丁和妻子叶卡捷琳娜感情极好，但夫妻俩都是毫无边界感的大好人。他家就紧挨着化学实验室，常年住满了来借宿的远房亲戚、囊中羞涩的穷学生，外加一大群他们收养的流浪猫。据说客人去他家做客，第一件事往往不是寒暄，而是得先从椅子上把猫抱开，才能找到地方坐下。</p>
+    <p>他人生的谢幕也充满了戏剧性。1887 年，53 岁的鲍罗丁在学院举办的一场化装舞会上，穿着鲜艳的俄国民族服装，正兴高采烈地和大家跳舞聊天，突然毫无征兆地倒地，因主动脉瘤破裂当场去世——把最后一份热情留在了欢声笑语之中。</p>
+    <h2>三、 辽阔、异域与极致的抒情</h2>
+    <p>尽管一生只把作曲当“副业”，产量也寥寥无几，但鲍罗丁的作品几乎首首都是传世精品。他最迷人的本事，是将<strong>俄国史诗的雄浑粗犷</strong>与<strong>中亚东方的异域柔情</strong>水乳交融地揉在了一起。</p>
+    <figure class="mag__figure" style="--fig-pos: 50% 50%">
+      <img src="/magazine/borodin-polovtsian.jpg" alt="罗瑞克为《伊戈尔王》所作的波罗维茨营地布景：橙金色天幕下，一排圆顶帐篷与旗杆" loading="lazy" decoding="async" />
+      <figcaption>
+        尼古拉·罗瑞克，《伊戈尔王》波罗维茨营地布景设计，1913 年，公有领域
+      </figcaption>
+    </figure>
+    <ul>
+      <li><strong>《伊戈尔王》与〈波罗维茨舞曲〉（<em>Polovtsian Dances</em>）</strong>：这部宏大的歌剧他断断续续写了整整 18 年，直到去世也没能写完，最后由挚友里姆斯基-科萨科夫和格拉祖诺夫凭着草稿和记忆帮他补全了配器。剧中的〈波罗维茨舞曲〉堪称古典乐里最抓耳的旋律之一——前半段柔美如梦，后半段野性奔放。几十年后，百老汇音乐剧《命运》（<em>Kismet</em>）直接把这段旋律填词改成了传唱度极高的金曲〈天堂里的陌生人〉（<em>Stranger in Paradise</em>）。 <span class="mag__cue-line"><a class="mag__cue-inline" href="https://www.bilibili.com/video/BV1fN411g7vz" target="_blank" rel="noopener noreferrer" title="捷杰耶夫指挥马林斯基剧院">试听</a></span></li>
+      <li><strong>《在中亚细亚的草原上》（<em>In the Steppes of Central Asia</em>）</strong>：一首只有七八分钟的交响音画，画面感却强到像在看电影。在辽阔无垠的草原背景音中，先是俄罗斯骑兵的号角，接着是东方商队由远及近的驼铃声，两条旋律在乐曲中段奇妙地交织在一起，最后商队又渐渐消失在远方的地平线上。 <span class="mag__cue-line"><a class="mag__cue-inline" href="https://www.bilibili.com/video/BV1uCjRz8E9n" target="_blank" rel="noopener noreferrer" title="交响音画">试听</a></span></li>
+      <li><strong>《D大调第二弦乐四重奏》</strong>：这是鲍罗丁送给妻子结婚二十周年的纪念礼物。其中的第三乐章〈夜曲〉（<em>Nocturne</em>），大提琴一响起来就温柔得让人瞬间融化，至今仍是全球各大古典音乐电台最爱循环播放的经典曲目之一。 <span class="mag__cue-line"><a class="mag__cue-inline" href="https://www.bilibili.com/video/BV14FaSzEEZ3" target="_blank" rel="noopener noreferrer" title="〈夜曲〉大提琴改编">试听</a></span></li>
+      <li><strong>《b小调第二交响曲》（“勇士”交响曲）</strong>：开篇那句极具威慑力的低音齐奏，像极了古代罗斯武士披甲上阵的画面，气势磅礴，也是他交响曲创作的巅峰。 <span class="mag__cue-line"><a class="mag__cue-inline" href="https://www.bilibili.com/video/BV1u1SgBTEG1" target="_blank" rel="noopener noreferrer" title="康德拉申／阿姆斯特丹皇家音乐厅管弦乐团">试听</a></span></li>
+    </ul>
+        <div class="mag__video" data-bv="BV1fN411g7vz" data-title="Polovtsian Dances — Gergiev, Mariinsky Theatre">
+      <button class="mag__video-btn" type="button">
+        <span class="mag__video-play" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+        </span>
+        <span class="mag__video-text">
+          <span class="mag__video-kicker">影片 · 先听一遍</span>
+          <span class="mag__video-title">〈波罗维茨舞曲〉：捷杰耶夫指挥马林斯基剧院。</span>
+          <span class="mag__video-src">哔哩哔哩 · 点开后从 B 站载入</span>
+        </span>
+      </button>
+    </div>
+    <h2>外一章：何谓“强力集团”？</h2>
+    <figure class="mag__figure" style="--fig-pos: 50% 32%">
+      <img src="/magazine/borodin-five.jpg" alt="五张黑白肖像横向拼在一起：巴拉基列夫、鲍罗丁、穆索尔斯基、里姆斯基-科萨科夫、居伊" loading="lazy" decoding="async" />
+      <figcaption>
+        五人团：巴拉基列夫、鲍罗丁、穆索尔斯基、里姆斯基-科萨科夫、居伊 · 肖像均为公有领域，拼接为本刊制作
+      </figcaption>
+    </figure>
+    <p>聊到鲍罗丁，就绕不开 19 世纪 60 年代活跃在圣彼得堡的那个传奇小圈子——<strong>“强力集团”</strong>（又称“五人团”或“俄罗斯五人组”）。</p>
+    <p>这个听起来像超级英雄组织的名字，其实源自一位乐评家的激情点赞。1867 年，俄国著名的艺术与音乐评论家弗拉基米尔·斯塔索夫（Vladimir Stasov）在听完他们的一场音乐会后，激动地在报刊上写下一句寄语：</p>
+  </div>
+
+  <blockquote>
+    <p>“愿上帝保佑，让我们的斯拉夫客人们永远记住今天，记住这<strong>一小撮、但已然强有力的</strong>（俄语：<em>маленькая, но уже могучая кучка</em>）俄国音乐家身上，蕴藏着何等的诗意、情感、才华与技艺。”</p>
+  </blockquote>
+
+  <div class="mag__body">
+    <p>其中“<em>могучая кучка</em>”直译过来是“强有力的一小撮”（英文常译作 <em>The Mighty Handful</em>），后来中文世界把它意译成了气势更足的“强力集团”。这个名字妙就妙在反差感上：他们人数很少，而且几乎全是“业余票友”，却爆发出足以撼动欧洲乐坛的惊人能量。</p>
+    <p>他们的目标非常纯粹：<strong>摆脱西欧（尤其是德奥和意大利）古典音乐的模仿与束缚，用俄国民歌、历史传说和东正教圣咏，建立真正属于俄罗斯自己的民族乐派。</strong></p>
+    <p>更不可思议的是，这“一小撮”人里，除了发起人之外，另外四位全是正儿八经有本职工作的“斜杠青年”：</p>
+    <div class="mag__tablewrap">
+      <table>
+        <thead><tr><th>成员</th><th>本职身份</th><th>角色定位与音乐代表作</th></tr></thead>
+        <tbody><tr><td><strong>米利·巴拉基列夫</strong>（Balakirev）</td><td>职业音乐家（唯一科班出身）</td><td>团队灵魂与导师，负责上课、改曲与指引方向；代表作《伊斯拉美》</td></tr><tr><td><strong>亚历山大·鲍罗丁</strong>（Borodin）</td><td>有机化学教授</td><td>五人中旋律天赋最高者；代表作《伊戈尔王》《在中亚细亚的草原上》</td></tr><tr><td><strong>莫杰斯特·穆索尔斯基</strong>（Mussorgsky）</td><td>沙皇近卫军军官 / 小公务员</td><td>性格最狂野、最具天才灵气；代表作《图画展览会》《荒山之夜》</td></tr><tr><td><strong>尼古拉·里姆斯基-科萨科夫</strong>（Rimsky-Korsakov）</td><td>海军军官</td><td>随军舰环球航行时自学作曲，后成配器大师；代表作《天方夜谭》《野蜂飞舞》</td></tr><tr><td><strong>策扎尔·居伊</strong>（Cui）</td><td>陆军工程兵中将、筑城学专家</td><td>团队“嘴替”，专写犀利乐评在报纸上与学院派论战</td></tr></tbody>
+      </table>
+    </div>
+    <p>当时的俄国乐坛分为泾渭分明的两派：一派是以安东·鲁宾斯坦和柴可夫斯基为代表的“学院派”，主张建立音乐学院、走西欧专业化路线；另一派就是“强力集团”。五人团一度非常瞧不起音乐学院，觉得那些条条框框会把俄国音乐的野性和灵魂给规训没了。</p>
+    <p>也正因如此，这群由化学家、军官和公务员凑起来的“业余玩家”，才写出了那么多色彩浓烈、生猛鲜活、完全不按套路出牌的不朽杰作。</p>
+    <h2>延伸聆听与文献索引</h2>
+    <h3>推荐曲目</h3>
+    <ul>
+      <li><em>Polovtsian Dances</em> from <em>Prince Igor</em>（《伊戈尔王》选段〈波罗维茨舞曲〉） <span class="mag__cue-line"><a class="mag__cue-inline" href="https://www.bilibili.com/video/BV1fN411g7vz" target="_blank" rel="noopener noreferrer" title="捷杰耶夫指挥马林斯基剧院">试听</a></span></li>
+      <li><em>In the Steppes of Central Asia</em>（《在中亚细亚的草原上》） <span class="mag__cue-line"><a class="mag__cue-inline" href="https://www.bilibili.com/video/BV1uCjRz8E9n" target="_blank" rel="noopener noreferrer" title="交响音画">试听</a></span></li>
+      <li>String Quartet No. 2 in D major — III. <em>Notturno</em>（《D大调第二弦乐四重奏》第三乐章〈夜曲〉） <span class="mag__cue-line"><a class="mag__cue-inline" href="https://www.bilibili.com/video/BV14FaSzEEZ3" target="_blank" rel="noopener noreferrer" title="〈夜曲〉大提琴改编">试听</a></span></li>
+      <li>Symphony No. 2 in B minor（《b小调第二交响曲》） <span class="mag__cue-line"><a class="mag__cue-inline" href="https://www.bilibili.com/video/BV1u1SgBTEG1" target="_blank" rel="noopener noreferrer" title="康德拉申／阿姆斯特丹皇家音乐厅管弦乐团">试听</a></span></li>
+    </ul>
+    <h3>参考文献</h3>
+    <ol class="mag__refs">
+      <li><strong>Serge Dianin</strong>, <em>Borodin</em>, trans. Robert Lord (London: Oxford University Press, 1963). ——鲍罗丁最权威的传记之一，作者正是鲍罗丁化学实验室助手兼养女之子，保留了大量珍贵的家庭与实验室轶事。</li>
+      <li><strong>Robert William Oldani</strong>, "Borodin, Aleksandr Porfir'yevich," in <em>Grove Music Online</em> (Oxford University Press).</li>
+      <li><strong>Vladimir Stasov</strong>, <em>Selected Essays on Music</em>, trans. Florence Jonas (London: Barrie & Rockliff, 1968). ——收录了 1867 年首次提出“强力集团”（<em>Moguchaya Kuchka</em>）一词的经典乐评。</li>
+      <li><strong>Richard Taruskin</strong>, <em>Defining Russia Musically: Historical and Hermeneutical Essays</em> (Princeton: Princeton University Press, 1997). ——深入剖析“强力集团”与俄国学院派之争的音乐史名著。</li>
+      <li><strong>A. Borodin</strong>, "Ueber einen neuen Abkömmling des Valerals" & reports on aldehyde condensation (<em>Berichte der deutschen chemischen Gesellschaft</em>, 1872–1873). ——鲍罗丁关于醛类缩合反应（羟醛缩合）的原始化学文献记录。</li>
+    </ol>
+  </div>
+
+</Magazine>

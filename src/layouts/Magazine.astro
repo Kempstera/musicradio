@@ -31,6 +31,11 @@ interface Props {
   issue: string;
   readTime: string;
   /**
+   * 署名。常规期不传，落回「文 / 编辑部」；原稿对照页传原作者自己的署名
+   * （如「文 / Jeff」），因为那一页的正文就是他交来的字，不挂编辑部署名。
+   */
+  byline?: string;
+  /**
    * 与本篇相邻的另一期。放在页眉右上角、语言切换旁边。
    *
    * 为什么要显式传：页眉右上角只有一格位置，放「上一期」还是「最新一期」
@@ -56,21 +61,24 @@ interface Props {
 }
 
 const { title, description, lang, altHref, altLabel, kicker, headline, standfirst, dedication, issue, readTime,
-  issueNav, ogImage, date, noindex } =
+  issueNav, ogImage, date, noindex, byline } =
   Astro.props;
 
 // 这一页是哪一期 —— 用它把「自己」从页脚往期列表里排掉。
-// 认不出就当作没有（比如某期还没登记进 lib/issues.ts），那时页脚会列出全部。
+// 两条路认：① 路径能对应上 lib/issues.ts 里的条目；② 对不上时用传入的 issue
+// 里那半截「Vol. 14」去比。为什么要有第二条：原稿对照页（issue-14-md/）不登记
+// 期号，`self` 是 undefined，页脚就会把「这一期自己」也当往期列出来。
+// 页脚落款也只取「Vol. 03」这半截，issue 传进来的是「Vol. 03 | 高加索」。
+const volOnly = issue.split('|')[0].trim();
 const self = issueByPath(Astro.url.pathname);
-const pastIssues = ISSUES.filter((it) => it !== self);
+const selfVol = self?.vol ?? volOnly;
+const pastIssues = ISSUES.filter((it) => it.vol !== selfVol);
 // 页脚只列最近三期，其余收进可展开的「全部往期」。
 // 顺序沿用 ISSUES（新 → 旧），所以 slice(0,3) 永远是系列里最新的三期，
 // 与当前这一期是哪一期无关 —— Vol.01 那页看到的也是 13/12/11。
 const PAST_SHOWN = 3;
 const pastRecent = pastIssues.slice(0, PAST_SHOWN);
 const pastRest = pastIssues.slice(PAST_SHOWN);
-// 页脚落款只要「Vol. 03」这半截，issue 传进来的是「Vol. 03 | 高加索」
-const volOnly = issue.split('|')[0].trim();
 
 // 发表日期按各语言习惯写：中文 2026 年 7 月 31 日，英文 31 July 2026。
 // 日期来自 lib/issues.ts 的声明值（不是 git 首次提交日 —— 十三期是一次发完的，
@@ -559,6 +567,21 @@ const GF =
       margin: clamp(1.4rem, 3.4vw, 2rem) 0 1.6rem;
       overflow-x: auto;
     }
+    /* 窄屏：表格比容器宽，能滑。但「能滑」这件事本身得让人看见 ——
+       否则右边缘那一刀读起来就是「内容被裁了」，而不是「还有一栏」。
+       用一道内阴影压住右边缘。
+       为什么不用 background + background-attachment 那套经典写法（阴影 scroll、
+       遮片 local）：这套写法在 Chromium 里换来的是一层极淡、几乎看不出的一像素
+       过渡 —— 试过两版，屏幕上等于没画。内阴影是画在容器的边框盒上、不随内容
+       滚动，边缘一定看得见，代价只是滑到尽头时阴影还在（无害）。
+       深一点的颜色是因为纸色本身就浅，太淡就白压了。 */
+    @media (max-width: 899px) {
+      .mag__tablewrap {
+        /* 只压右边缘：左边缘没有「被裁掉的内容」，压一道阴影只会把第一列
+           第一个字压暗，属于拿真内容换假提示。 */
+        box-shadow: inset -14px 0 12px -12px rgba(70, 55, 25, 0.3);
+      }
+    }
     @media (min-width: 900px) {
       .mag__tablewrap {
         width: min(1000px, calc(100vw - 2 * var(--gutter)));
@@ -568,7 +591,11 @@ const GF =
     }
     .mag__body table {
       width: 100%;
-      min-width: 520px;
+      /* 窄屏下这张表必须比容器宽，否则三列会被挤成一列一个字
+         （第一列 nowrap 不让折，压力全落在后两列上）。
+         520px 是试出来的下限之上再加一档：曲名一栏能排成一行，
+         后两栏也能断成词组，而不是断成单字。宽出来的部分是横向滚动的。 */
+      min-width: 720px;
       border-collapse: collapse;
       font-size: 0.92rem;
       line-height: 1.68;
@@ -640,6 +667,34 @@ const GF =
       border-left-color: var(--mag-gold-deep);
       box-shadow: 0 12px 26px -22px rgba(90, 74, 30, 0.5);
     }
+
+    /* 原稿版（对照页）专用：推荐曲目 / 作品清单行末的播放链接。
+       做成文字链接而不是 .mag__cue 那颗胶囊 —— 那是一行曲目，不是一枚按钮；
+       挂了胶囊，四行曲子会变成四个按键，把原文的列表读成工具栏。 */
+    .mag__cue-inline {
+      white-space: nowrap;
+      color: var(--mag-gold-deep);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(180, 141, 46, 0.4);
+      padding-bottom: 0.06em;
+    }
+    .mag__cue-inline::before {
+      content: '▶';
+      display: inline-block;
+      font-size: 0.62em;
+      margin-right: 0.34em;
+      transform: translateY(-0.12em);
+    }
+    /* 列表项里的试听链接独占一行。
+       不独占会怎样：曲名长的那几条塞不进行末，链接被挤到下一行只剩一个「▶ 试听」，
+       短的那几条却还挂在行末 —— 同一张清单里一半段尾、一半单独成行，看着像排版事故。
+       统一成一行之后，四条曲子都是「曲名 / 试听」两段，行行对齐。 */
+    .mag__cue-line {
+      display: block;
+      margin-top: 0.34em;
+      line-height: 1.5;
+    }
+    .mag__cue-inline:hover { border-bottom-color: var(--mag-gold-deep); }
     /* ── 文中影片 ─────────────────────────────────────────────────────────
        不预载播放器：先给一条可点的窄栏，点下去才换成 iframe（YouTube 或 B 站）。
        理由是三条：① 文章页不为一支片子背 300KB 的播放器；② 不点就不发
@@ -1240,7 +1295,7 @@ const GF =
         )}
         <span>{readTime}</span>
         <i aria-hidden="true"></i>
-        <span>{lang === 'zh' ? '文 / 编辑部' : 'By the editorial desk'}</span>
+        <span>{byline ?? (lang === 'zh' ? '文 / 编辑部' : 'By the editorial desk')}</span>
       </div>
     </header>
 
