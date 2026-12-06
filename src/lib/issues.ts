@@ -97,8 +97,8 @@ export const ISSUES: Issue[] = [
       en: 'Flask in One Hand, Score in the Other: Borodin, the Sunday Composer',
     },
     blurb: {
-      zh: '他在军医学院教化学，靠发烧请假才写得完交响曲；写下的旋律，一半来自高加索的血，一半来自中亚的草原。',
-      en: 'He taught chemistry, finished symphonies only when he was ill, and wrote melodies half from the Caucasus in his blood and half from the Central Asian steppe.',
+      zh: '他的本职是有机化学教授，交响曲多在假期与病中写成；高加索与中亚的旋律于他不是装饰，而是出身的一部分。',
+      en: 'His post was a professorship in chemistry; the symphonies were written in holidays and convalescence, and the Caucasus and the steppe were part of his formation rather than decoration.',
     },
     href: { zh: '/magazine/issue-14/', en: '/magazine/issue-14-en/' },
     date: '2026-12-18',
