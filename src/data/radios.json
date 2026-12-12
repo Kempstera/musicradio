@@ -1906,7 +1906,7 @@
   },
   {
    "name": "Channel X",
-   "url": "https://shoutcast2.wirelessantwerpen.be/channelx",
+   "url": "https://mediaworks.streamguys1.com/chx_net_icy",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -6027,7 +6027,7 @@
   },
   {
    "name": "RFI Monde",
-   "url": "https://live-reflector.ice.infomaniak.ch/rfimonde-64.mp3",
+   "url": "https://rfiafrique64k.ice.infomaniak.ch/rfimonde-64.mp3",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -18252,7 +18252,7 @@
   },
   {
    "name": "Вести FM",
-   "url": "https://icecast-vgtrk.cdnvideo.ru/vestifm",
+   "url": "https://icecast-vgtrk.cdnvideo.ru/vestifm_aac_32kbps",
    "homepage": "https://smotrim.ru/radiovesti",
    "codec": "MP3",
    "bitrate": 320,
@@ -21954,11 +21954,11 @@
   },
   {
    "name": "RTS Couleur 3",
-   "url": "https://stxt-audiostreaming.akamaized.net/hls/live/2117380/couleur3/master.m3u8",
+   "url": "https://stream.srg-ssr.ch/m/couleur3/mp3_128",
    "homepage": "",
    "codec": "HLS",
    "bitrate": 0,
-   "hls": true,
+   "hls": false,
    "tags": "pop",
    "votes": 0,
    "countrycode": "CH",
@@ -22314,11 +22314,11 @@
   },
   {
    "name": "RTS Option Musique",
-   "url": "https://stxt-audiostreaming.akamaized.net/hls/live/2117380/option-musique/master.m3u8",
+   "url": "https://stream.srg-ssr.ch/srgssr/option-musique/mp3/128",
    "homepage": "",
    "codec": "HLS",
    "bitrate": 0,
-   "hls": true,
+   "hls": false,
    "tags": "pop,folk",
    "votes": 0,
    "countrycode": "CH",
@@ -23110,7 +23110,7 @@
   },
   {
    "name": "Golden Oldies",
-   "url": "http://philae.shoutca.st:8161/;",
+   "url": "https://sonic.magicdragon.nl/8022/stream",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -26119,11 +26119,11 @@
   },
   {
    "name": "Radyo Viva",
-   "url": "https://radyoviva.radyotvonline.net/radyovivaaac",
+   "url": "https://moondigitaledge.radyotvonline.net/radyoviva/playlist.m3u8",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
-   "hls": false,
+   "hls": true,
    "tags": "pop,top40",
    "votes": 0,
    "countrycode": "TR",
@@ -32722,7 +32722,7 @@
   },
   {
    "name": "Comunidad Fan",
-   "url": "https://cdn.instream.audio/:9083/stream",
+   "url": "https://radio02.ferozo.com/proxy/ra02001326?mp=/stream",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -33199,7 +33199,7 @@
   },
   {
    "name": "Radio Flash Back Mix",
-   "url": "https://stm01.streammaximum.com:7953/stream",
+   "url": "https://mc01.streammaximum.com:7005/stream",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -34307,7 +34307,7 @@
   },
   {
    "name": "Maravilla Stereo",
-   "url": "https://r90.letio.com/io/?gs=7282&type=live.m3u8",
+   "url": "https://master.letio.com/io/?gs=7282&type=master.m3u8",
    "homepage": "",
    "codec": "HLS",
    "bitrate": 0,
@@ -35836,7 +35836,7 @@
   },
   {
    "name": "Clásicos FM",
-   "url": "http://cp2.lorini.net:2030/clasicoseltigre",
+   "url": "https://server3.sit-mexico.com:2199/proxy/clasicos?mp=%2Fstream",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -46192,7 +46192,7 @@
   },
   {
    "name": "EASY RADIO KRIBI",
-   "url": "https://stream10.vestaradio.com/EASYRADIO-KRIBI",
+   "url": "https://stream4.vestaradio.com/EASYRADIOKRIBI",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -50395,7 +50395,7 @@
   },
   {
    "name": "Radio DJ Internacional",
-   "url": "https://stream.zeno.fm/0b0wsaymq68uv",
+   "url": "https://stream.zenolive.com/nr952x4w9s5tv",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,

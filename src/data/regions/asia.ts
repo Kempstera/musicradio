@@ -829,7 +829,7 @@ export const asia: Country[] = [
     notableRadios: [
       { name: 'Abu Dhabi FM', genre: '阿拉伯流行', note: '阿布扎比的阿拉伯语音乐电台。', url: 'https://admn-radio-cdn-lb.starzplayarabia.com/out/v1/admn_radio_enc/abudhabi_fm/abudhabi_fm_hls_nd/index.m3u8', hls: true },
       { name: 'Emarat FM', genre: '阿拉伯 / 综合', note: '阿联酋的阿拉伯语综合音乐电台。', url: 'https://admn-radio-cdn-lb.starzplayarabia.com/out/v1/admn_radio_enc/emarat_fm/emarat_fm_hls_nd/index.m3u8', hls: true },
-      { name: 'Radio Mirchi Dubai', genre: '宝莱坞 / 印度流行', note: '迪拜的印度音乐电台。', url: 'https://eu8.fastcast4u.com/proxy/clyedupq/?mp=/1', hls: false },
+      { name: 'Radio Mirchi Dubai', genre: '宝莱坞 / 印度流行', note: '迪拜的印度音乐电台。', url: 'https://eu8.fastcast4u.com/proxy/clyedupq?mp=/1', hls: false },
       { name: 'Big FM 106.2 UAE', genre: '印度 / 亚洲流行', note: '阿联酋的亚洲流行音乐电台。', url: 'https://funasia.streamguys1.com/live4', hls: false },
       { name: 'Abu Dhabi Classic FM', genre: '古典', note: '阿布扎比的古典音乐电台，是海湾地区少数专注古典的频道。' },
     ],
@@ -969,7 +969,7 @@ export const asia: Country[] = [
     ],
     notableRadios: [
       { name: 'Sham FM', genre: '阿拉伯流行', note: '大马士革最受欢迎的阿拉伯语电台。', url: 'https://radioshamfm.grtvstream.com:8400/;', hls: false },
-      { name: 'Farah FM', genre: '阿拉伯流行', note: '叙利亚的阿拉伯流行音乐电台。', url: 'https://radio.farah.fm/', hls: false },
+      { name: 'Farah FM', genre: '阿拉伯流行', note: '叙利亚的阿拉伯流行音乐电台。', url: 'https://radio.farah.fm/stream', hls: false },
       { name: 'Al Karma FM', genre: '阿拉伯 / 综合', note: '叙利亚的阿拉伯音乐电台。', url: 'https://broadcast.shoutstream.co.uk/stream/8112', hls: false },
       { name: 'Syrian Radio', genre: '综合 / 穆瓦沙赫', note: '叙利亚广播，播放穆瓦沙赫与传统阿拉伯音乐。' },
     ],
@@ -1064,7 +1064,7 @@ export const asia: Country[] = [
       { name: 'Galgalatz', genre: '流行 / 当代', note: '以色列最受欢迎的流行音乐电台。', url: 'https://glzicylv01.bynetcdn.com/glglz_mp3', hls: false },
       { name: '88FM', genre: '成人当代 / 爵士', note: '以色列公共广播 KAN 的音乐频道。', url: 'https://29073.live.streamtheworld.com/KAN_88.mp3', hls: false },
       { name: 'KAN Gimel', genre: '希伯来音乐', note: '以色列公共广播的希伯来语音乐频道。', url: 'https://27873.live.streamtheworld.com/KAN_GIMMEL.mp3', hls: false },
-      { name: 'ECO99FM', genre: '流行 / Top 40', note: '以色列的流行音乐电台。', url: 'https://eco-live.mediacast.co.il/99fm_aac', hls: false },
+      { name: 'ECO99FM', genre: '流行 / Top 40', note: '以色列的流行音乐电台。', url: 'https://eco01.livecdn.biz/ecolive/99fm_aac/icecast.audio', hls: false },
       { name: 'Radio 103FM', genre: '音乐 / 综合', note: '特拉维夫的综合性音乐电台。', url: 'https://cdn.cybercdn.live/103FM/Live/icecast.audio', hls: false },
       { name: 'Ze Rock Radio', genre: '摇滚', note: '以色列的摇滚音乐电台。', url: 'https://icecast.live/proxy/zerock/zerock', hls: false },
       { name: 'Kol HaMusica', genre: '古典', note: '以色列广播的古典音乐频道。', url: 'https://playerservices.streamtheworld.com/api/livestream-redirect/KAN_KOL_HAMUSICA.mp3', hls: false },

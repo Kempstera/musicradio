@@ -622,7 +622,7 @@ export const europe1: Country[] = [
       { name: '吉顿·克莱默', nameEn: 'Gidon Kremer', role: '小提琴家', desc: '以深邃的诠释与对现代音乐的推广著称，创办克莱默室内乐团。' },
       { name: '米沙·麦斯基', nameEn: 'Mischa Maisky', role: '大提琴家', desc: '拉脱维亚出生的大提琴大师，罗斯特罗波维奇的学生，演奏充满激情与歌唱性。' },
     ],
-    notableRadios: [{ name: 'Latvijas Radio 3 - Klasika', genre: '古典', note: '拉脱维亚广播的古典频道。', url: 'https://60766ff53d5e6.streamlock.net/liveALR3/mp4:klasika/playlist.m3u8', hls: true }],
+    notableRadios: [{ name: 'Latvijas Radio 3 - Klasika', genre: '古典', note: '拉脱维亚广播的古典频道。', url: 'https://muste.latvijasradio.lv/shoutcast/mp4:lr3a.stream/playlist.m3u8', hls: true }],
   },
   {
     slug: 'lithuania',
