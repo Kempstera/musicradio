@@ -185,7 +185,7 @@ export const americas: Country[] = [
     ],
     notableRadios: [
       { name: 'Radio Beethoven', genre: '古典', note: '圣地亚哥的古典音乐电台。', url: 'https://unlimited5-us.dps.live/beethovenfm/gotardis/audio/now/livestream1.m3u8', hls: true},
-      { name: 'Radio Universidad de Chile', genre: '文化 / 古典', note: '智利大学的文化电台。', url: 'http://streamuchile.teslati.com/liveruch', hls: false },
+      { name: 'Radio Universidad de Chile', genre: '文化 / 古典', note: '智利大学的文化电台。', url: 'https://streamuchile.teslati.com/liveruch', hls: false },
     ],
   },
   {

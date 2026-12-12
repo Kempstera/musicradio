@@ -17336,7 +17336,7 @@
   },
   {
    "name": "Radio Nova Era",
-   "url": "http://centova.radios.pt:9478/;listen.pls",
+   "url": "http://centova.radios.pt:9478/;",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,

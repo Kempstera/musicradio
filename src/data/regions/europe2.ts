@@ -318,7 +318,7 @@ export const europe2: Country[] = [
       { name: '乔治·赞菲尔', nameEn: 'Gheorghe Zamfir', role: '排箫演奏家', desc: '「排箫之王」，把罗马尼亚帕纳长笛带到世界舞台。' },
     ],
     notableRadios: [
-      { name: 'Radio România Muzical', genre: '古典', note: '罗马尼亚广播的古典音乐频道。', url: 'http://stream2.srr.ro:8020/listen.pls', hls: false },
+      { name: 'Radio România Muzical', genre: '古典', note: '罗马尼亚广播的古典音乐频道。', url: 'http://stream2.srr.ro:8020/;', hls: false },
       { name: 'Radio România Cultural', genre: '文化 / 古典', note: '罗马尼亚广播的文化频道。', url: 'https://stream4.srr.ro:8443/romania-cultural', hls: false},
     ],
   },

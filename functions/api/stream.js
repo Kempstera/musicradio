@@ -15,6 +15,27 @@ const ALLOWED = new Set(ALLOWED_URLS);
 // 部分 SHOUTcast 服务端会检测浏览器 UA 并返回 302 → 状态页（HTML）而不是音频流，
 // 播放器 UA 才会拿到 200 + audio/mpeg。
 const UA = 'WinampMPEG/5.09';
+// 少数源站反过来只放行浏览器 UA（或对数据中心 IP 挑 UA），失败时再用它试一次。
+const BROWSER_UA =
+  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36';
+
+async function tryFetch(target, ua) {
+  try {
+    const res = await fetch(target, {
+      headers: { 'User-Agent': ua, Accept: '*/*', 'Icy-MetaData': '0' },
+      redirect: 'follow',
+    });
+    if (!res.ok) return null;
+    const type = res.headers.get('content-type') || 'audio/mpeg';
+    if (/^text\/html/i.test(type)) {
+      try { await res.body?.cancel(); } catch { /* noop */ }
+      return null;
+    }
+    return { res, type };
+  } catch {
+    return null;
+  }
+}
 
 export async function onRequestGet({ request }) {
   const target = new URL(request.url).searchParams.get('u');
@@ -23,37 +44,16 @@ export async function onRequestGet({ request }) {
     return new Response('Forbidden', { status: 403 });
   }
 
-  let upstream;
-  try {
-    upstream = await fetch(target, {
-      headers: {
-        'User-Agent': UA,
-        Accept: '*/*',
-        'Icy-MetaData': '0',
-      },
-      redirect: 'follow',
-    });
-  } catch {
+  const got = (await tryFetch(target, UA)) || (await tryFetch(target, BROWSER_UA));
+  if (!got) {
     return new Response('Upstream unreachable', { status: 502 });
   }
 
-  if (!upstream.ok) {
-    return new Response(`Upstream error ${upstream.status}`, { status: 502 });
-  }
-
-  // 兜底：极少数流在异常情况下会回吐 HTML（状态页 / 拦截页）。
-  // 与其把 HTML 当成音频喂给 <audio>（表现为「一直缓冲」），不如明确失败，
-  // 让前端走它已有的「失联」提示与重试流程。
-  const upstreamType = upstream.headers.get('content-type') || 'audio/mpeg';
-  if (/^text\/html/i.test(upstreamType)) {
-    return new Response('Upstream returned a non-audio page', { status: 502 });
-  }
-
   const headers = new Headers();
-  headers.set('Content-Type', upstreamType);
+  headers.set('Content-Type', got.type);
   headers.set('Cache-Control', 'no-store, no-cache, must-revalidate');
   headers.set('Access-Control-Allow-Origin', '*');
 
   // 直接返回上游响应体，Cloudflare 会流式转发，无需缓冲整个音频。
-  return new Response(upstream.body, { status: 200, headers });
+  return new Response(got.res.body, { status: 200, headers });
 }
