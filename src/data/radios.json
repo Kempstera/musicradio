@@ -434,7 +434,7 @@
   },
   {
    "name": "Radio Hasi Thate",
-   "url": "http://listen.lspublic.com:8000/;stream.mp3",
+   "url": "https://listen.lspublic.com:8000/;stream.mp3",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -2170,7 +2170,7 @@
   },
   {
    "name": "Radio TRL",
-   "url": "http://stream.radiotrl.be:8000/RadioTRL",
+   "url": "https://stream.radiotrl.be/RadioTRL",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -2328,7 +2328,7 @@
   },
   {
    "name": "Radio Mix",
-   "url": "http://stream.rsgmedia.ba/listen/radio_mix/radio.mp3",
+   "url": "https://stream.rsgmedia.ba/listen/radio_mix/radio.mp3",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -2592,7 +2592,7 @@
   },
   {
    "name": "ANTENA Sarajevo",
-   "url": "http://stream.rsgmedia.ba/listen/antena_sarajevo/radio.mp3",
+   "url": "https://stream.rsgmedia.ba/listen/antena_sarajevo/radio.mp3",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -2870,7 +2870,7 @@
   },
   {
    "name": "Radio Viva",
-   "url": "http://stream.radioextra-bg.net:8000/viva-eurodance",
+   "url": "https://stream.radioextra-bg.net/viva-eurodance",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -3314,7 +3314,7 @@
   },
   {
    "name": "Radio 101",
-   "url": "http://live.radio101.hr:9531/;",
+   "url": "https://live.radio101.hr:9531/;",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -5219,7 +5219,7 @@
   },
   {
    "name": "Vikerraadio",
-   "url": "http://icecast.err.ee/vikerraadio.mp3",
+   "url": "https://icecast.err.ee/vikerraadio.mp3",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -5255,7 +5255,7 @@
   },
   {
    "name": "ERR Raadio 2",
-   "url": "http://icecast.err.ee/raadio2.mp3",
+   "url": "https://icecast.err.ee/raadio2.mp3",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -5339,7 +5339,7 @@
   },
   {
    "name": "Klassikaraadio",
-   "url": "http://icecast.err.ee/klassikaraadio.mp3",
+   "url": "https://icecast.err.ee/klassikaraadio.mp3",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -5363,7 +5363,7 @@
   },
   {
    "name": "Raadio Tallinn",
-   "url": "http://icecast.err.ee/raadiotallinn.mp3",
+   "url": "https://icecast.err.ee/raadiotallinn.mp3",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -7085,7 +7085,7 @@
   },
   {
    "name": "WDR 1LIVE",
-   "url": "http://wdr-1live-live.icecastssl.wdr.de/wdr/1live/live/mp3/128/stream.mp3?aggregator=onlineradiobox-com",
+   "url": "https://wdr-1live-live.icecastssl.wdr.de/wdr/1live/live/mp3/128/stream.mp3?aggregator=onlineradiobox-com",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -7397,7 +7397,7 @@
   },
   {
    "name": "104.6 RTL Entdecke neue Musik",
-   "url": "http://stream.104.6rtl.com/entdecke-neue-musik/mp3-192/onlineradiobox/",
+   "url": "https://stream.104.6rtl.com/entdecke-neue-musik/mp3-192/onlineradiobox/",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -7457,7 +7457,7 @@
   },
   {
    "name": "WDR 5",
-   "url": "http://wdr-wdr5-live.icecastssl.wdr.de/wdr/wdr5/live/mp3/128/stream.mp3",
+   "url": "https://wdr-wdr5-live.icecastssl.wdr.de/wdr/wdr5/live/mp3/128/stream.mp3",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -8563,7 +8563,7 @@
   },
   {
    "name": "Radio Art - Greek Art for Kids",
-   "url": "http://air.radioart.com/fGreek_art_for_kids.mp3?dlid=",
+   "url": "https://air.radioart.com/fGreek_art_for_kids.mp3?dlid=",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -11560,7 +11560,7 @@
   },
   {
    "name": "Radio Energy - Russian Radio",
-   "url": "http://radioenergy.lv:9000/;stream.mp3",
+   "url": "https://radioenergy.lv:9000/;stream.mp3",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -11608,7 +11608,7 @@
   },
   {
    "name": "Alise Plus",
-   "url": "http://fm2inet.aliseplus.lv:8000/",
+   "url": "https://fm2inet.aliseplus.lv/",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -11620,7 +11620,7 @@
   },
   {
    "name": "Radio Energy - Hit Music Radio",
-   "url": "http://radioenergy.lv:8000/;stream.mp3",
+   "url": "https://radioenergy.lv:8000/;stream.mp3",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -13738,7 +13738,7 @@
   },
   {
    "name": "Radio Skadar",
-   "url": "http://radioservis.me:8050/radioskadar",
+   "url": "https://radioservis.me:8050/radioskadar",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -14760,7 +14760,7 @@
   },
   {
    "name": "Old Men&#39;s Radio",
-   "url": "http://server-10.stream-server.nl:8140/;",
+   "url": "https://server-10.stream-server.nl:8140/;",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -15482,7 +15482,7 @@
   },
   {
    "name": "Sky Radio",
-   "url": "http://s1.skyradio.com.mk:8002/;?1461419091351.mp3",
+   "url": "https://s1.skyradio.com.mk/;?1461419091351.mp3",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -15976,7 +15976,7 @@
   },
   {
    "name": "Radio Nano",
-   "url": "http://s2.yesstreaming.net:7157/stream",
+   "url": "https://s2.yesstreaming.net:7157/stream",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -16410,7 +16410,7 @@
   },
   {
    "name": "Radio Silesia",
-   "url": "http://s1.slotex.pl:7926/stream/1/;",
+   "url": "https://s1.slotex.pl:7926/stream/1/;",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -16542,7 +16542,7 @@
   },
   {
    "name": "Radio FTB Disco Polo",
-   "url": "http://play.radioftb.net:8022/;",
+   "url": "https://play.radioftb.net:8022/;",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -16626,7 +16626,7 @@
   },
   {
    "name": "Radio Chrzescijanin",
-   "url": "http://s1.slotex.pl:7002/mountpoint",
+   "url": "https://s1.slotex.pl:7002/mountpoint",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -16710,7 +16710,7 @@
   },
   {
    "name": "Slonskie Radio Hitmix",
-   "url": "http://s1.slotex.pl:7294/;",
+   "url": "https://s1.slotex.pl:7294/;",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -17048,7 +17048,7 @@
   },
   {
    "name": "Antena 3",
-   "url": "http://radiocast.rtp.pt/antena380a.mp3",
+   "url": "https://radiocast.rtp.pt/antena380a.mp3",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -17216,7 +17216,7 @@
   },
   {
    "name": "Antena 2 Jazz in",
-   "url": "http://radiocast.rtp.pt/antena2jazzin80a.mp3",
+   "url": "https://radiocast.rtp.pt/antena2jazzin80a.mp3",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -17240,7 +17240,7 @@
   },
   {
    "name": "Antena 1 - Fado",
-   "url": "http://radiocast.rtp.pt/antena1fado80a.mp3",
+   "url": "https://radiocast.rtp.pt/antena1fado80a.mp3",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -17770,7 +17770,7 @@
   },
   {
    "name": "Radio Cafe",
-   "url": "http://live.radiocafe.ro:8048/live.aac",
+   "url": "https://live.radiocafe.ro/live.aac",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -17878,7 +17878,7 @@
   },
   {
    "name": "Radio Pro-B",
-   "url": "http://live.radioprob.ro:8888/stream",
+   "url": "https://live.radioprob.ro:8888/stream",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -18070,7 +18070,7 @@
   },
   {
    "name": "City Rádió",
-   "url": "http://live.city-radio.ro:8800/;stream",
+   "url": "https://live.city-radio.ro:8800/;stream",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -19454,7 +19454,7 @@
   },
   {
    "name": "Fun Radio",
-   "url": "http://stream.funradio.sk:8000/fun128.mp3",
+   "url": "https://stream.funradio.sk:8000/fun128.mp3",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -19574,7 +19574,7 @@
   },
   {
    "name": "897 GOLD",
-   "url": "http://c10.radioboss.fm:8122/stream",
+   "url": "https://c10.radioboss.fm:8122/stream",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -20918,7 +20918,7 @@
   },
   {
    "name": "Loca FM Dub Techno",
-   "url": "http://s02.fjperezdj.com:8066/live",
+   "url": "https://s02.fjperezdj.com:8066/live",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -21532,7 +21532,7 @@
   },
   {
    "name": "Country Rocks Radio",
-   "url": "http://stream.dbmedia.se/crrMP3",
+   "url": "https://stream.dbmedia.se/crrMP3",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -21834,7 +21834,7 @@
   },
   {
    "name": "Radio Swiss Jazz",
-   "url": "http://stream.srg-ssr.ch/m/rsj/mp3_128",
+   "url": "https://stream.srg-ssr.ch/m/rsj/mp3_128",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -21846,7 +21846,7 @@
   },
   {
    "name": "Radio Swiss Classic",
-   "url": "http://stream.srg-ssr.ch/m/rsc_de/aacp_96",
+   "url": "https://stream.srg-ssr.ch/m/rsc_de/aacp_96",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -21870,7 +21870,7 @@
   },
   {
    "name": "Radio Swiss Pop",
-   "url": "http://stream.srg-ssr.ch/m/rsp/mp3_128",
+   "url": "https://stream.srg-ssr.ch/m/rsp/mp3_128",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -22254,7 +22254,7 @@
   },
   {
    "name": "Maxxima Radio",
-   "url": "http://maxxima.mine.nu:8080/maxxima.mp3",
+   "url": "https://maxxima.mine.nu/maxxima.mp3",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -24019,7 +24019,7 @@
   },
   {
    "name": "Fortuna Plus",
-   "url": "http://tv.cdn.xsg.ge/cld9-0386/fortunaplus/index.m3u8",
+   "url": "https://tv.cdn.xsg.ge/cld9-0386/fortunaplus/index.m3u8",
    "homepage": "",
    "codec": "HLS",
    "bitrate": 0,
@@ -24869,7 +24869,7 @@
   },
   {
    "name": "Changsha Music Radio",
-   "url": "http://lhttp.qingting.fm/live/4930/64k.mp3",
+   "url": "https://lhttp.qingting.fm/live/4930/64k.mp3",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -25115,7 +25115,7 @@
   },
   {
    "name": "J1 HITS",
-   "url": "http://jenny.torontocast.com:8056/;",
+   "url": "https://jenny.torontocast.com:8056/;",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -25175,7 +25175,7 @@
   },
   {
    "name": "J1 Gold",
-   "url": "http://jenny.torontocast.com:8062/;",
+   "url": "https://jenny.torontocast.com:8062/;",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -25975,7 +25975,7 @@
   },
   {
    "name": "Radyo Tulu",
-   "url": "http://yayin2.canliyayin.org:8248/;*.mp3",
+   "url": "https://yayin2.canliyayin.org:8248/;*.mp3",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -26035,7 +26035,7 @@
   },
   {
    "name": "Radyo Romantik Türk",
-   "url": "http://radyo.yayin.com.tr:6042/;",
+   "url": "https://radyo.yayin.com.tr:6042/;",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -26131,7 +26131,7 @@
   },
   {
    "name": "Enderun FM",
-   "url": "http://yayin2.canliyayin.org:7052/;stream.mp3",
+   "url": "https://yayin2.canliyayin.org:7052/;stream.mp3",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -26262,7 +26262,7 @@
   },
   {
    "name": "Radio Darbast",
-   "url": "http://live.radiodarbast.com:8443/stream.mp3",
+   "url": "https://live.radiodarbast.com/stream.mp3",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -27232,7 +27232,7 @@
   },
   {
    "name": "Sukson Radio",
-   "url": "http://stream.pjcdn.com:9000/SuksonRadio?t=1461247913065",
+   "url": "https://stream.pjcdn.com:9000/SuksonRadio?t=1461247913065",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -28102,7 +28102,7 @@
   },
   {
    "name": "KCFM",
-   "url": "http://radio.kcfm.org:8000/stream",
+   "url": "https://radio.kcfm.org:8000/stream",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -28258,7 +28258,7 @@
   },
   {
    "name": "Amboi FM",
-   "url": "http://amboifm.iradio.work:8000/stream",
+   "url": "https://amboifm.iradio.work:8000/stream",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -28568,7 +28568,7 @@
   },
   {
    "name": "Memories FM 89.9",
-   "url": "http://server10.reliastream.com/proxy/broadtek?mp=/stream",
+   "url": "https://server10.reliastream.com/proxy/broadtek?mp=/stream",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -30300,7 +30300,7 @@
   },
   {
    "name": "Mix A Mix FM",
-   "url": "http://mixamix1.80.yayin.com.tr/stream/1/?icy=http",
+   "url": "https://mixamix1.80.yayin.com.tr/stream/1/?icy=http",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -33127,7 +33127,7 @@
   },
   {
    "name": "Rádio Só MPB",
-   "url": "http://srv1.braudio.com.br:7008/;",
+   "url": "https://srv1.braudio.com.br:7008/;",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -35142,7 +35142,7 @@
   },
   {
    "name": "Carolinafm",
-   "url": "http://radio.livestreamingmundial.com:8016/;",
+   "url": "https://radio.livestreamingmundial.com:8016/;",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -35380,7 +35380,7 @@
   },
   {
    "name": "La FM Mundial",
-   "url": "http://streamingned.com:7076/;",
+   "url": "https://streamingned.com:7076/;",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -36408,7 +36408,7 @@
   },
   {
    "name": "Inolvidable FM",
-   "url": "http://inolvidable-2.nty.uy:8080/;",
+   "url": "https://inolvidable-2.nty.uy/;",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -36800,7 +36800,7 @@
   },
   {
    "name": "JC Radio la Bruja",
-   "url": "http://s7.yesstreaming.net:8040/stream",
+   "url": "https://s7.yesstreaming.net:8040/stream",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -37088,7 +37088,7 @@
   },
   {
    "name": "Radio Tia Ecuador",
-   "url": "http://grupomundodigital.com:9170/stream",
+   "url": "https://grupomundodigital.com:9170/stream",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -37383,7 +37383,7 @@
   },
   {
    "name": "Radio WARA Bolivia",
-   "url": "http://s01.transmissaodigital.com:7526/;",
+   "url": "https://s01.transmissaodigital.com:7526/;",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -37779,7 +37779,7 @@
   },
   {
    "name": "Onda Retros Clasicos",
-   "url": "http://azura1.bitstreaming.net/listen/onda_retro_clasicos/radio.mp3",
+   "url": "https://azura1.bitstreaming.net/listen/onda_retro_clasicos/radio.mp3",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -37839,7 +37839,7 @@
   },
   {
    "name": "WKM Radio",
-   "url": "http://mdstrm.com/audio/5df7cf305396b836ef541c12/icecast.audio",
+   "url": "https://mdstrm.com/audio/5df7cf305396b836ef541c12/icecast.audio",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -38077,7 +38077,7 @@
   },
   {
    "name": "La Unión R 800 AM",
-   "url": "http://rds3.desdeparaguay.net/mov800/mov800.stream/playlist.m3u8",
+   "url": "https://rds3.desdeparaguay.net/mov800/mov800.stream/playlist.m3u8",
    "homepage": "",
    "codec": "HLS",
    "bitrate": 0,
@@ -40003,7 +40003,7 @@
   },
   {
    "name": "KnOOz FM",
-   "url": "http://streaming.knoozfm.net:8000/knoozfm",
+   "url": "https://streaming.knoozfm.net/knoozfm",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -44081,7 +44081,7 @@
   },
   {
    "name": "Baraka FM",
-   "url": "http://s2.myradiostream.com:5788/;",
+   "url": "https://s2.myradiostream.com:5788/;",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -44533,7 +44533,7 @@
   },
   {
    "name": "Safari Media",
-   "url": "http://streamlive1.hearthis.at:8080/9339795.ogg",
+   "url": "https://streamlive1.hearthis.at:8080/9339795.ogg",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -47897,7 +47897,7 @@
   },
   {
    "name": "Efm Radio 91.5FM",
-   "url": "http://s2.stationplaylist.com:7026/listen.aac",
+   "url": "https://s2.stationplaylist.com:7026/listen.aac",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -48201,7 +48201,7 @@
   },
   {
    "name": "HOT FM",
-   "url": "http://s2.yesstreaming.net:7091/stream",
+   "url": "https://s2.yesstreaming.net:7091/stream",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -48309,7 +48309,7 @@
   },
   {
    "name": "ITT Radio 90.9 FM",
-   "url": "http://s2.myradiostream.com:8938/;",
+   "url": "https://s2.myradiostream.com:8938/;",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -50227,7 +50227,7 @@
   },
   {
    "name": "106.9 FM Radio",
-   "url": "http://media.dominiocreativo.com:8044/stream?type=.mp3",
+   "url": "https://media.dominiocreativo.com:8044/stream?type=.mp3",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -50829,7 +50829,7 @@
   },
   {
    "name": "La Masheñita",
-   "url": "http://live.myradioserver.net:7558/;",
+   "url": "https://live.myradioserver.net:7558/;",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -50853,7 +50853,7 @@
   },
   {
    "name": "TGMI Radio Buenas Nuevas",
-   "url": "http://sh1.radioonlinehd.com:8072/stream/;",
+   "url": "https://sh1.radioonlinehd.com:8072/stream/;",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -51599,7 +51599,7 @@
   },
   {
    "name": "LOGOS FM 104.9",
-   "url": "http://stream.playerlive.info:8023/stream",
+   "url": "https://stream.playerlive.info:8023/stream",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -52661,7 +52661,7 @@
   },
   {
    "name": "Radio Salsa",
-   "url": "http://radio.domiplay.net:2002/;",
+   "url": "https://radio.domiplay.net:2002/;",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -52685,7 +52685,7 @@
   },
   {
    "name": "Habana Radio",
-   "url": "http://media.ohc.cu/habanaradio",
+   "url": "https://media.ohc.cu/habanaradio",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -53479,7 +53479,7 @@
   },
   {
    "name": "Urbana Radio Dominicana",
-   "url": "http://radio.domiplay.net:9458/;",
+   "url": "https://radio.domiplay.net:9458/;",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -54263,7 +54263,7 @@
   },
   {
    "name": "Alpha Boys Radio",
-   "url": "http://alphaboys-live.streamguys1.com/alphaboys.mp3",
+   "url": "https://alphaboys-live.streamguys1.com/alphaboys.mp3",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -54541,7 +54541,7 @@
   },
   {
    "name": "Radio Boom Champions",
-   "url": "http://s8.yesstreaming.net:7103/stream",
+   "url": "https://s8.yesstreaming.net:7103/stream",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -55027,7 +55027,7 @@
   },
   {
    "name": "Prayz FM",
-   "url": "http://media.carib.pro/prayz",
+   "url": "https://media.carib.pro/prayz",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,
@@ -55051,7 +55051,7 @@
   },
   {
    "name": "Radio 100 Live",
-   "url": "http://media.carib.pro/radio100",
+   "url": "https://media.carib.pro/radio100",
    "homepage": "",
    "codec": "MP3",
    "bitrate": 0,

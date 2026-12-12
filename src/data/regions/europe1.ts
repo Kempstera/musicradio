@@ -253,7 +253,7 @@ export const europe1: Country[] = [
       { name: '塞浦路斯交响乐团', nameEn: 'Cyprus Symphony Orchestra', role: '管弦乐团', desc: '岛内最主要的古典音乐机构，常年在尼科西亚与利马索尔演出。' },
       { name: '米哈利斯·哈吉扬尼斯', nameEn: 'Michalis Hatzigiannis', role: '流行歌手', desc: '希腊语世界最受欢迎的流行歌手之一，出身塞浦路斯。' },
     ],
-    notableRadios: [{ name: 'RIK Triton / RIK Classic', genre: '古典 / 综合', note: '塞浦路斯广播公司（RIK）频道，兼顾古典与本土音乐。', url: 'http://r1.cloudskep.com/cybcr/cybc3/icecast.audio', hls: false }],
+    notableRadios: [{ name: 'RIK Triton / RIK Classic', genre: '古典 / 综合', note: '塞浦路斯广播公司（RIK）频道，兼顾古典与本土音乐。', url: 'https://r1.cloudskep.com/cybcr/cybc3/icecast.audio', hls: false }],
   },
   {
     slug: 'czech-republic',
@@ -530,8 +530,8 @@ export const europe1: Country[] = [
       { name: '奥拉维尔·阿纳尔兹', nameEn: 'Ólafur Arnalds', role: '作曲家 / 制作人', desc: '融合古典、电子与氛围音乐的代表，作品清冷而治愈。' },
     ],
     notableRadios: [
-      { name: 'Rás 1', genre: '文化 / 古典', note: '冰岛国家广播的文化频道，播放古典与冰岛本土音乐。', url: 'http://netradio.ruv.is/ras1.aac', hls: false },
-      { name: 'Rás 2', genre: '流行 / 综合', note: '冰岛国家广播的音乐频道。', url: 'http://netradio.ruv.is/ras2.aac', hls: false },
+      { name: 'Rás 1', genre: '文化 / 古典', note: '冰岛国家广播的文化频道，播放古典与冰岛本土音乐。', url: 'https://ruv-radio-live.akamaized.net/streymi/ras1/ras1.m3u8', hls: true },
+      { name: 'Rás 2', genre: '流行 / 综合', note: '冰岛国家广播的音乐频道。', url: 'https://ruv-radio-live.akamaized.net/streymi/ras2/ras2.m3u8', hls: true },
     ],
   },
   {

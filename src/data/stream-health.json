@@ -511,10 +511,6 @@
     0,
     1184
   ],
-  "http://air.radioart.com/fGreek_art_for_kids.mp3?dlid=": [
-    0,
-    1614
-  ],
   "http://aire.itacom.com.py:8000/itapuafm": [
     0,
     2094
@@ -522,14 +518,6 @@
   "http://akalmultimedia.net:8000/GDNSLDH": [
     0,
     626
-  ],
-  "http://alphaboys-live.streamguys1.com/alphaboys.mp3": [
-    0,
-    1378
-  ],
-  "http://amboifm.iradio.work:8000/stream": [
-    0,
-    1454
   ],
   "http://argentina.republicahosting.com:8077/live": [
     0,
@@ -559,10 +547,6 @@
     0,
     797
   ],
-  "http://azura1.bitstreaming.net/listen/onda_retro_clasicos/radio.mp3": [
-    0,
-    1278
-  ],
   "http://b.fmradiomanele.ro:8044/;": [
     0,
     683
@@ -582,10 +566,6 @@
   "http://broadcast.shoutcheap.com:8702/stream": [
     0,
     877
-  ],
-  "http://c10.radioboss.fm:8122/stream": [
-    0,
-    1164
   ],
   "http://c4.siar.us:8790/stream": [
     0,
@@ -711,10 +691,6 @@
     0,
     1181
   ],
-  "http://fm2inet.aliseplus.lv:8000/": [
-    0,
-    941
-  ],
   "http://fm94.tv5.co.th:8000/fm94ch3": [
     0,
     1493
@@ -727,10 +703,6 @@
     2,
     0
   ],
-  "http://grupomundodigital.com:9170/stream": [
-    0,
-    1763
-  ],
   "http://gyusyabu.ddo.jp:8000/;": [
     0,
     478
@@ -738,22 +710,6 @@
   "http://hydra.shoutca.st:8108/;": [
     0,
     443
-  ],
-  "http://icecast.err.ee/klassikaraadio.mp3": [
-    0,
-    587
-  ],
-  "http://icecast.err.ee/raadio2.mp3": [
-    0,
-    570
-  ],
-  "http://icecast.err.ee/raadiotallinn.mp3": [
-    0,
-    585
-  ],
-  "http://icecast.err.ee/vikerraadio.mp3": [
-    0,
-    668
   ],
   "http://icecast.yerevannights.com/YerevanNights": [
     0,
@@ -779,18 +735,6 @@
     0,
     1099
   ],
-  "http://inolvidable-2.nty.uy:8080/;": [
-    0,
-    1931
-  ],
-  "http://jenny.torontocast.com:8056/;": [
-    0,
-    700
-  ],
-  "http://jenny.torontocast.com:8062/;": [
-    0,
-    453
-  ],
   "http://laradio.stream:10405/;": [
     0,
     927
@@ -799,17 +743,9 @@
     0,
     507
   ],
-  "http://lhttp.qingting.fm/live/4930/64k.mp3": [
-    1,
-    0
-  ],
   "http://listen.classicrock109.com:10042/;": [
     0,
     871
-  ],
-  "http://listen.lspublic.com:8000/;stream.mp3": [
-    0,
-    743
   ],
   "http://listen.rba.co.rw:3050/rcnyagatare": [
     0,
@@ -835,10 +771,6 @@
     0,
     1305
   ],
-  "http://live.city-radio.ro:8800/;stream": [
-    0,
-    1014
-  ],
   "http://live.enterzagreb.hr:8023/;": [
     0,
     846
@@ -859,10 +791,6 @@
     0,
     777
   ],
-  "http://live.myradioserver.net:7558/;": [
-    0,
-    914
-  ],
   "http://live.notafm.hu:8000/notafm": [
     0,
     1222
@@ -871,29 +799,13 @@
     0,
     1018
   ],
-  "http://live.radio101.hr:9531/;": [
-    0,
-    880
-  ],
-  "http://live.radiocafe.ro:8048/live.aac": [
-    0,
-    860
-  ],
   "http://live.radioclubmix.ro:9999/;": [
     0,
     1056
   ],
-  "http://live.radiodarbast.com:8443/stream.mp3": [
-    0,
-    1346
-  ],
   "http://live.radiopetrecaretzu.ro:8383/;audio.mp3": [
     0,
     3761
-  ],
-  "http://live.radioprob.ro:8888/stream": [
-    0,
-    1065
   ],
   "http://live.rcast.net:8768/;": [
     0,
@@ -918,34 +830,6 @@
   "http://live3.istoikona.net:8372/stream/2/Title1=Kanali": [
     0,
     708
-  ],
-  "http://maxxima.mine.nu:8080/maxxima.mp3": [
-    1,
-    0
-  ],
-  "http://mdstrm.com/audio/5df7cf305396b836ef541c12/icecast.audio": [
-    0,
-    966
-  ],
-  "http://media.carib.pro/prayz": [
-    0,
-    1681
-  ],
-  "http://media.carib.pro/radio100": [
-    0,
-    1639
-  ],
-  "http://media.dominiocreativo.com:8044/stream?type=.mp3": [
-    0,
-    940
-  ],
-  "http://media.ohc.cu/habanaradio": [
-    0,
-    2734
-  ],
-  "http://mixamix1.80.yayin.com.tr/stream/1/?icy=http": [
-    0,
-    1560
   ],
   "http://mnet.x10.mx/nhkfm.m3u8": [
     0,
@@ -999,10 +883,6 @@
     0,
     1928
   ],
-  "http://play.radioftb.net:8022/;": [
-    0,
-    946
-  ],
   "http://premium.ice.infomaniak.ch/premium-192.aac": [
     0,
     1091
@@ -1019,29 +899,9 @@
     2,
     0
   ],
-  "http://r1.cloudskep.com/cybcr/cybc3/icecast.audio": [
-    0,
-    540
-  ],
   "http://radijas.tau.lt:8000/stream": [
     0,
     750
-  ],
-  "http://radio.domiplay.net:2002/;": [
-    0,
-    1595
-  ],
-  "http://radio.domiplay.net:9458/;": [
-    0,
-    1551
-  ],
-  "http://radio.kcfm.org:8000/stream": [
-    0,
-    1238
-  ],
-  "http://radio.livestreamingmundial.com:8016/;": [
-    2,
-    0
   ],
   "http://radio.mediadev.cl:8090/rtl_curico": [
     0,
@@ -1079,26 +939,6 @@
     2,
     0
   ],
-  "http://radiocast.rtp.pt/antena1fado80a.mp3": [
-    0,
-    1163
-  ],
-  "http://radiocast.rtp.pt/antena2jazzin80a.mp3": [
-    0,
-    783
-  ],
-  "http://radiocast.rtp.pt/antena380a.mp3": [
-    0,
-    796
-  ],
-  "http://radioenergy.lv:8000/;stream.mp3": [
-    0,
-    931
-  ],
-  "http://radioenergy.lv:9000/;stream.mp3": [
-    0,
-    978
-  ],
   "http://radiolatina.live:8058/stream": [
     0,
     1104
@@ -1110,10 +950,6 @@
   "http://radiolive.trm.md:8000/PGM1_256kb": [
     0,
     663
-  ],
-  "http://radioservis.me:8050/radioskadar": [
-    0,
-    455
   ],
   "http://radiostream.mbc.mw:86/broadwavehigh.mp3?src=1": [
     0,
@@ -1131,17 +967,9 @@
     1,
     0
   ],
-  "http://radyo.yayin.com.tr:6042/;": [
-    0,
-    413
-  ],
   "http://rdj966.net:8000/rdj966.mp3": [
     0,
     916
-  ],
-  "http://rds3.desdeparaguay.net/mov800/mov800.stream/playlist.m3u8": [
-    0,
-    450
   ],
   "http://redradioypc.com:8054/stream": [
     0,
@@ -1199,14 +1027,6 @@
     1,
     0
   ],
-  "http://s01.transmissaodigital.com:7526/;": [
-    0,
-    787
-  ],
-  "http://s02.fjperezdj.com:8066/live": [
-    0,
-    1295
-  ],
   "http://s1.cmesolution.my:6156/;": [
     0,
     960
@@ -1214,22 +1034,6 @@
   "http://s1.cmesolution.my:6178/;stream.mp3": [
     0,
     976
-  ],
-  "http://s1.skyradio.com.mk:8002/;?1461419091351.mp3": [
-    0,
-    751
-  ],
-  "http://s1.slotex.pl:7002/mountpoint": [
-    0,
-    481
-  ],
-  "http://s1.slotex.pl:7294/;": [
-    0,
-    543
-  ],
-  "http://s1.slotex.pl:7926/stream/1/;": [
-    0,
-    562
   ],
   "http://s1.voscast.com:11186/RadioARA.mp3": [
     0,
@@ -1251,18 +1055,6 @@
     1,
     0
   ],
-  "http://s2.myradiostream.com:5788/;": [
-    0,
-    503
-  ],
-  "http://s2.myradiostream.com:8938/;": [
-    0,
-    661
-  ],
-  "http://s2.stationplaylist.com:7026/listen.aac": [
-    0,
-    580
-  ],
   "http://s2.viastreaming.net:6395/;": [
     0,
     590
@@ -1274,14 +1066,6 @@
   "http://s2.voscast.com:9022/;stream.ogg": [
     0,
     453
-  ],
-  "http://s2.yesstreaming.net:7091/stream": [
-    0,
-    471
-  ],
-  "http://s2.yesstreaming.net:7157/stream": [
-    0,
-    500
   ],
   "http://s3.free-shoutcast.com:18032/;": [
     0,
@@ -1331,10 +1115,6 @@
     0,
     467
   ],
-  "http://s7.yesstreaming.net:8040/stream": [
-    0,
-    475
-  ],
   "http://s8.iqstreaming.com:8066/stream": [
     0,
     499
@@ -1371,10 +1151,6 @@
     0,
     456
   ],
-  "http://s8.yesstreaming.net:7103/stream": [
-    0,
-    554
-  ],
   "http://s9.voscast.com:7334/;stream.ogg": [
     0,
     1071
@@ -1382,10 +1158,6 @@
   "http://scg.streamingmurah.com:8116/stream": [
     0,
     1498
-  ],
-  "http://server-10.stream-server.nl:8140/;": [
-    0,
-    758
   ],
   "http://server-uk1.radioseninternet.net:8270/;": [
     0,
@@ -1399,17 +1171,9 @@
     0,
     885
   ],
-  "http://server10.reliastream.com/proxy/broadtek?mp=/stream": [
-    0,
-    464
-  ],
   "http://sg-icecast.eradioportal.com:8000/febc_dzfe": [
     0,
     603
-  ],
-  "http://sh1.radioonlinehd.com:8072/stream/;": [
-    0,
-    788
   ],
   "http://shoutcast.pondi.hr:8000/;stream/1": [
     0,
@@ -1439,10 +1203,6 @@
     0,
     1034
   ],
-  "http://srv1.braudio.com.br:7008/;": [
-    0,
-    1804
-  ],
   "http://srv2.plugstreaming.com:8242/;": [
     0,
     921
@@ -1459,14 +1219,6 @@
     0,
     922
   ],
-  "http://stream.104.6rtl.com/entdecke-neue-musik/mp3-192/onlineradiobox/": [
-    0,
-    1208
-  ],
-  "http://stream.dbmedia.se/crrMP3": [
-    0,
-    518
-  ],
   "http://stream.extragold.nl:8210/;": [
     0,
     1411
@@ -1478,10 +1230,6 @@
   "http://stream.frontinus.sk:8000/frontinus64.mp3": [
     0,
     1800
-  ],
-  "http://stream.funradio.sk:8000/fun128.mp3": [
-    0,
-    479
   ],
   "http://stream.manofm.lt/listen?": [
     0,
@@ -1499,14 +1247,6 @@
     0,
     971
   ],
-  "http://stream.pjcdn.com:9000/SuksonRadio?t=1461247913065": [
-    0,
-    427
-  ],
-  "http://stream.playerlive.info:8023/stream": [
-    0,
-    563
-  ],
   "http://stream.radiios.com:8004/;": [
     0,
     772
@@ -1519,10 +1259,6 @@
     0,
     1252
   ],
-  "http://stream.radioextra-bg.net:8000/viva-eurodance": [
-    0,
-    645
-  ],
   "http://stream.radios.rs:8004/;": [
     0,
     520
@@ -1531,33 +1267,9 @@
     0,
     1930
   ],
-  "http://stream.radiotrl.be:8000/RadioTRL": [
-    0,
-    1195
-  ],
-  "http://stream.rsgmedia.ba/listen/antena_sarajevo/radio.mp3": [
-    0,
-    498
-  ],
-  "http://stream.rsgmedia.ba/listen/radio_mix/radio.mp3": [
-    0,
-    439
-  ],
   "http://stream.rtvbn.com:8522/;": [
     0,
     1785
-  ],
-  "http://stream.srg-ssr.ch/m/rsc_de/aacp_96": [
-    0,
-    3111
-  ],
-  "http://stream.srg-ssr.ch/m/rsj/mp3_128": [
-    0,
-    1733
-  ],
-  "http://stream.srg-ssr.ch/m/rsp/mp3_128": [
-    0,
-    2802
   ],
   "http://stream.wlmm.dk/classicrockkbhmp3": [
     0,
@@ -1619,10 +1331,6 @@
     0,
     802
   ],
-  "http://streaming.knoozfm.net:8000/knoozfm": [
-    0,
-    906
-  ],
   "http://streaming.lasandino.com.ni:8020/lasandino.mp3": [
     0,
     802
@@ -1635,14 +1343,6 @@
     2,
     0
   ],
-  "http://streamingned.com:7076/;": [
-    0,
-    611
-  ],
-  "http://streamlive1.hearthis.at:8080/9339795.ogg": [
-    0,
-    1215
-  ],
   "http://streamuchile.teslati.com/liveruch": [
     0,
     1598
@@ -1654,10 +1354,6 @@
   "http://tornagaleones.ddns.net:9000/stream": [
     1,
     0
-  ],
-  "http://tv.cdn.xsg.ge/cld9-0386/fortunaplus/index.m3u8": [
-    0,
-    674
   ],
   "http://uk16freenew.listen2myradio.com:11568/stream": [
     0,
@@ -1731,14 +1427,6 @@
     2,
     0
   ],
-  "http://wdr-1live-live.icecastssl.wdr.de/wdr/1live/live/mp3/128/stream.mp3?aggregator=onlineradiobox-com": [
-    0,
-    928
-  ],
-  "http://wdr-wdr5-live.icecastssl.wdr.de/wdr/wdr5/live/mp3/128/stream.mp3": [
-    0,
-    886
-  ],
   "http://wma03.fluidstream.net:9070/;": [
     0,
     3144
@@ -1754,14 +1442,6 @@
   "http://www.streamvortex.com:11300/stream": [
     0,
     1025
-  ],
-  "http://yayin2.canliyayin.org:7052/;stream.mp3": [
-    1,
-    0
-  ],
-  "http://yayin2.canliyayin.org:8248/;*.mp3": [
-    1,
-    0
   ],
   "http://zonam1.ddns.net:8000/;": [
     1,
@@ -19854,5 +19534,325 @@
   "https://eco01.livecdn.biz/ecolive/99fm_aac/icecast.audio": [
     0,
     2213
+  ],
+  "https://s2.yesstreaming.net:7157/stream": [
+    0,
+    1177
+  ],
+  "https://fm2inet.aliseplus.lv/": [
+    0,
+    1072
+  ],
+  "https://media.carib.pro/radio100": [
+    0,
+    1288
+  ],
+  "https://sh1.radioonlinehd.com:8072/stream/;": [
+    0,
+    1209
+  ],
+  "https://radioenergy.lv:8000/;stream.mp3": [
+    0,
+    716
+  ],
+  "https://rds3.desdeparaguay.net/mov800/mov800.stream/playlist.m3u8": [
+    0,
+    954
+  ],
+  "https://stream.104.6rtl.com/entdecke-neue-musik/mp3-192/onlineradiobox/": [
+    0,
+    2144
+  ],
+  "https://inolvidable-2.nty.uy/;": [
+    0,
+    1345
+  ],
+  "https://s2.yesstreaming.net:7091/stream": [
+    0,
+    900
+  ],
+  "https://stream.radiotrl.be/RadioTRL": [
+    0,
+    1781
+  ],
+  "https://wdr-wdr5-live.icecastssl.wdr.de/wdr/wdr5/live/mp3/128/stream.mp3": [
+    0,
+    1356
+  ],
+  "https://radioservis.me:8050/radioskadar": [
+    0,
+    1655
+  ],
+  "https://s8.yesstreaming.net:7103/stream": [
+    0,
+    764
+  ],
+  "https://media.ohc.cu/habanaradio": [
+    0,
+    1959
+  ],
+  "https://live.myradioserver.net:7558/;": [
+    0,
+    1458
+  ],
+  "https://radioenergy.lv:9000/;stream.mp3": [
+    0,
+    760
+  ],
+  "https://streamlive1.hearthis.at:8080/9339795.ogg": [
+    0,
+    3427
+  ],
+  "https://amboifm.iradio.work:8000/stream": [
+    0,
+    1055
+  ],
+  "https://s02.fjperezdj.com:8066/live": [
+    0,
+    689
+  ],
+  "https://grupomundodigital.com:9170/stream": [
+    0,
+    2002
+  ],
+  "https://ruv-radio-live.akamaized.net/streymi/ras2/ras2.m3u8": [
+    0,
+    1439
+  ],
+  "https://mixamix1.80.yayin.com.tr/stream/1/?icy=http": [
+    0,
+    1645
+  ],
+  "https://media.carib.pro/prayz": [
+    0,
+    846
+  ],
+  "https://yayin2.canliyayin.org:8248/;*.mp3": [
+    0,
+    2181
+  ],
+  "https://s01.transmissaodigital.com:7526/;": [
+    0,
+    2024
+  ],
+  "https://wdr-1live-live.icecastssl.wdr.de/wdr/1live/live/mp3/128/stream.mp3?aggregator=onlineradiobox-com": [
+    0,
+    1837
+  ],
+  "https://stream.rsgmedia.ba/listen/antena_sarajevo/radio.mp3": [
+    0,
+    991
+  ],
+  "https://stream.srg-ssr.ch/m/rsc_de/aacp_96": [
+    0,
+    1624
+  ],
+  "https://c10.radioboss.fm:8122/stream": [
+    0,
+    1843
+  ],
+  "https://icecast.err.ee/vikerraadio.mp3": [
+    0,
+    816
+  ],
+  "https://streamingned.com:7076/;": [
+    0,
+    1438
+  ],
+  "https://alphaboys-live.streamguys1.com/alphaboys.mp3": [
+    0,
+    1691
+  ],
+  "https://s2.myradiostream.com:8938/;": [
+    0,
+    998
+  ],
+  "https://icecast.err.ee/raadiotallinn.mp3": [
+    0,
+    876
+  ],
+  "https://stream.playerlive.info:8023/stream": [
+    0,
+    843
+  ],
+  "https://s2.myradiostream.com:5788/;": [
+    0,
+    974
+  ],
+  "https://jenny.torontocast.com:8062/;": [
+    0,
+    1818
+  ],
+  "https://yayin2.canliyayin.org:7052/;stream.mp3": [
+    0,
+    1300
+  ],
+  "https://radio.domiplay.net:2002/;": [
+    0,
+    1682
+  ],
+  "https://live.radiodarbast.com/stream.mp3": [
+    0,
+    1884
+  ],
+  "https://radiocast.rtp.pt/antena1fado80a.mp3": [
+    0,
+    1527
+  ],
+  "https://icecast.err.ee/raadio2.mp3": [
+    0,
+    1279
+  ],
+  "https://maxxima.mine.nu/maxxima.mp3": [
+    0,
+    668
+  ],
+  "https://streaming.knoozfm.net/knoozfm": [
+    0,
+    779
+  ],
+  "https://live.radiocafe.ro/live.aac": [
+    0,
+    1745
+  ],
+  "https://mdstrm.com/audio/5df7cf305396b836ef541c12/icecast.audio": [
+    0,
+    1110
+  ],
+  "https://server-10.stream-server.nl:8140/;": [
+    0,
+    1266
+  ],
+  "https://stream.dbmedia.se/crrMP3": [
+    0,
+    1472
+  ],
+  "https://radyo.yayin.com.tr:6042/;": [
+    0,
+    906
+  ],
+  "https://stream.rsgmedia.ba/listen/radio_mix/radio.mp3": [
+    0,
+    1301
+  ],
+  "https://stream.srg-ssr.ch/m/rsj/mp3_128": [
+    0,
+    1684
+  ],
+  "https://radio.livestreamingmundial.com:8016/;": [
+    0,
+    767
+  ],
+  "https://air.radioart.com/fGreek_art_for_kids.mp3?dlid=": [
+    0,
+    1456
+  ],
+  "https://r1.cloudskep.com/cybcr/cybc3/icecast.audio": [
+    0,
+    1217
+  ],
+  "https://stream.radioextra-bg.net/viva-eurodance": [
+    0,
+    1366
+  ],
+  "https://radiocast.rtp.pt/antena380a.mp3": [
+    0,
+    1510
+  ],
+  "https://s1.slotex.pl:7926/stream/1/;": [
+    0,
+    1821
+  ],
+  "https://play.radioftb.net:8022/;": [
+    0,
+    1563
+  ],
+  "https://server10.reliastream.com/proxy/broadtek?mp=/stream": [
+    0,
+    828
+  ],
+  "https://s1.skyradio.com.mk/;?1461419091351.mp3": [
+    0,
+    961
+  ],
+  "https://live.radioprob.ro:8888/stream": [
+    0,
+    1093
+  ],
+  "https://radio.domiplay.net:9458/;": [
+    0,
+    2843
+  ],
+  "https://live.radio101.hr:9531/;": [
+    0,
+    982
+  ],
+  "https://listen.lspublic.com:8000/;stream.mp3": [
+    0,
+    1666
+  ],
+  "https://radio.kcfm.org:8000/stream": [
+    0,
+    984
+  ],
+  "https://srv1.braudio.com.br:7008/;": [
+    0,
+    1276
+  ],
+  "https://s1.slotex.pl:7294/;": [
+    0,
+    1193
+  ],
+  "https://radiocast.rtp.pt/antena2jazzin80a.mp3": [
+    0,
+    1783
+  ],
+  "https://s7.yesstreaming.net:8040/stream": [
+    0,
+    1748
+  ],
+  "https://s2.stationplaylist.com:7026/listen.aac": [
+    0,
+    1200
+  ],
+  "https://stream.funradio.sk:8000/fun128.mp3": [
+    0,
+    757
+  ],
+  "https://stream.srg-ssr.ch/m/rsp/mp3_128": [
+    0,
+    2590
+  ],
+  "https://jenny.torontocast.com:8056/;": [
+    0,
+    1290
+  ],
+  "https://live.city-radio.ro:8800/;stream": [
+    0,
+    1141
+  ],
+  "https://azura1.bitstreaming.net/listen/onda_retro_clasicos/radio.mp3": [
+    0,
+    1195
+  ],
+  "https://tv.cdn.xsg.ge/cld9-0386/fortunaplus/index.m3u8": [
+    0,
+    1004
+  ],
+  "https://lhttp.qingting.fm/live/4930/64k.mp3": [
+    0,
+    1200
+  ],
+  "https://media.dominiocreativo.com:8044/stream?type=.mp3": [
+    0,
+    3289
+  ],
+  "https://stream.pjcdn.com:9000/SuksonRadio?t=1461247913065": [
+    0,
+    478
+  ],
+  "https://s1.slotex.pl:7002/mountpoint": [
+    0,
+    1186
   ]
 }
