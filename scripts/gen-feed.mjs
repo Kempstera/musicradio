@@ -25,6 +25,13 @@ const DIST = process.env.MR_OUTDIR
 // 上新一期时两处都要加 —— 漏了这里，页面能看，但 RSS 会少一条。
 const ISSUES = [
   {
+    zh: { title: '格纳瓦：三根弦与一对铁板，敲到天亮', path: '/magazine/issue-16/' },
+    en: { title: 'Gnawa: Three Strings and a Pair of Iron Castanets, from Dusk Until Dawn', path: '/magazine/issue-16-en/' },
+    vol: 'Vol. 16',
+    source: 'src/pages/magazine/issue-16.astro',
+    date: '2026-12-20',
+  },
+  {
     zh: { title: '左手烧瓶，右手总谱：「星期天作曲家」鲍罗丁', path: '/magazine/issue-15/' },
     en: { title: 'Flask in One Hand, Score in the Other: Borodin, the Sunday Composer', path: '/magazine/issue-15-en/' },
     vol: 'Vol. 15',

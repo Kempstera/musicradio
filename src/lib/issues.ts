@@ -12,7 +12,7 @@
  * 顺序：**新 → 旧**。第一项就是当期。日期用 ISO，页面上再由页面自己决定怎么显示。
  *
  * 日期规则（2026-12-06 修订）：以**今天这一期**为锚，往前按双周（14 天）逐期倒推。
- * 现在最新是 Vol.15 = 2026-12-06，于是 Vol.01 = 2026-05-24，全部落在周日。
+ * 现在最新是 Vol.16 = 2026-12-20，于是 Vol.01 = 2026-05-24，全部落在周日。
  * 这里的 date 是「这一期的日期」，不全是「那天真的发了」——真实提交时间看 git log。
  * 改锚点的时候，Vol.01–13 的日期要跟着一起重排，不要只改最新那一期。
  */
@@ -85,6 +85,41 @@ export interface Source {
 }
 
 export const ISSUES: Issue[] = [
+  {
+    // Vol.16 摩洛哥 · 格纳瓦（最新一期）。专栏第一个北非选题 —— 从大西洋岸的商港索维拉写起，
+    // 把「夜里的仪式」当作声音本身来写：七个 mluk 的次序、三根弦与一对铁板、1994 年那张唱片、
+    // 1998 年之后的音乐节，以及 2019 年的 UNESCO 名录。常规期：station / slug 都给。
+    vol: 'Vol. 16',
+    region: { zh: '摩洛哥', en: 'Morocco' },
+    title: {
+      zh: '格纳瓦：三根弦与一对铁板，敲到天亮',
+      en: 'Gnawa: Three Strings and a Pair of Iron Castanets, from Dusk Until Dawn',
+    },
+    blurb: {
+      zh: '在索维拉，格纳瓦乐师用一把蒙骆驼皮的三弦琴和一对铁板，按固定的次序请出七位 mluk，把一夜走成一条路。',
+      en: 'In Essaouira a Gnawa master, a camel-skin lute and a pair of iron plates invoke seven mluk in a fixed order, walking one night as a road.',
+    },
+    href: { zh: '/magazine/issue-16/', en: '/magazine/issue-16-en/' },
+    date: '2026-12-20',
+    read: { zh: '阅读约 11 分钟', en: '11 min read' },
+    cover: '/magazine/morocco-gnawa-band.jpg',
+    coverPos: '50% 42%',
+    sources: [
+      { text: { zh: '联合国教科文组织保护非物质文化遗产政府间委员会第十四届会议决定 14.COM 10.B.26（2019 年，波哥大）—— 格纳瓦列入代表作名录的申遗文本与决议', en: 'UNESCO Intergovernmental Committee, 14th session, decision 14.COM 10.B.26 (Bogotá, 2019) — the nomination and decision inscribing Gnawa' }, href: 'https://ich.unesco.org/en/decisions/14.COM/10.B.26' },
+      { text: { zh: 'Chouki El Hamel，“Constructing a diasporic identity: tracing the origins of the Gnawa spiritual group in Morocco”，《Journal of African History》49 卷 2 期，2008 年，241–260 页', en: 'Chouki El Hamel, “Constructing a diasporic identity: tracing the origins of the Gnawa spiritual group in Morocco”, Journal of African History 49(2), 2008, pp. 241–260' }, href: 'https://search.worldcat.org/search?q=ti%3AConstructing%20a%20diasporic%20identity' },
+      { text: { zh: 'Deborah Kapchan，“Moroccan Gnawa and Transglobal Trance”，《Expedition》46 卷 1 期，宾夕法尼亚大学考古与人类学博物馆', en: 'Deborah Kapchan, “Moroccan Gnawa and Transglobal Trance”, Expedition 46(1), Penn Museum' }, href: 'https://www.penn.museum/documents/publications/expedition/46-1/Moroccan%20Gnawa.pdf' },
+      { text: { zh: '联合国教科文组织世界遗产中心 · 索维拉老城（Medina of Essaouira，编号 753）', en: 'UNESCO World Heritage Centre · Medina of Essaouira (ref. 753)' }, href: 'https://whc.unesco.org/en/list/753' },
+      { text: { zh: 'Maleem Mahmoud Guinia with Pharoah Sanders，《The Trance of Seven Colors》，Axiom／Island，1994 年 —— 唱片条目与乐手名单', en: 'Maleem Mahmoud Guinia with Pharoah Sanders, The Trance of Seven Colors (Axiom/Island, 1994) — album entry and credits' }, href: 'https://search.worldcat.org/search?q=ti%3ATrance%20of%20Seven%20Colors' },
+    ],
+    slug: 'morocco',
+    pageLabel: { zh: '摩洛哥', en: 'Morocco' },
+    extend: { zh: 'Festival Gnaoua et Musiques du Monde · 索维拉音乐节官网', en: 'Festival Gnaoua et Musiques du Monde · official site', href: 'https://www.festival-gnaoua.net' },
+    station: { zh: 'MFM Radio', en: 'MFM Radio' },
+    listen: [
+      { zh: '《The Trance of Seven Colors》全辑 — Maleem Mahmoud Guinia 与 Pharoah Sanders，1994', en: 'The Trance of Seven Colors in full — Maleem Mahmoud Guinia with Pharoah Sanders, 1994', href: 'https://www.youtube.com/results?search_query=Maleem+Mahmoud+Guinia+Pharoah+Sanders+Trance+of+Seven+Colors' },
+      { zh: 'Hamid El Kasri — 2018 年 BBC Proms 与 Jacob Collier 同台', en: 'Hamid El Kasri at the BBC Proms, 2018, with Jacob Collier', href: 'https://www.youtube.com/results?search_query=Hamid+El+Kasri+Jacob+Collier+BBC+Proms' },
+    ],
+  },
   {
     // Vol.15 鲍罗丁（最新一期）。系列一直以「国家 / 地区」为对象，这一期把对象换成了一个人 ——
     // 但框架没换：仍旧从土地写起（涅瓦河、军医学院、彼得堡那间紧挨实验室的公寓），
