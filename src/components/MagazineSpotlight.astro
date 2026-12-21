@@ -5,28 +5,28 @@
 // 好处是① 切换语言时立刻跟着变，不需要任何事件② 脚本挂掉也不会变成空白。
 // 非中文一律给英文版（专栏目前只有中英两版），所以判据写成「不是 zh 就是英文」。
 //
-// 主图是列宾 1888 年的鲍罗丁肖像（俄罗斯国家博物馆，公有领域），署名压在卡片右上角。
-// 这张和正文首图是同一张：画中人靠着白柱子、眼睛不看观众 —— 一个心思还在化验台上的人，
-// 正好是这一期的题。原画是竖幅，这里按 2.13:1 裁过，卡片 16:9 靠 object-fit 微裁两侧。
+// 主图是 Vol.16 格纳瓦乐队的演出照（Monaam Ben Fredj / CC BY-SA 4.0），署名压在卡片右上角。
+// 这张和正文首图是同一张：乐师把一对 krakeb 举到头顶 —— 三根弦与一对铁板，正好是这一期的题。
+// 原图已按 2.13:1 裁成 1200×563，卡片 16:9 靠 object-fit 微裁两侧。
 // 自托管在 public/magazine/：Commons 原站在部分网络下会间歇性超时，首屏主图不能赌它。
-const hero = '/magazine/borodin-hero.jpg';
+const hero = '/magazine/morocco-gnawa-band.jpg';
 ---
 
 <section class="spot" aria-label="Featured spotlight">
   <div class="spot__inner">
-    <a class="spot__card spot__card--zh" href="/magazine/issue-15/">
+    <a class="spot__card spot__card--zh" href="/magazine/issue-16/">
       <img class="spot__img" src={hero} alt="" loading="lazy" decoding="async" />
       <span class="spot__veil" aria-hidden="true"></span>
-      <span class="spot__credit">列宾 · 1888</span>
+      <span class="spot__credit">Monaam Ben Fredj · CC BY-SA 4.0</span>
       <span class="spot__content">
         <span class="spot__tag">
           <span class="spot__badge">最新一期</span>
           <span class="spot__series">音乐文化双周刊</span>
-          <span class="spot__vol">Vol. 15 | 俄罗斯 · 圣彼得堡</span>
+          <span class="spot__vol">Vol. 16 | 摩洛哥</span>
         </span>
-        <span class="spot__title">左手烧瓶，右手总谱：「星期天作曲家」鲍罗丁</span>
+        <span class="spot__title">格纳瓦：三根弦与一对铁板，敲到天亮</span>
         <span class="spot__desc">
-          他的本职是有机化学教授，交响曲多在假期与病中写成；旋律中的高加索与中亚，来自他的出身与经历。
+          在索维拉，格纳瓦乐师用一把蒙骆驼皮的三弦琴和一对铁板，按固定的次序请出七位 mluk，把一夜走成一条路。
         </span>
         <span class="spot__foot">
           <span class="spot__cta">
@@ -40,20 +40,20 @@ const hero = '/magazine/borodin-hero.jpg';
       </span>
     </a>
 
-    <a class="spot__card spot__card--en" href="/magazine/issue-15-en/">
+    <a class="spot__card spot__card--en" href="/magazine/issue-16-en/">
       <img class="spot__img" src={hero} alt="" loading="lazy" decoding="async" />
       <span class="spot__veil" aria-hidden="true"></span>
-      <span class="spot__credit">列宾 · 1888</span>
+      <span class="spot__credit">Monaam Ben Fredj · CC BY-SA 4.0</span>
       <span class="spot__content">
         <span class="spot__tag">
           <span class="spot__badge">Latest issue</span>
           <span class="spot__series">A Music-Culture Fortnightly</span>
-          <span class="spot__vol">Vol. 15 | Russia · Saint Petersburg</span>
+          <span class="spot__vol">Vol. 16 | Morocco</span>
         </span>
-        <span class="spot__title">Flask in One Hand, Score in the Other</span>
+        <span class="spot__title">Three Strings and a Pair of Iron Castanets</span>
         <span class="spot__desc">
-          His post was chemistry. The symphonies
-          were written in holidays and illness.
+          A camel-skin lute and a pair of iron plates invoke seven mluk
+          in fixed order, walking one night as a road.
         </span>
         <span class="spot__foot">
           <span class="spot__cta">
