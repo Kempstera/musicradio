@@ -6,7 +6,7 @@
 // 只挂在首页（index.astro），其它页面不加载；纯 canvas + CSS，不依赖任何库。
 // 层级压在首访过场（.intro，z-index 2000）之上，过场还没退完也能看到烟花。
 const GREETING = 'HELLO 2027';
-const chars = Array.from(GREETING).map((ch, i) => ({ ch, i, space: ch === ' ' }));
+const chars = Array.from(GREETING).map((ch, i) => ({ ch, i, space: ch === ' ', year: /\d/.test(ch) }));
 ---
 
 <div class="nyfx" id="nyfx" data-nyfx role="dialog" aria-label="Happy New Year 2027">
@@ -18,7 +18,7 @@ const chars = Array.from(GREETING).map((ch, i) => ({ ch, i, space: ch === ' ' })
         c.space ? (
           <span class="nyfx__gap" aria-hidden="true">&nbsp;</span>
         ) : (
-          <span class="nyfx__ch" style={`--i:${c.i}`} aria-hidden="true">{c.ch}</span>
+          <span class={`nyfx__ch${c.year ? ' nyfx__ch--year' : ''}`} style={`--i:${c.i}`} aria-hidden="true">{c.ch}</span>
         )
       )}
     </div>
@@ -28,6 +28,28 @@ const chars = Array.from(GREETING).map((ch, i) => ({ ch, i, space: ch === ' ' })
 </div>
 
 <style is:global>
+  /* 英文展示字体（自托管）：Cormorant Garamond 高对比衬线 + Cinzel 碑铭大写 */
+  @font-face {
+    font-family: 'NYFX Cormorant';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('/fonts/CormorantGaramond-500.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'NYFX Cormorant';
+    font-style: italic;
+    font-weight: 500;
+    font-display: swap;
+    src: url('/fonts/CormorantGaramond-500i.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'NYFX Cinzel';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/Cinzel-400.woff2') format('woff2');
+  }
   .nyfx {
     position: fixed;
     inset: 0;
@@ -74,13 +96,14 @@ const chars = Array.from(GREETING).map((ch, i) => ({ ch, i, space: ch === ' ' })
     pointer-events: none;
   }
   .nyfx__eyebrow {
-    margin: 0 0 clamp(0.9rem, 2.4vw, 1.6rem);
-    font-family: var(--f-mono);
-    font-size: clamp(0.68rem, 1.5vw, 0.95rem);
+    margin: 0 0 clamp(0.95rem, 2.4vw, 1.7rem);
+    font-family: 'NYFX Cinzel', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    font-weight: 400;
+    font-size: clamp(0.66rem, 1.4vw, 0.92rem);
     letter-spacing: 0.62em;
     text-indent: 0.62em;
     color: #ffe7b8;
-    text-shadow: 0 0 18px rgba(255, 190, 110, 0.45);
+    text-shadow: 0 0 18px rgba(255, 190, 110, 0.42);
     opacity: 0;
     animation: nyfx-fade 1.2s ease 0.45s both;
   }
@@ -89,39 +112,45 @@ const chars = Array.from(GREETING).map((ch, i) => ({ ch, i, space: ch === ' ' })
     align-items: baseline;
     justify-content: center;
     flex-wrap: nowrap;
-    font-family: var(--f-display);
-    font-weight: 600;
-    font-size: clamp(2.55rem, 11.2vw, 7.6rem);
-    line-height: 1.02;
-    letter-spacing: 0.035em;
+    font-family: 'NYFX Cormorant', 'Cormorant Garamond', 'Didot', 'Bodoni 72', Georgia, 'Times New Roman', serif;
+    font-weight: 500;
+    font-size: clamp(3rem, 13vw, 8.8rem);
+    line-height: 1;
+    letter-spacing: 0.05em;
     white-space: nowrap;
   }
   .nyfx__ch {
     display: inline-block;
-    background: linear-gradient(180deg, #fffaf0 0%, #ffe6b0 34%, #f7bd5e 68%, #e78d3c 100%);
+    background: linear-gradient(180deg, #fffaf0 0%, #ffe9bd 38%, #f5c06a 74%, #e39a4c 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    filter: drop-shadow(0 0 22px rgba(255, 186, 96, 0.35)) drop-shadow(0 6px 24px rgba(0, 0, 0, 0.55));
+    filter: drop-shadow(0 0 22px rgba(255, 186, 96, 0.32)) drop-shadow(0 6px 24px rgba(0, 0, 0, 0.55));
     opacity: 0;
-    transform: translateY(26px) scale(0.94);
-    animation: nyfx-letter 1.55s cubic-bezier(0.16, 1, 0.3, 1) both;
-    animation-delay: calc(0.85s + var(--i) * 0.17s);
+    transform: translateY(24px);
+    animation: nyfx-letter 1.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(0.95s + var(--i) * 0.24s);
+  }
+  .nyfx__ch--year {
+    font-style: italic;
+    letter-spacing: 0;
+    padding-right: 0.05em;
   }
   .nyfx__gap {
     display: inline-block;
     width: 0.3em;
   }
   .nyfx__sub {
-    margin: clamp(1.02rem, 2.8vw, 1.9rem) 0 0;
-    font-family: var(--f-body);
-    font-size: clamp(0.78rem, 1.5vw, 1rem);
-    letter-spacing: 0.36em;
-    text-indent: 0.36em;
-    color: rgba(255, 241, 214, 0.82);
+    margin: clamp(1.05rem, 2.8vw, 1.9rem) 0 0;
+    font-family: 'NYFX Cormorant', 'Cormorant Garamond', 'Songti SC', 'STSong', 'Noto Serif SC', Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(0.86rem, 1.75vw, 1.12rem);
+    letter-spacing: 0.3em;
+    text-indent: 0.3em;
+    color: rgba(255, 241, 214, 0.84);
     text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
     opacity: 0;
-    animation: nyfx-fade 1.6s ease 3.15s both;
+    animation: nyfx-fade 1.8s ease 4.7s both;
   }
   .nyfx__sub::before {
     content: '';
@@ -131,7 +160,7 @@ const chars = Array.from(GREETING).map((ch, i) => ({ ch, i, space: ch === ' ' })
     margin: 0 auto clamp(0.85rem, 2vw, 1.25rem);
     background: linear-gradient(90deg, transparent, rgba(255, 214, 146, 0.75), transparent);
     opacity: 0;
-    animation: nyfx-rule 1.8s ease 2.95s both;
+    animation: nyfx-rule 1.8s ease 4.5s both;
   }
   .nyfx__hint {
     position: absolute;
@@ -184,14 +213,11 @@ const chars = Array.from(GREETING).map((ch, i) => ({ ch, i, space: ch === ' ' })
     display: none;
   }
   @media (max-width: 560px) {
-    .nyfx__eyebrow { letter-spacing: 0.45em; text-indent: 0.45em; }
+    .nyfx__eyebrow { letter-spacing: 0.46em; text-indent: 0.46em; }
     .nyfx__sub { letter-spacing: 0.24em; text-indent: 0.24em; }
   }
   @media (max-width: 380px) {
-    .nyfx__hello { font-size: 2.35rem; letter-spacing: 0.02em; }
-  }
-  @media (max-width: 380px) {
-    .nyfx__hello { font-size: 2.35rem; letter-spacing: 0.02em; }
+    .nyfx__hello { font-size: 2.8rem; letter-spacing: 0.03em; }
   }
 </style>
 
@@ -453,7 +479,7 @@ const chars = Array.from(GREETING).map((ch, i) => ({ ch, i, space: ch === ' ' })
         launch({ style: 'crackle', xRatio: 0.84, targetRatio: 0.3, color: '#7ee8d8' });
         launch({ style: 'peony', xRatio: 0.5, targetRatio: 0.22, color: '#ffd36e' });
 
-        const DURATION = 7600; // 文字完全显完约 3.9s，再停约 3.7s 后整体淡出
+        const DURATION = 8600; // 文字逐字显完约 4.8s，再停约 3.8s 后整体淡出
         const END_SPAWN = DURATION - 900;
         let startTs = 0;
         let lastTs = 0;
