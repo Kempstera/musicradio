@@ -11,6 +11,7 @@
 // 首屏 HTML 保持在几十 KB。
 import Base from '../layouts/Base.astro';
 import MagazineSpotlight from '../components/MagazineSpotlight.astro';
+import NewYearFX from '../components/NewYearFX.astro';
 import { CONTINENTS, SUBREGIONS } from '../lib/country';
 import { allCountries, countriesByContinent } from '../data';
 import { GLOBE_POINTS } from '../data/globe-points';
@@ -250,6 +251,9 @@ const globeData = JSON.stringify(GLOBE_POINTS);
       <script type="application/json" id="isles-data" set:html={JSON.stringify(ISLES)}></script>
     </div>
   </section>
+
+  {/* 跨年烟花：只在窗口期内出现，覆盖层压在首访过场之上；窗口/开关见组件头部注释 */}
+  <NewYearFX />
 </Base>
 
 <script>
